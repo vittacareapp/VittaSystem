@@ -1,0 +1,25 @@
+{
+  "timestamp": "2025-08-07T14:07:50.815Z",
+  "mock_mode": true,
+  "system_url": "http://localhost:5174",
+  "login_credentials": {
+    "email": "admin@demo.com",
+    "password": "demo123"
+  },
+  "data_loaded": {
+    "professionals": 7,
+    "patients": 8,
+    "odontogram_entries": 5,
+    "services": 5,
+    "mock_tables": [
+      "professionals",
+      "patients",
+      "odontogram_entries",
+      "services",
+      "profiles",
+      "tenants"
+    ]
+  },
+  "tests_passed": 7,
+  "system_ready": true
+}

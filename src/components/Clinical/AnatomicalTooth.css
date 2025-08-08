@@ -1,0 +1,57 @@
+/* Estilos para o componente AnatomicalTooth */
+
+.tooth-surface {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tooth-surface:hover {
+  opacity: 0.8;
+}
+
+.tooth-surface-healthy { fill: #f3f4f6; }
+.tooth-surface-caries { fill: #dc2626; }
+.tooth-surface-restored { fill: #10b981; }
+.tooth-surface-missing { fill: #6b7280; }
+.tooth-surface-crown { fill: #8b5cf6; }
+.tooth-surface-root-canal { fill: #f59e0b; }
+.tooth-surface-implant { fill: #06b6d4; }
+
+.tooth-stroke-healthy { stroke: #9ca3af; }
+.tooth-stroke-caries { stroke: #991b1b; }
+.tooth-stroke-restored { stroke: #059669; }
+.tooth-stroke-missing { stroke: #4b5563; }
+.tooth-stroke-crown { stroke: #7c3aed; }
+.tooth-stroke-root-canal { stroke: #d97706; }
+.tooth-stroke-implant { stroke: #0891b2; }
+
+/* Classes adicionais para correção de linter */
+.tooth-surface-clickable {
+  cursor: pointer;
+}
+
+.tooth-container {
+  position: relative;
+}
+
+.tooth-tooltip {
+  position: absolute;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooth-selected {
+  stroke: #3b82f6;
+  stroke-width: 3;
+}
+
+.tooth-hovered {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
