@@ -20,6 +20,92 @@ export interface ChartOfAccounts {
   updated_at: string;
 }
 
+// Interface expandida para Enterprise Chart of Accounts
+export interface EnterpriseChartOfAccounts extends ChartOfAccounts {
+  category: 'OPERACIONAL' | 'ADMINISTRATIVA' | 'FINANCEIRA' | 'TRIBUTARIA';
+  speciality_mapping?: string[]; // Para mapping automático com especialidades
+  tuss_mapping?: string[]; // Para mapping automático com códigos TUSS
+  result_center_id?: string; // Vinculação com centro de resultado padrão
+  subconta_type?: 'PACIENTE' | 'FORNECEDOR' | 'CLIENTE' | 'PROFISSIONAL' | 'NONE';
+  allows_subaccounts: boolean; // Se permite subcontas
+  is_consolidation: boolean; // Se é conta de consolidação
+  balance_sheet_group?: 'CIRCULANTE' | 'NAO_CIRCULANTE' | 'REALIZAVEL_LONGO_PRAZO';
+  dre_group?: 'RECEITA_BRUTA' | 'DEDUCOES' | 'RECEITA_LIQUIDA' | 'CMV' | 'LUCRO_BRUTO' | 'DESPESAS_OPERACIONAIS' | 'EBITDA' | 'DEPRECIACAO' | 'EBIT' | 'RESULTADO_FINANCEIRO' | 'LAIR' | 'IMPOSTOS' | 'LUCRO_LIQUIDO';
+}
+
+// Interface para subcontas (pacientes, fornecedores, etc.)
+export interface AccountSubledger {
+  id: string;
+  tenant_id: string;
+  chart_account_id: string;
+  entity_type: 'PACIENTE' | 'FORNECEDOR' | 'CLIENTE' | 'PROFISSIONAL';
+  entity_id: string;
+  entity_name: string;
+  entity_document: string;
+  current_balance: number;
+  last_movement_date?: string;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+  chart_account?: ChartOfAccounts;
+}
+
+// Interface para lançamentos contábeis expandidos
+export interface EnhancedJournalEntry extends JournalEntry {
+  account_subledger_id?: string; // Referência para subconta
+  result_center_id?: string; // Centro de resultado obrigatório
+  entity_type?: 'PACIENTE' | 'FORNECEDOR' | 'CLIENTE' | 'PROFISSIONAL';
+  entity_id?: string;
+  entity_name?: string;
+  professional_id?: string; // Para controle de comissões
+  speciality?: string; // Para análises por especialidade
+  tuss_code?: string; // Para rastreabilidade de procedimentos
+  account_subledger?: AccountSubledger;
+}
+
+// Interface para relatórios detalhados por subconta
+export interface SubledgerReport {
+  chart_account_id: string;
+  chart_account_code: string;
+  chart_account_name: string;
+  entity_type: 'PACIENTE' | 'FORNECEDOR' | 'CLIENTE' | 'PROFISSIONAL';
+  entity_id: string;
+  entity_name: string;
+  entity_document: string;
+  opening_balance: number;
+  total_debits: number;
+  total_credits: number;
+  closing_balance: number;
+  last_movement_date?: string;
+  movements: {
+    date: string;
+    entry_number: string;
+    description: string;
+    debit_amount: number;
+    credit_amount: number;
+    balance: number;
+    result_center_name?: string;
+  }[];
+}
+
+// Interface para classificação automática de contas
+export interface AccountClassificationRule {
+  id: string;
+  tenant_id: string;
+  name: string;
+  description?: string;
+  criteria_type: 'TUSS_CODE' | 'SERVICE_NAME' | 'SPECIALITY' | 'ENTITY_TYPE' | 'AMOUNT_RANGE';
+  criteria_value: string;
+  criteria_operator: 'EQUALS' | 'CONTAINS' | 'STARTS_WITH' | 'REGEX' | 'RANGE';
+  target_chart_account_id: string;
+  target_result_center_id?: string;
+  priority: number;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+  target_chart_account?: ChartOfAccounts;
+}
+
 export interface CostCenter {
   id: string;
   tenant_id: string;
