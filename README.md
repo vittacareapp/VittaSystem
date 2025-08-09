@@ -452,6 +452,45 @@ Credenciais Tenant Modelo:
 
 ---
 
+## 🔐 **Credenciais de Acesso - Sistema de Testes**
+
+### **⚡ Execução Rápida:**
+```bash
+# Para aplicar TODOS os dados modelo e usuários:
+psql -f scripts/aplicar_tenant_modelo_completo.sql
+```
+
+### **👤 USUÁRIOS DISPONÍVEIS NO TENANT MODELO:**
+
+#### **🔑 ADMIN PRINCIPAL**
+- **Email:** `admin.modelo@tenantdemo.local`
+- **Senha:** Configurar no Supabase Auth  
+- **Role:** `admin` (acesso completo a todos os módulos)
+- **ID:** `22222222-2222-2222-2222-222222222222`
+
+#### **🏥 USUÁRIO CLÍNICA**
+- **Email:** `clinica@tenantdemo.local`
+- **Senha:** `clinica123`
+- **Role:** `clinica` (módulos clínicos, pacientes, agendamentos, wizards)
+
+#### **💰 USUÁRIO FINANCEIRO**  
+- **Email:** `financeiro@tenantdemo.local`
+- **Senha:** `financeiro123`
+- **Role:** `financeiro` (contas receber/pagar, fluxo caixa, relatórios)
+
+#### **📊 USUÁRIO GESTÃO**
+- **Email:** `gestao@tenantdemo.local`  
+- **Senha:** `gestao123`
+- **Role:** `gestao` (dashboards, relatórios consolidados, configurações)
+
+### **🏢 Tenant Modelo:**
+- **ID:** `11111111-1111-1111-1111-111111111111`
+- **Nome:** Tenant Modelo (nomenclatura LGPD aplicada)
+- **Dados:** 125+ registros preservados + ciclo completo funcional
+- **Status:** ✅ 100% Pronto para testes de todas as funcionalidades
+
+---
+
 ## 📞 **Suporte e Contato**
 
 ### **Desenvolvido por:**
