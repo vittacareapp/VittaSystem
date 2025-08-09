@@ -1,0 +1,5 @@
+\copy (SELECT 'PATIENTS' as tabela, first_name, last_name, email, cpf, phone FROM patients WHERE tenant_id = '00000000-0000-0000-0000-000000000001') TO 'patients_export.csv' WITH CSV HEADER;
+\copy (SELECT 'SUPPLIERS' as tabela, name, company_name, document, email, phone FROM suppliers WHERE tenant_id = '00000000-0000-0000-0000-000000000001') TO 'suppliers_export.csv' WITH CSV HEADER;
+\copy (SELECT 'PURCHASE_ORDERS' as tabela, order_number, supplier_id, total_amount, status FROM purchase_orders WHERE tenant_id = '00000000-0000-0000-0000-000000000001') TO 'purchase_orders_export.csv' WITH CSV HEADER;
+\copy (SELECT 'ACCOUNTS_PAYABLE' as tabela, document_number, supplier_id, total_amount, status FROM accounts_payable WHERE tenant_id = '00000000-0000-0000-0000-000000000001') TO 'accounts_payable_export.csv' WITH CSV HEADER;
+\copy (SELECT 'ACCOUNTS_RECEIVABLE' as tabela, document_number, customer_id, total_amount, status FROM accounts_receivable WHERE tenant_id = '00000000-0000-0000-0000-000000000001') TO 'accounts_receivable_export.csv' WITH CSV HEADER;

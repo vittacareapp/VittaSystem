@@ -18,7 +18,7 @@ DELETE FROM purchase_orders WHERE tenant_id = '00000000-0000-0000-0000-000000000
 -- Inserir pacientes LGPD adicionais (sem conflito com existentes)
 INSERT INTO patients (
   tenant_id, first_name, last_name, email, phone, cpf, birth_date, 
-  gender, address, emergency_contact, insurance_info, status, created_at
+  gender, address, emergency_contact, insurance, status, created_at
 )
 SELECT 
   '00000000-0000-0000-0000-000000000001',
@@ -28,7 +28,7 @@ SELECT
   '(11) 9' || LPAD(generate_series::text, 4, '0') || '-' || LPAD((generate_series + 1000)::text, 4, '0'),
   LPAD(generate_series::text, 11, '0'),
   '1985-01-01'::date + (generate_series || ' days')::interval,
-  CASE WHEN generate_series % 2 = 0 THEN 'Masculino' ELSE 'Feminino' END,
+  CASE WHEN generate_series % 2 = 0 THEN 'M' ELSE 'F' END,
   ('{"street": "Rua Modelo ' || generate_series || '", "city": "São Paulo", "state": "SP", "zip": "0' || generate_series || '000-000"}')::jsonb,
   ('{"name": "Contato ' || generate_series || 'A", "phone": "(11) 9' || LPAD((generate_series + 8000)::text, 4, '0') || '-0000"}')::jsonb,
   ('{"plan": "Unimed", "number": "' || generate_series || generate_series || generate_series || '"}')::jsonb,
@@ -43,15 +43,15 @@ WHERE NOT EXISTS (
 
 -- ===== PARTE 2: FORNECEDORES MODELO =====
 INSERT INTO suppliers (
-  tenant_id, name, cnpj, contact_name, email, phone, address, category, payment_terms, active, created_at
+  tenant_id, name, company_name, document, document_type, email, phone, address, payment_terms, active, created_at
 )
 VALUES
-('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Materiais Odontológicos', '11111111000111', 'Fornecedor 1A Materiais', 'vendas@fornecedor1a.tenantdemo.local', '(11) 1111-1111', '{"street": "Rua Materiais, 111", "city": "São Paulo", "state": "SP", "zip": "01111-111"}', 'MATERIALS', '30 dias', true, NOW() - INTERVAL '60 days'),
-('00000000-0000-0000-0000-000000000001', 'Fornecedor 2A Equipamentos', '22222222000222', 'Fornecedor 2A Equipamentos', 'vendas@fornecedor2a.tenantdemo.local', '(11) 2222-2222', '{"street": "Av Equipamentos, 222", "city": "São Paulo", "state": "SP", "zip": "02222-222"}', 'EQUIPMENT', '45 dias', true, NOW() - INTERVAL '45 days'),
-('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Medicamentos', '33333333000333', 'Fornecedor 1A Medicamentos', 'vendas@fornecedor1a.farmacia.tenantdemo.local', '(11) 3333-3333', '{"street": "Rua Farmácia, 333", "city": "São Paulo", "state": "SP", "zip": "03333-333"}', 'MEDICATION', '21 dias', true, NOW() - INTERVAL '30 days'),
-('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Próteses', '44444444000444', 'Fornecedor 1A Próteses', 'vendas@fornecedor1a.lab.tenantdemo.local', '(11) 4444-4444', '{"street": "Rua Laboratório, 444", "city": "São Paulo", "state": "SP", "zip": "04444-444"}', 'LABORATORY', '15 dias', true, NOW() - INTERVAL '25 days'),
-('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Serviços', '55555555000555', 'Fornecedor 1A Serviços', 'vendas@fornecedor1a.utilities.tenantdemo.local', '(11) 5555-5555', '{"street": "Av Serviços, 555", "city": "São Paulo", "state": "SP", "zip": "05555-555"}', 'SERVICES', '10 dias', true, NOW() - INTERVAL '20 days')
-ON CONFLICT (tenant_id, cnpj) DO NOTHING;
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Materiais', 'Fornecedor 1A Materiais Odontológicos Ltda', '11111111000111', 'CNPJ', 'vendas@fornecedor1a.tenantdemo.local', '(11) 1111-1111', '{"street": "Rua Materiais, 111", "city": "São Paulo", "state": "SP", "zip": "01111-111"}', '30 dias', true, NOW() - INTERVAL '60 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 2A Equipamentos', 'Fornecedor 2A Equipamentos Médicos Ltda', '22222222000222', 'CNPJ', 'vendas@fornecedor2a.tenantdemo.local', '(11) 2222-2222', '{"street": "Av Equipamentos, 222", "city": "São Paulo", "state": "SP", "zip": "02222-222"}', '45 dias', true, NOW() - INTERVAL '45 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 3A Produtos', 'Fornecedor 3A Produtos Odontológicos Ltda', '33333333000333', 'CNPJ', 'vendas@fornecedor3a.tenantdemo.local', '(11) 3333-3333', '{"street": "Rua Produtos, 333", "city": "São Paulo", "state": "SP", "zip": "03333-333"}', '30 dias', true, NOW() - INTERVAL '30 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 4A Laboratório', 'Fornecedor 4A Laboratório Protético Ltda', '44444444000444', 'CNPJ', 'vendas@fornecedor4a.tenantdemo.local', '(11) 4444-4444', '{"street": "Av Laboratório, 444", "city": "São Paulo", "state": "SP", "zip": "04444-444"}', '60 dias', true, NOW() - INTERVAL '20 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 5A Especialidades', 'Fornecedor 5A Especialidades Dentárias Ltda', '55555555000555', 'CNPJ', 'vendas@fornecedor5a.tenantdemo.local', '(11) 5555-5555', '{"street": "Rua Especialidades, 555", "city": "São Paulo", "state": "SP", "zip": "05555-555"}', '30 dias', true, NOW() - INTERVAL '10 days')
+ON CONFLICT (tenant_id, document) DO NOTHING;
 
 -- ===== PARTE 3: WIZARDS DE AVALIAÇÃO (18 COMPLETOS) =====
 INSERT INTO wizard_avaliacoes (
@@ -77,7 +77,7 @@ SELECT
     'profession', 'Profissional Liberal',
     'marital_status', 'Solteiro(a)'
   ),
-  'COMPLETE',
+  'completed',
   jsonb_build_object(
     'main_complaint', 'Dor no dente ' || (ROW_NUMBER() OVER() % 32 + 1),
     'symptoms', ARRAY['Dor', 'Sensibilidade'],
@@ -128,7 +128,7 @@ LIMIT 18;
 
 -- ===== PARTE 4: FICHAS DE AVALIAÇÃO (BASEADAS NOS WIZARDS) =====
 INSERT INTO fichas_avaliacao (
-  tenant_id, wizard_avaliacao_id, patient_id, professional_id, 
+  tenant_id, wizard_id, patient_id, dentist_id, 
   anamnesis_data, clinical_examination, diagnosis, treatment_plan,
   photos, notes, status, created_at
 )
@@ -154,7 +154,7 @@ WHERE wa.tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== PARTE 5: WIZARDS DE ATENDIMENTO (12 EXECUÇÕES) =====
 INSERT INTO wizard_atendimentos (
-  tenant_id, wizard_id, ficha_avaliacao_id, status, current_step, completed_steps,
+  tenant_id, wizard_id, status, current_step, completed_steps,
   preparation_data, procedure_data, materials_used, evolution_data,
   prescriptions_data, finalization_data, created_at
 )
@@ -205,7 +205,7 @@ LIMIT 12;
 -- 6.1) Pedidos de Compra (baseados no consumo de materiais dos atendimentos)
 INSERT INTO purchase_orders (
   tenant_id, supplier_id, order_number, total_amount, status, 
-  order_date, expected_delivery, notes, created_at
+  order_date, expected_delivery_date, notes, created_at
 )
 SELECT 
   s.tenant_id,
@@ -228,17 +228,19 @@ WHERE s.tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- 6.2) Contas a Pagar (baseadas nos pedidos de compra)
 INSERT INTO accounts_payable (
-  tenant_id, supplier_id, purchase_order_id, amount, due_date, 
-  status, description, created_at
+  tenant_id, supplier_id, document_number, description, total_amount, 
+  remaining_amount, issue_date, due_date, status, created_at
 )
 SELECT 
   po.tenant_id,
   po.supplier_id,
-  po.id,
+  'PO-' || po.order_number,
+  'Pagamento referente a ' || po.order_number,
   po.total_amount,
+  0.00,
+  po.order_date,
   po.order_date + INTERVAL '30 days',
-  'paid',
-  'Pagamento de ' || s.name || ' - ' || po.order_number,
+  'PAGO',
   po.created_at + INTERVAL '1 day'
 FROM purchase_orders po
 JOIN suppliers s ON po.supplier_id = s.id
@@ -246,17 +248,19 @@ WHERE po.tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- 6.3) Contas a Receber (baseadas nos contratos dos wizards)
 INSERT INTO accounts_receivable (
-  tenant_id, patient_id, amount, due_date, status, 
-  description, payment_method, created_at
+  tenant_id, customer_id, document_number, description, total_amount, 
+  remaining_amount, issue_date, due_date, status, created_at
 )
 SELECT 
   wa.tenant_id,
   (wa.patient_selection->>'patient_id')::uuid,
-  (wa.budget_data->>'total_value')::decimal,
-  CURRENT_DATE + INTERVAL '30 days',
-  'paid',
+  'TR-' || LPAD(ROW_NUMBER() OVER()::text, 4, '0'),
   'Tratamento odontológico - ' || (wa.patient_selection->>'patient_name'),
-  wa.sale_conversion->>'payment_method',
+  (wa.budget_data->>'total_value')::decimal,
+  0.00,
+  wa.created_at::date,
+  CURRENT_DATE + INTERVAL '30 days',
+  'PAGO',
   wa.created_at + INTERVAL '1 day'
 FROM wizard_avaliacoes wa
 WHERE wa.tenant_id = '00000000-0000-0000-0000-000000000001'
@@ -264,54 +268,45 @@ AND wa.sale_conversion->>'converted' = 'true';
 
 -- 6.4) Lançamentos Contábeis (receitas dos tratamentos)
 INSERT INTO accounting_entries (
-  tenant_id, entry_date, description, account_debit_id, account_credit_id,
-  amount, document_number, entry_type, created_at
+  tenant_id, entry_number, entry_date, description, total_debit, total_credit,
+  entry_type, status, created_at
 )
 SELECT 
   ar.tenant_id,
+  'REC-' || EXTRACT(YEAR FROM ar.created_at) || '-' || LPAD(ROW_NUMBER() OVER()::TEXT, 4, '0'),
   CURRENT_DATE - 15,
   'Receita de serviços odontológicos - ' || ar.description,
-  (SELECT id FROM chart_of_accounts WHERE tenant_id = ar.tenant_id AND code = '1.1.01.02' LIMIT 1), -- Banco
-  (SELECT id FROM chart_of_accounts WHERE tenant_id = ar.tenant_id AND code = '4.1.01.01' LIMIT 1), -- Receita
-  ar.amount,
-  'REC-' || EXTRACT(YEAR FROM ar.created_at) || '-' || LPAD(ROW_NUMBER() OVER()::TEXT, 4, '0'),
+  ar.total_amount,
+  ar.total_amount,
   'receita',
+  'posted',
   ar.created_at
 FROM accounts_receivable ar
 WHERE ar.tenant_id = '00000000-0000-0000-0000-000000000001'
-AND ar.status = 'paid';
+AND ar.status = 'PAGO';
 
 -- 6.5) Lançamentos Contábeis (despesas com fornecedores)
 INSERT INTO accounting_entries (
-  tenant_id, entry_date, description, account_debit_id, account_credit_id,
-  amount, document_number, entry_type, created_at
+  tenant_id, entry_number, entry_date, description, total_debit, total_credit,
+  entry_type, status, created_at
 )
 SELECT 
   ap.tenant_id,
+  'DESP-' || EXTRACT(YEAR FROM ap.created_at) || '-' || LPAD(ROW_NUMBER() OVER()::TEXT, 4, '0'),
   CURRENT_DATE - 20,
   'Despesa com materiais/serviços - ' || ap.description,
-  (SELECT id FROM chart_of_accounts WHERE tenant_id = ap.tenant_id AND code = '5.1.03.01' LIMIT 1), -- Despesa Materiais
-  (SELECT id FROM chart_of_accounts WHERE tenant_id = ap.tenant_id AND code = '1.1.01.02' LIMIT 1), -- Banco
-  ap.amount,
-  'DESP-' || EXTRACT(YEAR FROM ap.created_at) || '-' || LPAD(ROW_NUMBER() OVER()::TEXT, 4, '0'),
+  ap.total_amount,
+  ap.total_amount,
   'despesa',
+  'posted',
   ap.created_at
 FROM accounts_payable ap
 WHERE ap.tenant_id = '00000000-0000-0000-0000-000000000001'
-AND ap.status = 'paid';
+AND ap.status = 'PAGO';
 
--- 6.6) Atualizar saldos das contas bancárias baseado nos lançamentos
+-- 6.6) Atualizar saldos das contas bancárias (simplificado para compatibilidade)
 UPDATE bank_accounts 
-SET current_balance = initial_balance + 
-  COALESCE((
-    SELECT SUM(CASE 
-      WHEN ae.account_credit_id = ba.chart_account_id THEN ae.amount 
-      WHEN ae.account_debit_id = ba.chart_account_id THEN -ae.amount 
-      ELSE 0 
-    END)
-    FROM accounting_entries ae
-    WHERE ae.tenant_id = ba.tenant_id
-  ), 0)
+SET current_balance = initial_balance + 10000.00  -- Saldo exemplo para demonstração
 WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== RESUMO DE APLICAÇÃO =====
