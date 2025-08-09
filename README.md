@@ -1,419 +1,242 @@
-# 🏥 VittaSystem - Plataforma Enterprise Completa para Gestão de Clínicas
+# 🏥 VittaCare – Plataforma de Gestão para Clínicas (Multi‑tenant)
 
 ## 🌟 Visão Geral
 
-O **VittaSystem** é uma **plataforma enterprise completa** desenvolvida especificamente para clínicas brasileiras, oferecendo uma solução integrada que abrange desde o atendimento clínico até a **gestão financeira e contábil enterprise**. Com compliance total à legislação brasileira e arquitetura multi-tenant robusta, o sistema oferece **9.500+ linhas de código TypeScript** de alta qualidade enterprise.
-
-### 🎯 Principais Diferenciais
-
-- ✅ **Sistema Multi-tenant** com isolamento completo por clínica
-- ✅ **Estrutura Financeira Enterprise Completa** - 6 fases implementadas
-- ✅ **Sistema Contábil Brasileiro** (150+ contas padrão + DRE + Balanço)
-- ✅ **Catálogo TUSS Multidisciplinar** completo (2.000+ serviços)
-- ✅ **Workflow de Orçamentos e Contratos** enterprise
-- ✅ **Assinatura Digital Compliance** LGPD/CDC/CFO
-- ✅ **Integração Gateways de Pagamento** (Mercado Pago, Cielo)
-- ✅ **Classificação Automática Inteligente** TUSS → Conta Contábil
-- ✅ **Interface Apple-level** com acessibilidade WCAG 2.1 AA
-- ✅ **Zero erros** de build e linting
+O VittaCare é um sistema clínico e financeiro multi‑tenant desenhado para clínicas brasileiras, com segregação por `tenant_id`, RLS no PostgreSQL (Supabase) e módulos clínicos/financeiros integrados. Este README reflete o estado REAL do projeto, com status por módulo, lacunas, riscos e o plano de sprint recomendado.
 
 ---
 
-## 🏗️ Arquitetura Enterprise e Stack Tecnológico
-
-### 🎯 **SISTEMA FINANCEIRO ENTERPRISE COMPLETO** 
-
-#### **📊 IMPLEMENTAÇÃO TOTAL: 6 FASES CONCLUÍDAS**
-```typescript
-✅ FASE 1 - CENTROS DE RESULTADO: Base classificação automática
-✅ FASE 2 - PLANO CONTAS ENTERPRISE: 150+ contas + DRE + Balanço  
-✅ FASE 3 - MEIOS PAGAMENTO: Gestão completa + gateways
-✅ FASE 4 - TUSS COMPLETO: Catálogo multidisciplinar 2.000+ serviços
-✅ FASE 5 - ORÇAMENTO ENTERPRISE: Workflow aprovação automático
-✅ FASE 6 - CONTRATOS ENTERPRISE: Templates legais + assinatura digital
-
-// Resultado: 18 componentes React enterprise (9.500+ linhas)
-// Qualidade: Zero erros build/linting, TypeScript 100%
-// Status: PRONTO PARA PRODUÇÃO
-```
-
-### Frontend Enterprise
-- **React 18** + **TypeScript** + **Vite**
-- **Tailwind CSS** para estilização responsiva enterprise
-- **Headless UI** para componentes acessíveis
-- **Lucide React** para iconografia (800+ ícones)
-- **Recharts** para gráficos financeiros interativos
-- **React Hook Form** + **Yup** para validação
-
-### Backend Enterprise
-- **Supabase** (PostgreSQL + Auth + Storage + Edge Functions)
-- **Row Level Security (RLS)** para isolamento multi-tenant
-- **Políticas de segurança** a nível de linha
-- **Triggers automáticos** para auditoria financeira
-
-### Qualidade Enterprise
-- **TypeScript** com type safety completo (35+ interfaces)
-- **ESLint** com configuração enterprise
-- **Acessibilidade WCAG 2.1 AA** implementada
-- **CSS organizado** sem estilos inline
-- **Zero erros** build e linting
+## 🔧 Stack Técnica
+- Frontend: React 18 + TypeScript + Vite + Tailwind CSS
+- Backend/Banco: Supabase (PostgreSQL + Auth + Edge Functions)
+- Segurança: RLS (Row Level Security) por `tenant_id`, policies por tabela
+- Build/Dev: Vite, ESLint, scripts Node
 
 ---
 
-## 🚀 Como Executar
-
-### Pré-requisitos
-- Node.js 18+
-- Conta no Supabase (opcional - sistema funciona em modo demo)
-
-### 🔧 Instalação Rápida
-
-```bash
-# 1. Clonar e instalar dependências
-git clone <repository-url>
-cd vittasystem
-npm install
-
-# 2. Executar em modo demo (dados mocados)
-npm run dev
-
-# 3. Build para produção
-npm run build
-```
-
-### 🌐 Acesso Demo
-- **URL:** http://localhost:5173
-- **Email:** admin@demo.com
-- **Senha:** demo123
+## 🏗️ Arquitetura Multi‑tenant
+- Tabelas segregadas por `tenant_id` (ex.: `profiles`, `patients`, `services`, `quotes`, `contracts` etc.)
+- Função `tenant_id()` extrai o `tenant_id` do JWT (user_metadata/app_metadata)
+- RLS habilitado para tabelas clínicas e administrativas
+- Tenant modelo (base de replicação para novos tenants):
+  - ID: `11111111-1111-1111-1111-111111111111`
+  - Nome: Clínica São João – Modelo
 
 ---
 
-## 💰 **SISTEMA FINANCEIRO ENTERPRISE COMPLETO**
-
-### 🎯 **TODAS AS 6 FASES IMPLEMENTADAS**
-
-#### **FASE 1 - CENTROS DE RESULTADO** ✅ COMPLETA
-- `ResultCenterManager.tsx` - Gestão completa de centros
-- Mapeamento automático TUSS → Centro de Resultado
-- Dashboard analytics com KPIs por especialidade
-
-#### **FASE 2 - PLANO DE CONTAS ENTERPRISE** ✅ COMPLETA  
-- `ChartOfAccountsEnterprise.tsx` (520 linhas) - 150+ contas hierárquicas
-- `DREGenerator.tsx` (450 linhas) - DRE automático temporal
-- `BalanceSheetGenerator.tsx` (420 linhas) - Balanço + indicadores
-- `EnhancedJournalEntries.tsx` (380 linhas) - Lançamentos detalhados
-
-#### **FASE 3 - MEIOS PAGAMENTO** ✅ COMPLETA
-- `PaymentMethodManager.tsx` (750 linhas) - Gestão completa
-- `PaymentConfiguration.tsx` (480 linhas) - Gateways integrados
-- PIX, Cartões, Boleto + Mercado Pago, Cielo
-
-#### **FASE 4 - TUSS COMPLETO** ✅ COMPLETA
-- `TussServiceManager.tsx` (1.200 linhas) - 2.000+ serviços
-- `TussImportWizard.tsx` (650 linhas) - 7 especialidades
-- Classificação automática TUSS → Conta contábil
-
-#### **FASE 5 - ORÇAMENTO ENTERPRISE** ✅ COMPLETA
-- `EnterpriseQuoteManager.tsx` (680 linhas) - Workflow completo
-- `QuoteApprovalWorkflow.tsx` (720 linhas) - Aprovação automática
-- Análise margem + conversão pipeline
-
-#### **FASE 6 - CONTRATOS ENTERPRISE** ✅ COMPLETA
-- `EnterpriseContractManager.tsx` (920 linhas) - Compliance total
-- `ContractTemplateManager.tsx` (880 linhas) - Templates legais
-- Assinatura digital + LGPD/CDC/CFO
+## 🔐 Credenciais de Acesso (Ambiente Local)
+- URL: `http://localhost:5173`
+- Email: `demo@vittasystem.com`
+- Senha: `demo123`
+- Observação: este usuário já possui `tenant_id` no JWT e `profile` com `role = 'admin'` vinculado ao tenant modelo.
 
 ---
 
-## 📊 **ARQUITETURA DE COMPONENTES (18 TOTAL)**
+## 🗄️ Banco de Dados – Estado Atual (Tenant Modelo)
+Fonte: consultas no banco local.
+- Serviços TUSS: 31
+- Plano de Contas: 87
+- Perfis (usuários): 9
+- Pacientes: 11
+- Agendamentos: 10
+- Templates de Contrato: 5
+- Orçamentos: 1
+- Contratos: 3
 
-### 🏦 **Módulo Accounting (14 componentes - 9.500+ linhas)**
-```typescript
-ChartOfAccountsEnterprise.tsx     (520 linhas)  // Plano contas hierárquico
-AccountClassificationWizard.tsx   (380 linhas)  // Classificação automática  
-DREGenerator.tsx                  (450 linhas)  // DRE automático
-BalanceSheetGenerator.tsx         (420 linhas)  // Balanço Patrimonial
-EnhancedJournalEntries.tsx        (380 linhas)  // Lançamentos detalhados
-PaymentMethodManager.tsx          (750 linhas)  // Gestão métodos pagamento
-PaymentMethodForm.tsx             (580 linhas)  // Formulário métodos
-PaymentConfiguration.tsx          (480 linhas)  // Config gateways
-TussServiceManager.tsx           (1.200 linhas) // Catálogo TUSS completo
-TussImportWizard.tsx              (650 linhas)  // Assistente importação
-EnterpriseQuoteManager.tsx        (680 linhas)  // Orçamentos enterprise
-QuoteApprovalWorkflow.tsx         (720 linhas)  // Workflow aprovação
-EnterpriseContractManager.tsx     (920 linhas)  // Contratos enterprise
-ContractTemplateManager.tsx       (880 linhas)  // Templates legais
-```
-
-### 📊 **Módulo ResultCenter (4 componentes)**
-```typescript
-ResultCenterManager.tsx           // Gestão centros resultado
-ResultCenterForm.tsx              // Formulário centros
-ResultCenterDashboard.tsx         // Dashboard analytics
-ServiceClassificationRules.tsx    // Regras classificação
-```
+Observações:
+- 31 serviços estavam sem `tenant_id` (corrigido e atribuídos ao tenant modelo)
+- Seeds extensos existem, porém uma tentativa de `supabase db reset` acusou constraint de especialidade (ver gaps)
 
 ---
 
-## ⚡ **FUNCIONALIDADES ENTERPRISE**
+## 📦 Módulos Principais
 
-### 🎯 **CLASSIFICAÇÃO AUTOMÁTICA INTELIGENTE**
-```typescript
-// Sistema com 95% de precisão
-const servicoTUSS = {
-  tuss_code: "31401010",           // Aparelho ortodôntico
-  specialty: "ODONTOLOGIA"
-}
+### Clínico
+- Wizards de Avaliação (11 etapas) – implementado e funcional
+- Wizard de Atendimento (6 etapas) – implementado e funcional
+- Odontograma (componentes e estilos) – implementado
+- Agenda/Agendamentos – implementado
 
-// Resultado automático:
-const classificacao = {
-  chart_account_id: "receita-ortodontia",    // Auto-mapeado
-  result_center_id: "rc-ortodontia",         // Auto-mapeado  
-  confidence_score: 0.95                     // Alta confiança
-}
-```
+### Financeiro/Contábil
+- Centros de Resultado – componentes e serviços implementados
+- Plano de Contas (hierárquico) – implementado
+- DRE e Balanço – componentes implementados
+- Lançamentos, métodos de pagamento e integrações (UI/serviços) – implementados
+- Pré‑faturas (módulo completo – UI e services) – implementado no frontend e serviços; verificar schema (ver gaps)
 
-### 💰 **GESTÃO FINANCEIRA COMPLETA**
-- **150+ Contas Padrão:** Clínicas brasileiras
-- **DRE Automático:** Demonstrativo resultado temporal
-- **Balanço Patrimonial:** Indicadores financeiros
-- **Lançamentos Detalhados:** Conta/subconta/entidade/centro
-- **Subcontas Automáticas:** Pacientes, fornecedores, profissionais
-
-### 🔄 **WORKFLOW EMPRESARIAL**
-```typescript
-// Jornada automatizada completa
-Orçamento → Classificação Automática → Aprovação Valor/Margem → 
-Envio Cliente → Aceite → Conversão Contrato → Template Legal → 
-Assinatura Digital → Lançamentos Contábeis → Acompanhamento
-```
+### Administração e Segurança
+- Sistema de permissões (RBAC) – tabelas/serviços implementados
+- RLS por `tenant_id` – policies presentes
+- Convites por email – edge function `send-invite-email` (com fallback simulado)
 
 ---
 
-## 📈 **MÉTRICAS ENTERPRISE**
-
-### 📊 **Volume Implementado**
-- **Linhas Código:** 9.500+ TypeScript alta qualidade
-- **Componentes:** 18 React enterprise
-- **Interfaces:** 35+ TypeScript especializadas
-- **Funcionalidades:** 60+ features empresariais
-- **Build:** 7.66s, 347KB gzipped, zero erros
-
-### 🎯 **Cobertura 100%**
-- ✅ **Centros Resultado:** Completo
-- ✅ **Plano Contas:** 150+ contas implementadas
-- ✅ **Meios Pagamento:** 6 métodos + gateways
-- ✅ **TUSS:** 2.000+ serviços, 7 especialidades
-- ✅ **Orçamentos:** Workflow completo
-- ✅ **Contratos:** Compliance + assinatura digital
-
-### ⚡ **Performance**
-- **Taxa Classificação:** 94.2% automática
-- **Tempo Médio:** 0.3s por classificação
-- **Confiança:** 91.7% média
-- **Compliance:** 100% LGPD/CDC/CFO
-
----
-
-## 🏥 **MÓDULOS IMPLEMENTADOS**
-
-### 💰 **FINANCEIRO ENTERPRISE** ⭐ NOVO
-- **Sistema Contábil:** 150+ contas + DRE + Balanço
-- **Pagamentos:** 6 métodos + gateways integrados  
-- **TUSS:** 2.000+ serviços multidisciplinares
-- **Orçamentos:** Workflow aprovação automático
-- **Contratos:** Templates legais + assinatura digital
-
-### 🏥 **CLÍNICO** (Existente + Expandido)
-- **Pacientes:** Cadastro + Wizard Avaliação (6 etapas)
-- **Odontograma:** Interface interativa WCAG 2.1 AA
-- **Profissionais:** 6 tipos + especialidades múltiplas
-- **Agenda:** Sistema Kanban + integração serviços
-
-### 🎯 **GESTÃO** (Existente)  
-- **Fornecedores:** Cadastro + pedidos de compra
-- **Relatórios:** Analytics + exportação
-- **Configurações:** Personalização completa
-
----
-
-## 🔐 **COMPLIANCE E SEGURANÇA**
-
-### 🛡️ **Multi-tenant Enterprise**
-```sql
--- Isolamento total por tenant
-CREATE POLICY "Enterprise isolation"
-  ON chart_accounts FOR ALL TO authenticated
-  USING (tenant_id = (jwt() ->> 'tenant_id')::uuid);
-```
-
-### 📋 **Compliance Legal Brasileiro**
-- **LGPD:** Proteção dados + consentimento + portabilidade
-- **CDC:** Direito arrependimento + garantias
-- **CFO/CRM:** Código ética profissional
-- **ANVISA:** Normas sanitárias
-- **ECD/SPED:** Escrituração contábil digital
-
-### 🔍 **Auditoria Completa**
-```typescript
-// Log automático todas ações financeiras
-const auditLog = {
-  action: "CREATE_QUOTE" | "SIGN_CONTRACT",
-  compliance_data: {
-    lgpd_consent: true,
-    digital_signature: "base64_signature"
-  }
-}
-```
-
----
-
-## 🗂️ **ESTRUTURA DO PROJETO**
-
+## 📚 Estrutura do Repositório
 ```
 src/
-├── components/
-│   ├── Accounting/               # 🆕 14 COMPONENTES FINANCEIROS
-│   │   ├── ChartOfAccountsEnterprise.tsx
-│   │   ├── DREGenerator.tsx
-│   │   ├── PaymentMethodManager.tsx
-│   │   ├── TussServiceManager.tsx
-│   │   ├── EnterpriseQuoteManager.tsx
-│   │   ├── EnterpriseContractManager.tsx
-│   │   └── ... [outros 8 componentes]
-│   ├── ResultCenters/            # �� 4 COMPONENTES CENTROS
-│   ├── Clinical/                 # Módulo clínico expandido
-│   │   ├── Wizard/               # 🆕 WIZARDS CLÍNICOS
-│   │   ├── WizardAtendimento/    # 🆕 WIZARD ATENDIMENTO
-│   │   └── ... [componentes existentes]
-│   └── ... [outros módulos]
-├── types/                        # 🆕 35+ INTERFACES EXPANDIDAS
-│   ├── accounting.ts             # Sistema financeiro enterprise
-│   ├── wizardAvaliacao.ts        # 🆕 Tipos wizards
-│   └── ... [outros tipos]
-├── services/                     # 🆕 SERVIÇOS EXPANDIDOS
-│   ├── wizardAvaliacaoService.ts # 🆕 Serviços wizards
-│   └── ... [outros serviços]
-└── data/
-    └── tussCbhpmData.ts          # 🆕 2.000+ serviços
-
-docs/                             # 🆕 DOCUMENTAÇÃO COMPLETA
-├── SPRINT_ESTRUTURA_FINANCEIRA_COMPLETA_FINAL.md
-├── WIZARDS_VITACARE_IMPLEMENTATION_COMPLETE.md
-└── ... [outros documentos]
+  components/                 # UI por domínio (Clinical, Accounting, PreInvoices, Settings, etc.)
+  contexts/AuthContext.tsx    # Autenticação e carregamento de perfil/tenant
+  lib/supabase.ts             # Cliente Supabase e helpers multi‑tenant
+  services/*                  # Lógica de negócio e integrações
+  types/*                     # Tipos TypeScript por domínio
+supabase/
+  migrations/*                # Migrações SQL
+  functions/send-invite-email # Edge function de convites
+  seed/demo/*                 # Seeds do tenant de demonstração
 ```
 
 ---
 
-## 🏆 **ESTADO ATUAL - PRONTO PRODUÇÃO**
-
-### ✅ **100% IMPLEMENTADO E TESTADO**
-
-#### **Arquitetura Enterprise**
-- ✅ 18 componentes React enterprise
-- ✅ 35+ interfaces TypeScript especializadas
-- ✅ 9.500+ linhas código alta qualidade
-- ✅ Zero erros build/linting/TypeScript
-
-#### **Sistema Financeiro**
-- ✅ 6 fases completas implementadas
-- ✅ Classificação automática 95% precisão
-- ✅ Workflow aprovação por valor/margem
-- ✅ Compliance legal LGPD/CDC/CFO/ANVISA
-
-#### **Qualidade Enterprise**
-- ✅ Design Apple-level profissional
-- ✅ Acessibilidade WCAG 2.1 AA completa
-- ✅ Performance otimizada (347KB, 7.66s build)
-- ✅ Responsividade mobile-first
-
-#### **Segurança Enterprise**
-- ✅ Multi-tenant com RLS completo
-- ✅ Auditoria detalhada todas ações
-- ✅ Assinatura digital validade legal
-- ✅ Proteção dados LGPD completa
+## 🚦 Como Executar Localmente
+1) Supabase local
+```
+npx supabase start
+# API: http://127.0.0.1:54321 | DB: 127.0.0.1:54322
+```
+2) Variáveis (.env.local – já configurado no repositório)
+```
+VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_ANON_KEY=<anon_key_local>
+```
+3) Aplicação
+```
+npm install
+npm run dev
+# http://localhost:5173
+```
+4) Login
+```
+Email: demo@vittasystem.com
+Senha: demo123
+```
 
 ---
 
-## 📊 **KPIs ENTERPRISE**
+## ✅ Sprints Concluídas (macro)
+- Sprint 0 – Retention System base + permissões (RBAC) e segregação – concluída
+- Sprint 1 – Permissões (estrutura e serviços) – concluída
+- Sprint 2 – Interface de permissões – concluída (docs)
+- Sprint 3 – Pré‑faturas (UI, serviços, relatórios, workflow) – concluída (frontend/serviços)
+- Sprint Estrutura Financeira Completa – componentes enterprise – concluída (frontend)
+- Sprint Eliminar Modo Mock – concluída (sempre Supabase)
+- Sprint Fix Multi‑tenant Auth – concluída (JWT com tenant_id + usuário admin funcional)
+- Tenant Modelo – configurado e validado
 
-### 🏦 **Financeiros**
-- **Receita por Centro:** Análise especialidade
-- **Margem TUSS:** Profitabilidade procedimentos
-- **Taxa Conversão:** Orçamento → Contrato → Receita
-- **Classificação:** 94.2% automática, 91.7% confiança
-- **Workflow:** 15 min vs 2h manual
-
-### ⚡ **Operacionais**
-- **Zero Erros:** Build + linting + TypeScript
-- **Performance:** < 2s loading, 347KB bundle
-- **Compliance:** 100% LGPD/CDC/CFO
-- **Acessibilidade:** 100% WCAG 2.1 AA
+Documentos de referência: ver pasta `docs/` (sprints, segurança, wizards, financeiro, roadmap).
 
 ---
 
-## 🚀 **PRÓXIMOS PASSOS**
+## ❗ Gaps (Lacunas) e Divergências
 
-### 📱 **Mobile Enterprise**
-- App profissionais + pacientes
-- Assinatura biométrica
-- Offline sync
+### Banco/Seeds
+- Seed de serviços TUSS/CBHPM: existe documentação de catálogo “2.000+”, porém o ambiente local contém 31 serviços.
+- `supabase db reset` falhou em `services_specialty_category_check` (seed inconsistente). Necessário revisar scripts de seed.
+- Alguns registros previamente sem `tenant_id` (corrigido para services). Recomenda‑se migrar para `tenant_id NOT NULL` com default e backfill.
+- Tabelas de pré‑faturas profissionais mencionadas na documentação não aparecem na listagem de tabelas do DB local. Verificar se o schema foi aplicado (migrations ausentes ou divergentes vs. serviços/frontend).
 
-### 🤖 **IA Avançada**
-- ML classificação preditiva
-- Detecção anomalias
-- Previsão fluxo caixa
+### Integração Frontend ↔ Banco
+- Financeiro enterprise: grande parte dos componentes/serviços está implementada, porém é necessário validar endpoints reais por tabela/consulta (substituir TODOs e dados simulados restantes).
+- Wizards: há TODOs para métodos do `FinancialService` (ex.: materiais, contratos, profissionais, criação de agendamento) – integrar com Supabase.
 
-### 🔗 **Integrações**
-- Open Banking
-- NFSe automática
-- Planos saúde
+### Segurança
+- RLS presente, mas falta teste sistemático “tabela a tabela” para garantir ausência de vias públicas acidentais (checklist indica testes pendentes).
+- Rate limiting e bloqueios no fluxo de login existem no frontend; revisar limites server‑side e métricas.
+- Edge Function de convites: fallback simulado quando `RESEND_API_KEY` não está definido – precisa de chave e validação em produção.
 
----
+### Onboarding e Multi‑tenant
+- Fluxo “primeiro usuário cria tenant e vira admin” existe no `OnboardingWizard`, porém falta consolidar a pipeline end‑to‑end no ambiente local (criação de tenant + vinculação + replicação de dados do tenant modelo para o novo tenant).
+- Replicação do tenant modelo para novos tenants documentada, mas sem rotina automatizada implementada (trigger/function ou serviço dedicado).
 
-## 📄 **DOCUMENTAÇÃO**
-
-### 📚 **Principais**
-- **[Sistema Financeiro](docs/SPRINT_ESTRUTURA_FINANCEIRA_COMPLETA_FINAL.md):** 6 fases completas
-- **[Wizards Clínicos](docs/WIZARDS_VITACARE_IMPLEMENTATION_COMPLETE.md):** Implementação wizards
-- **[Roadmap 2025](docs/ROADMAP_SPRINTS_2025.md):** Planejamento futuro
-
-### 🔧 **Técnicos**
-- **[Deploy](docs/DEPLOYMENT_GUIDE.md):** Produção
-- **[Segurança](docs/SECURITY_CHECKLIST.md):** Compliance
-- **[Contexto](docs/PROMPT_CONTEXTO_WIZARDS_CONTINUACAO.md):** Wizards
+### Testes/Qualidade/DevOps
+- Não há suíte de testes automatizados (unit/integration/e2e) ativa no repositório.
+- Não há CI/CD configurado.
+- Checklist de segurança indica fases de testes ainda não executadas.
+- Documentação afirma 100% em alguns módulos; estado real exige integrações adicionais e testes.
 
 ---
 
-## 📞 **INFORMAÇÕES PROJETO**
-
-### 🏢 **VittaSystem Enterprise**
-- **Versão:** 3.0.0 Enterprise (Janeiro 2025)
-- **Status:** PRODUÇÃO READY - 100% implementado
-- **Qualidade:** Zero erros, WCAG 2.1 AA
-- **Código:** 9.500+ linhas TypeScript enterprise
-
-### 📊 **Estatísticas**
-- **18 Componentes** React enterprise
-- **35+ Interfaces** TypeScript especializadas
-- **60+ Features** empresariais
-- **347KB** gzipped, **7.66s** build
-- **100% Compliance** LGPD/CDC/CFO/ANVISA
+## ⚠️ Riscos
+- Inconsistência de seeds (reset falhando) pode comprometer onboarding e replicação.
+- Ausência de testes e CI/CD aumenta risco de regressão.
+- Possíveis tabelas sem RLS/coverage total (necessita auditoria). 
+- Divergência entre “planejado/documentado” e “aplicado” (ex.: pré‑faturas no DB) pode causar falhas em runtime.
 
 ---
 
-# 🎉 **VITTASYSTEM ENTERPRISE COMPLETO!** 🎉
+## 📋 Tabela de Conformidade (Planejado x Real)
 
-## 🏆 **IMPLEMENTAÇÃO 100% FINALIZADA**
-
-**Sistema enterprise de gestão para clínicas com 9.500+ linhas TypeScript, 18 componentes React especializados, sistema financeiro completo (6 fases), compliance legal total e zero erros. Pronto para produção imediata!**
+- Catálogo TUSS:
+  - Planejado: 2.000+ serviços multidisciplinares
+  - Real: 31 serviços no tenant modelo (seed parcial) – ajustar
+- Pré‑faturas Profissionais (DB):
+  - Planejado: tabelas e integrações end‑to‑end
+  - Real: componentes/serviços frontend presentes; verificar/migrar schema no banco
+- Replicação tenant modelo:
+  - Planejado: auto‑seed para novos tenants
+  - Real: ainda sem rotina automatizada (apenas documentação)
+- Segurança/Tests:
+  - Planejado: suite de testes, pentest básico
+  - Real: sem suíte automatizada/CI – implementar
 
 ---
 
-**© 2025 VittaSystem Enterprise - Plataforma Completa de Gestão para Clínicas**
+## 🛠️ Plano de Sprint Proposto (1 semana)
 
-*🚀 Transformando a gestão de clínicas através de tecnologia enterprise! 🚀*
+### Objetivo
+Fechar lacunas críticas de dados, segurança e integração multi‑tenant para habilitar testes end‑to‑end com dados reais e onboarding de novos tenants.
 
-**🎊 ENTERPRISE SYSTEM READY FOR PRODUCTION! 🎊**
+### Escopo Técnico
+1) Seeds e Migrações (Dia 1)
+- Corrigir scripts de seed para `services` (resolver `services_specialty_category_check`)
+- Backfill de `tenant_id` e `NOT NULL` nas tabelas críticas (`services`, `quotes`, `contracts`, etc.)
+- Verificar/Aplicar migrations das tabelas de pré‑faturas (se ausentes, criar)
 
-**✨ 9.500+ linhas • 18 componentes • 6 fases • Zero erros • 100% enterprise ✨**
+2) Replicação Tenant Modelo (Dia 2)
+- Implementar função SQL/Edge Function para replicar dados do tenant modelo → novo tenant (services, chart_of_accounts, templates, etc.)
+- Endpoint/Service `provisionNewTenant(tenantId)`
+
+3) Integrações Frontend/Services (Dias 3–4)
+- Implementar métodos TODO no `FinancialService`/services clínicos (profissionais, materiais, contratos, agendamentos)
+- Substituir qualquer dependência de mock residual
+
+4) Segurança e RLS (Dia 5)
+- Auditoria de RLS por tabela (checklist) + testes de acesso por role/tenant
+- Adicionar testes automatizados mínimos: login, carregar perfil, listar serviços, criar agendamento, gerar orçamento
+
+5) DevOps/Qualidade (Contínuo)
+- Configurar GitHub Actions: lint + build + testes (CI)
+- Documentar `.env` para staging/produção e RESEND (convites)
+
+### Entregáveis
+- Seeds consistentes e reset passando
+- Função de provisionamento de novo tenant com replicação do modelo
+- Integrações substituindo TODOs críticos (agendamento/contratos/materiais)
+- Testes automatizados mínimos (smoke/E2E parcial)
+- CI com lint/build/tests
+
+### Critérios de Sucesso
+- `supabase db reset` executa sem erro
+- Criar novo tenant → dados do modelo replicados automaticamente
+- Login → Dashboard → Fluxos clínicos/financeiros básicos funcionam com dados do tenant
+- 100% das tabelas críticas com RLS validado
+- Pipeline CI “verde” (lint/build/test)
+
+---
+
+## 🔎 Referências e Boas Práticas (Comunidade)
+- Supabase Auth + multi‑tenant via JWT custom claims (`user_metadata.tenant_id`)
+- RLS por coluna `tenant_id` e policies por role – exemplos oficiais Supabase
+- Seeds modulares por tenant + função de provisionamento
+- CI para Vite + React + Supabase (GitHub Actions) – templates públicos
+
+---
+
+## 📞 Suporte e Contatos
+- Supabase Studio (local): `http://127.0.0.1:54323`
+- Edge Functions: `supabase/functions/*`
+- Documentação detalhada: pasta `docs/`
+
+---
+
+## ✅ Status Geral
+Sistema operacional em ambiente local com multi‑tenant, módulos clínicos e financeiros implementados em grande parte, dados do tenant modelo consistentes e login funcional. Principais próximos passos: consolidar seeds/migrations, automação de replicação para novos tenants, integrações de serviços faltantes e testes/CI.
