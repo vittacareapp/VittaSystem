@@ -484,7 +484,7 @@ psql -f scripts/aplicar_tenant_modelo_completo.sql
 - **Role:** `gestao` (dashboards, relatórios consolidados, configurações)
 
 ### **🏢 Tenant Modelo:**
-- **ID:** `11111111-1111-1111-1111-111111111111`
+- **ID:** `00000000-0000-0000-0000-000000000001` (UUID Sequencial)
 - **Nome:** Tenant Modelo (nomenclatura LGPD aplicada)
 - **Dados:** 125+ registros preservados + ciclo completo funcional
 - **Status:** ✅ 100% Pronto para testes de todas as funcionalidades

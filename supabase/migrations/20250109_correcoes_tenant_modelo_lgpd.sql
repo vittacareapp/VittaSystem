@@ -2,13 +2,13 @@
 -- CORREÇÕES PONTUAIS TENANT MODELO - LGPD COMPLIANCE
 -- Data: 09/01/2025
 -- Objetivo: Corrigir nomenclatura LGPD preservando TODOS os dados existentes
--- Tenant: 11111111-1111-1111-1111-111111111111 (preservado)
+-- Tenant: 00000000-0000-0000-0000-000000000001 (preservado)
 -- =====================================================
 
 -- ===== CORREÇÃO 1: NOME DO TENANT =====
 UPDATE tenants 
 SET name = 'Tenant Modelo'
-WHERE id = '11111111-1111-1111-1111-111111111111';
+WHERE id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== CORREÇÃO 2: EMAILS PARA @tenantdemo.local =====
 UPDATE profiles 
@@ -33,7 +33,7 @@ SET email = REPLACE(email, '@clinicasaojoao.com.br', '@tenantdemo.local'),
       WHEN last_name = 'Costa' THEN 'Periodontia'
       ELSE last_name
     END
-WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== CORREÇÃO 3: AUTH.USERS EMAILS =====
 UPDATE auth.users 
@@ -43,7 +43,7 @@ SET email = REPLACE(email, '@clinicasaojoao.com.br', '@tenantdemo.local'),
       '{email}', 
       to_jsonb(REPLACE(email, '@clinicasaojoao.com.br', '@tenantdemo.local'))
     )
-WHERE raw_user_meta_data->>'tenant_id' = '11111111-1111-1111-1111-111111111111';
+WHERE raw_user_meta_data->>'tenant_id' = '00000000-0000-0000-0000-000000000001';
 
 -- ===== CORREÇÃO 4: USERS TABLE =====
 UPDATE users 
@@ -75,7 +75,7 @@ SET first_name = CASE
       ELSE 'Modelo'
     END,
     email = REPLACE(email, '@email.com', '@tenantdemo.local')
-WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== ADIÇÃO 1: USUÁRIOS DE TESTE =====
 -- Usuário Clínica
@@ -90,7 +90,7 @@ INSERT INTO auth.users (
   NOW(), 
   NOW(),
   '{"provider": "email", "providers": ["email"]}',
-  '{"name": "Profissional Clínica", "tenant_id": "11111111-1111-1111-1111-111111111111"}',
+  '{"name": "Profissional Clínica", "tenant_id": "00000000-0000-0000-0000-000000000001"}',
   false,
   'authenticated'
 ) ON CONFLICT (id) DO NOTHING;
@@ -99,7 +99,7 @@ INSERT INTO users (
   id, tenant_id, name, email, role, active, created_at, updated_at
 ) VALUES (
   '33333333-3333-3333-3333-333333333333',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Profissional Clínica',
   'clinica@tenantdemo.local',
   'clinica',
@@ -114,7 +114,7 @@ INSERT INTO profiles (
   hourly_rate, commission_rate, cpf, phone, active, created_at, updated_at
 ) VALUES (
   '33333333-3333-3333-3333-333333333333',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Profissional',
   'Clínica',
   'clinica@tenantdemo.local',
@@ -143,7 +143,7 @@ INSERT INTO auth.users (
   NOW(),
   NOW(),
   '{"provider": "email", "providers": ["email"]}',
-  '{"name": "Profissional Financeiro", "tenant_id": "11111111-1111-1111-1111-111111111111"}',
+  '{"name": "Profissional Financeiro", "tenant_id": "00000000-0000-0000-0000-000000000001"}',
   false,
   'authenticated'
 ) ON CONFLICT (id) DO NOTHING;
@@ -152,7 +152,7 @@ INSERT INTO users (
   id, tenant_id, name, email, role, active, created_at, updated_at
 ) VALUES (
   '44444444-4444-4444-4444-444444444444',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Profissional Financeiro',
   'financeiro@tenantdemo.local',
   'financeiro',
@@ -167,7 +167,7 @@ INSERT INTO profiles (
   hourly_rate, commission_rate, cpf, phone, active, created_at, updated_at
 ) VALUES (
   '44444444-4444-4444-4444-444444444444',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Profissional',
   'Financeiro',
   'financeiro@tenantdemo.local',
@@ -196,7 +196,7 @@ INSERT INTO auth.users (
   NOW(),
   NOW(),
   '{"provider": "email", "providers": ["email"]}',
-  '{"name": "Profissional Gestão", "tenant_id": "11111111-1111-1111-1111-111111111111"}',
+  '{"name": "Profissional Gestão", "tenant_id": "00000000-0000-0000-0000-000000000001"}',
   false,
   'authenticated'
 ) ON CONFLICT (id) DO NOTHING;
@@ -205,7 +205,7 @@ INSERT INTO users (
   id, tenant_id, name, email, role, active, created_at, updated_at
 ) VALUES (
   '55555555-5555-5555-5555-555555555555',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Profissional Gestão',
   'gestao@tenantdemo.local',
   'gestao', 
@@ -220,7 +220,7 @@ INSERT INTO profiles (
   hourly_rate, commission_rate, cpf, phone, active, created_at, updated_at
 ) VALUES (
   '55555555-5555-5555-5555-555555555555',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Profissional',
   'Gestão',
   'gestao@tenantdemo.local',

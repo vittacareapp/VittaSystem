@@ -1,17 +1,17 @@
 -- =====================================================
 -- SEED CONSOLIDADO FINAL - TENANT MODELO COMPLETO
--- Data: 09/01/2025
+-- Data: 09/01/2025 - ATUALIZADO UUID SEQUENCIAL
 -- Objetivo: Aplicar TODOS os dados necessários no tenant modelo único
--- Tenant: 11111111-1111-1111-1111-111111111111 (Tenant Modelo)
+-- Tenant: 00000000-0000-0000-0000-000000000001 (Tenant Modelo - UUID Sequencial)
 -- IMPORTANTE: Este é o ÚNICO seed que precisa ser executado
 -- =====================================================
 
 -- Limpar dados duplicados/antigos antes de inserir novos
-DELETE FROM wizard_atendimentos WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
-DELETE FROM wizard_avaliacoes WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
-DELETE FROM fichas_avaliacao WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
-DELETE FROM suppliers WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
-DELETE FROM purchase_orders WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
+DELETE FROM wizard_atendimentos WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
+DELETE FROM wizard_avaliacoes WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
+DELETE FROM fichas_avaliacao WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
+DELETE FROM suppliers WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
+DELETE FROM purchase_orders WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== PARTE 1: DADOS LGPD COMPLEMENTARES (PACIENTES + PROFISSIONAIS) =====
 
@@ -21,7 +21,7 @@ INSERT INTO patients (
   gender, address, emergency_contact, insurance_info, status, created_at
 )
 SELECT 
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Paciente ' || generate_series || 'A',
   'Odontologia',
   'paciente' || generate_series || 'a.odontologia@tenantdemo.local',
@@ -37,7 +37,7 @@ SELECT
 FROM generate_series(4, 21) AS generate_series
 WHERE NOT EXISTS (
   SELECT 1 FROM patients 
-  WHERE tenant_id = '11111111-1111-1111-1111-111111111111' 
+  WHERE tenant_id = '00000000-0000-0000-0000-000000000001' 
   AND email = 'paciente' || generate_series || 'a.odontologia@tenantdemo.local'
 );
 
@@ -46,11 +46,11 @@ INSERT INTO suppliers (
   tenant_id, name, cnpj, contact_name, email, phone, address, category, payment_terms, active, created_at
 )
 VALUES
-('11111111-1111-1111-1111-111111111111', 'Fornecedor 1A Materiais Odontológicos', '11111111000111', 'Fornecedor 1A Materiais', 'vendas@fornecedor1a.tenantdemo.local', '(11) 1111-1111', '{"street": "Rua Materiais, 111", "city": "São Paulo", "state": "SP", "zip": "01111-111"}', 'MATERIALS', '30 dias', true, NOW() - INTERVAL '60 days'),
-('11111111-1111-1111-1111-111111111111', 'Fornecedor 2A Equipamentos', '22222222000222', 'Fornecedor 2A Equipamentos', 'vendas@fornecedor2a.tenantdemo.local', '(11) 2222-2222', '{"street": "Av Equipamentos, 222", "city": "São Paulo", "state": "SP", "zip": "02222-222"}', 'EQUIPMENT', '45 dias', true, NOW() - INTERVAL '45 days'),
-('11111111-1111-1111-1111-111111111111', 'Fornecedor 1A Medicamentos', '33333333000333', 'Fornecedor 1A Medicamentos', 'vendas@fornecedor1a.farmacia.tenantdemo.local', '(11) 3333-3333', '{"street": "Rua Farmácia, 333", "city": "São Paulo", "state": "SP", "zip": "03333-333"}', 'MEDICATION', '21 dias', true, NOW() - INTERVAL '30 days'),
-('11111111-1111-1111-1111-111111111111', 'Fornecedor 1A Próteses', '44444444000444', 'Fornecedor 1A Próteses', 'vendas@fornecedor1a.lab.tenantdemo.local', '(11) 4444-4444', '{"street": "Rua Laboratório, 444", "city": "São Paulo", "state": "SP", "zip": "04444-444"}', 'LABORATORY', '15 dias', true, NOW() - INTERVAL '25 days'),
-('11111111-1111-1111-1111-111111111111', 'Fornecedor 1A Serviços', '55555555000555', 'Fornecedor 1A Serviços', 'vendas@fornecedor1a.utilities.tenantdemo.local', '(11) 5555-5555', '{"street": "Av Serviços, 555", "city": "São Paulo", "state": "SP", "zip": "05555-555"}', 'SERVICES', '10 dias', true, NOW() - INTERVAL '20 days')
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Materiais Odontológicos', '11111111000111', 'Fornecedor 1A Materiais', 'vendas@fornecedor1a.tenantdemo.local', '(11) 1111-1111', '{"street": "Rua Materiais, 111", "city": "São Paulo", "state": "SP", "zip": "01111-111"}', 'MATERIALS', '30 dias', true, NOW() - INTERVAL '60 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 2A Equipamentos', '22222222000222', 'Fornecedor 2A Equipamentos', 'vendas@fornecedor2a.tenantdemo.local', '(11) 2222-2222', '{"street": "Av Equipamentos, 222", "city": "São Paulo", "state": "SP", "zip": "02222-222"}', 'EQUIPMENT', '45 dias', true, NOW() - INTERVAL '45 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Medicamentos', '33333333000333', 'Fornecedor 1A Medicamentos', 'vendas@fornecedor1a.farmacia.tenantdemo.local', '(11) 3333-3333', '{"street": "Rua Farmácia, 333", "city": "São Paulo", "state": "SP", "zip": "03333-333"}', 'MEDICATION', '21 dias', true, NOW() - INTERVAL '30 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Próteses', '44444444000444', 'Fornecedor 1A Próteses', 'vendas@fornecedor1a.lab.tenantdemo.local', '(11) 4444-4444', '{"street": "Rua Laboratório, 444", "city": "São Paulo", "state": "SP", "zip": "04444-444"}', 'LABORATORY', '15 dias', true, NOW() - INTERVAL '25 days'),
+('00000000-0000-0000-0000-000000000001', 'Fornecedor 1A Serviços', '55555555000555', 'Fornecedor 1A Serviços', 'vendas@fornecedor1a.utilities.tenantdemo.local', '(11) 5555-5555', '{"street": "Av Serviços, 555", "city": "São Paulo", "state": "SP", "zip": "05555-555"}', 'SERVICES', '10 dias', true, NOW() - INTERVAL '20 days')
 ON CONFLICT (tenant_id, cnpj) DO NOTHING;
 
 -- ===== PARTE 3: WIZARDS DE AVALIAÇÃO (18 COMPLETOS) =====
@@ -122,7 +122,7 @@ SELECT
   ),
   NOW() - ((ROW_NUMBER() OVER()) || ' days')::interval
 FROM patients p 
-WHERE p.tenant_id = '11111111-1111-1111-1111-111111111111'
+WHERE p.tenant_id = '00000000-0000-0000-0000-000000000001'
 ORDER BY p.created_at
 LIMIT 18;
 
@@ -150,7 +150,7 @@ SELECT
   'active',
   wa.created_at
 FROM wizard_avaliacoes wa
-WHERE wa.tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE wa.tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== PARTE 5: WIZARDS DE ATENDIMENTO (12 EXECUÇÕES) =====
 INSERT INTO wizard_atendimentos (
@@ -196,7 +196,7 @@ SELECT
   ),
   NOW() - ((ROW_NUMBER() OVER()) || ' days')::interval
 FROM fichas_avaliacao fa
-WHERE fa.tenant_id = '11111111-1111-1111-1111-111111111111'
+WHERE fa.tenant_id = '00000000-0000-0000-0000-000000000001'
 ORDER BY fa.created_at
 LIMIT 12;
 
@@ -224,7 +224,7 @@ SELECT
   'Pedido baseado no consumo dos atendimentos realizados',
   NOW() - ((ROW_NUMBER() OVER() * 10) || ' days')::interval
 FROM suppliers s
-WHERE s.tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE s.tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- 6.2) Contas a Pagar (baseadas nos pedidos de compra)
 INSERT INTO accounts_payable (
@@ -242,7 +242,7 @@ SELECT
   po.created_at + INTERVAL '1 day'
 FROM purchase_orders po
 JOIN suppliers s ON po.supplier_id = s.id
-WHERE po.tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE po.tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- 6.3) Contas a Receber (baseadas nos contratos dos wizards)
 INSERT INTO accounts_receivable (
@@ -259,7 +259,7 @@ SELECT
   wa.sale_conversion->>'payment_method',
   wa.created_at + INTERVAL '1 day'
 FROM wizard_avaliacoes wa
-WHERE wa.tenant_id = '11111111-1111-1111-1111-111111111111'
+WHERE wa.tenant_id = '00000000-0000-0000-0000-000000000001'
 AND wa.sale_conversion->>'converted' = 'true';
 
 -- 6.4) Lançamentos Contábeis (receitas dos tratamentos)
@@ -278,7 +278,7 @@ SELECT
   'receita',
   ar.created_at
 FROM accounts_receivable ar
-WHERE ar.tenant_id = '11111111-1111-1111-1111-111111111111'
+WHERE ar.tenant_id = '00000000-0000-0000-0000-000000000001'
 AND ar.status = 'paid';
 
 -- 6.5) Lançamentos Contábeis (despesas com fornecedores)
@@ -297,7 +297,7 @@ SELECT
   'despesa',
   ap.created_at
 FROM accounts_payable ap
-WHERE ap.tenant_id = '11111111-1111-1111-1111-111111111111'
+WHERE ap.tenant_id = '00000000-0000-0000-0000-000000000001'
 AND ap.status = 'paid';
 
 -- 6.6) Atualizar saldos das contas bancárias baseado nos lançamentos
@@ -312,7 +312,7 @@ SET current_balance = initial_balance +
     FROM accounting_entries ae
     WHERE ae.tenant_id = ba.tenant_id
   ), 0)
-WHERE tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE tenant_id = '00000000-0000-0000-0000-000000000001';
 
 -- ===== RESUMO DE APLICAÇÃO =====
 SELECT 
@@ -333,4 +333,4 @@ FULL OUTER JOIN wizard_atendimentos wat ON wat.tenant_id = p.tenant_id
 FULL OUTER JOIN fichas_avaliacao fa ON fa.tenant_id = p.tenant_id
 FULL OUTER JOIN accounts_receivable ar ON ar.tenant_id = p.tenant_id
 FULL OUTER JOIN accounts_payable ap ON ap.tenant_id = p.tenant_id
-WHERE p.tenant_id = '11111111-1111-1111-1111-111111111111';
+WHERE p.tenant_id = '00000000-0000-0000-0000-000000000001';

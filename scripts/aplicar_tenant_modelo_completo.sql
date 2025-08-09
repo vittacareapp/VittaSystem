@@ -40,7 +40,7 @@ LEFT JOIN accounts_receivable ar ON ar.tenant_id = t.id
 LEFT JOIN accounts_payable ap ON ap.tenant_id = t.id
 LEFT JOIN bank_accounts ba ON ba.tenant_id = t.id
 LEFT JOIN chart_of_accounts coa ON coa.tenant_id = t.id
-WHERE t.id = '11111111-1111-1111-1111-111111111111'
+WHERE t.id = '00000000-0000-0000-0000-000000000001'
 GROUP BY t.id, t.name;
 
 -- CREDENCIAIS FINAIS
@@ -60,7 +60,7 @@ SELECT
     ELSE u.role || '123'
   END as "🔒 Senha"
 FROM users u
-WHERE u.tenant_id = '11111111-1111-1111-1111-111111111111'
+WHERE u.tenant_id = '00000000-0000-0000-0000-000000000001'
 AND u.active = true
 ORDER BY 
   CASE u.role 
