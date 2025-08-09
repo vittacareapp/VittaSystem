@@ -1,30 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Controle de mock por variável de ambiente (apenas dev)
-const FORCE_MOCK = import.meta.env.VITE_FORCE_MOCK === 'true';
-
-// Flag interna (não forçar mock por padrão)
-let _forceMockMode = FORCE_MOCK;
-
-// Apenas em browser, respeitar preferência explícita do dev via localStorage
-if (typeof window !== 'undefined') {
-  if (FORCE_MOCK) {
-    localStorage.setItem('force_mock_mode', 'true');
-    _forceMockMode = true;
-    console.log('VittaCare: DEMO mock habilitado explicitamente (VITE_FORCE_MOCK=true)');
-  } else {
-    localStorage.removeItem('force_mock_mode');
-  }
-}
-
+// Configuração direta do Supabase (sem fallbacks mock)
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+// Validar configurações obrigatórias
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY são obrigatórias');
+}
+
 // Cliente Supabase
-export const supabase = createClient(
-  supabaseUrl || 'https://placeholder.supabase.co',
-  supabaseAnonKey || 'placeholder-key'
-);
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 export const CURRENT_TENANT_ID = '11111111-1111-1111-1111-111111111111';
 export const CURRENT_USER_ID = '22222222-2222-2222-2222-222222222222';
@@ -42,9 +28,6 @@ export const setTenantContext = async (tenantId: string) => {
 
 export const getCurrentTenant = async () => {
   try {
-    if (!isUsingSupabase()) {
-      return CURRENT_TENANT_ID;
-    }
     const { data: { user } } = await supabase.auth.getUser();
     if (user?.user_metadata?.tenant_id) {
       return user.user_metadata.tenant_id;
@@ -52,31 +35,14 @@ export const getCurrentTenant = async () => {
   } catch (error) {
     console.warn('Could not get current tenant:', error);
   }
-  return CURRENT_TENANT_ID; // Fallback apenas para demo
+  return CURRENT_TENANT_ID; // Fallback para tenant demo
 };
 
-export const isUsingSupabase = () => {
-  if (_forceMockMode) {
-    return false;
-  }
-  const hasValidCredentials = !!(
-    supabaseUrl && supabaseAnonKey &&
-    supabaseUrl !== '' && supabaseAnonKey !== '' &&
-    supabaseUrl !== 'https://placeholder.supabase.co' &&
-    supabaseAnonKey !== 'placeholder-key'
-  );
-  return hasValidCredentials;
-};
+// Função removida - sempre usar Supabase
 
 export const testSupabaseSchema = async () => {
-  if (_forceMockMode) {
-    return { success: false, message: 'Using mock mode' };
-  }
-  if (!isUsingSupabase()) {
-    return { success: false, message: 'Supabase not configured' };
-  }
   try {
-    const criticalTables = ['tenants', 'profiles', 'patients', 'professionals', 'services'];
+    const criticalTables = ['tenants', 'profiles', 'patients', 'services'];
     for (const table of criticalTables) {
       const { error } = await supabase.from(table).select('id').limit(1);
       if (error?.code === '42P01') {
@@ -90,7 +56,6 @@ export const testSupabaseSchema = async () => {
 };
 
 export const initializeDemoTenant = async () => {
-  if (!isUsingSupabase()) return;
   try {
     const { data: existingTenant } = await supabase
       .from('tenants')
@@ -106,9 +71,6 @@ export const initializeDemoTenant = async () => {
 };
 
 export const testSupabaseConnection = async () => {
-  if (!isUsingSupabase()) {
-    return { success: false, message: 'Supabase not configured' };
-  }
   try {
     const { error } = await supabase.from('tenants').select('id').limit(1);
     if (error) return { success: false, message: error.message };

@@ -1,38 +1,28 @@
-import { supabase, isUsingSupabase, CURRENT_TENANT_ID, CURRENT_USER_ID } from '../lib/supabase';
+import { supabase, CURRENT_TENANT_ID, CURRENT_USER_ID } from '../lib/supabase';
 import { getDatabase } from '../lib/database';
 
 export class FinancialService {
   
   static getClient() {
-    if (isUsingSupabase()) {
-      return supabase;
-    } else {
-      return getDatabase();
-    }
+    return supabase;
   }
 
   static async getCurrentTenantId(): Promise<string> {
-    if (isUsingSupabase()) {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        return user?.user_metadata?.tenant_id || CURRENT_TENANT_ID;
-      } catch (error) {
-        return CURRENT_TENANT_ID;
-      }
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      return user?.user_metadata?.tenant_id || CURRENT_TENANT_ID;
+    } catch (error) {
+      return CURRENT_TENANT_ID;
     }
-    return CURRENT_TENANT_ID;
   }
 
   static async getCurrentUserId(): Promise<string> {
-    if (isUsingSupabase()) {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        return user?.id || CURRENT_USER_ID;
-      } catch (error) {
-        return CURRENT_USER_ID;
-      }
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      return user?.id || CURRENT_USER_ID;
+    } catch (error) {
+      return CURRENT_USER_ID;
     }
-    return CURRENT_USER_ID;
   }
 
   // ===== PATIENTS =====
