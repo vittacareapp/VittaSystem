@@ -452,41 +452,35 @@ Credenciais Tenant Modelo:
 
 ---
 
-## 🔐 **Credenciais de Acesso - Sistema de Testes**
+## 🔑 **Credenciais do Sistema (ATUALIZADAS)**
 
-### **✅ MIGRAÇÃO UUID CONCLUÍDA COM SUCESSO!**
+### **🏥 Tenant Modelo: `00000000-0000-0000-0000-000000000001`**
 
-🎉 **TENANT MODELO MIGRADO COM SUCESSO:**
-- **UUID ANTES:** `11111111-1111-1111-1111-111111111111`
-- **UUID DEPOIS:** `00000000-0000-0000-0000-000000000001`
-- **PRÓXIMO TENANT:** `00000000-0000-0000-0000-000000000002` (sequência lógica)
-- **TENANT TESTE REMOVIDO:** Sistema limpo e organizado
-
-### **📊 DADOS MODELO COMPLETOS E FUNCIONAIS:**
-- ✅ **7 Profiles** profissionais LGPD (nomes modelo)
-- ✅ **11 Patients** modelo LGPD (nomenclatura padrão)  
-- ✅ **5 Suppliers** modelo LGPD (Fornecedor 1A, 1B, 1C, 2A, 2B)
-- ✅ **182 Services** TUSS completos
-- ✅ **19 Chart of Accounts** migrados
-- ✅ **1 Usuário Auth** funcionando (admin login testado)
-- ✅ **Zero dados reais** (100% LGPD compliant)
-
-### **🔑 USUÁRIO ADMIN PRINCIPAL CONFIGURADO:**
+#### **👨‍💼 Administrador Principal**
 - **Email:** `admin@tenantdefault.local`
 - **Senha:** `TenantModelo2025!`
-- **Tenant ID:** `00000000-0000-0000-0000-000000000001`
-- **Status:** ✅ ✅ TESTADO E FUNCIONANDO - LOGIN OK!
+- **Perfil:** Administrador completo do sistema
 
-### **📋 USUÁRIOS ADICIONAIS (Criar via sistema):**
-- **🏥 Clínica:** Para ser criado via interface de usuários
-- **💰 Financeiro:** Para ser criado via interface de usuários  
-- **📊 Gestão:** Para ser criado via interface de usuários
+#### **👩‍⚕️ Usuários Profissionais Modelo (LGPD Compliant)**
+1. **Email:** `profissional01@tenantdemo.local` | **Senha:** `Profissional1A2025!`
+2. **Email:** `profissional02@tenantdemo.local` | **Senha:** `Profissional1B2025!`
+3. **Email:** `profissional03@tenantdemo.local` | **Senha:** `Profissional1C2025!`
+4. **Email:** `profissional04@tenantdemo.local` | **Senha:** `Profissional2A2025!`
+5. **Email:** `profissional05@tenantdemo.local` | **Senha:** `Profissional2B2025!`
+6. **Email:** `profissional06@tenantdemo.local` | **Senha:** `Profissional2C2025!`
 
-### **🏢 Tenant Modelo Final:**
-- **ID:** `00000000-0000-0000-0000-000000000001` (UUID Sequencial)
-- **Nome:** Tenant Modelo (nomenclatura LGPD aplicada)
-- **Dados:** Sistema completamente funcional com dados reais preservados
-- **Status:** ✅ 100% Funcional - PRONTO PARA TESTES IMEDIATOS
+#### **🏢 Usuários por Módulo**
+- **Clínica:** `clinica@tenantdemo.local` | Senha: `clinica123`
+- **Financeiro:** `financeiro@tenantdemo.local` | Senha: `financeiro123`
+- **Gestão:** `gestao@tenantdemo.local` | Senha: `gestao123`
+
+### ✅ **Status LGPD: 100% COMPLIANT**
+- ✅ Todos os emails seguem padrão modelo (@tenantdemo.local)
+- ✅ Nenhum nome real no sistema
+- ✅ Nomenclatura padronizada para onboarding
+- ✅ Dados seguros para demonstrações
+
+**📊 Total: 10 usuários configurados e funcionais**
 
 ---
 
