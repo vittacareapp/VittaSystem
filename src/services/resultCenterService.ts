@@ -16,7 +16,7 @@ import type {
 } from '../types/resultCenter';
 
 export class ResultCenterService {
-  private readonly CURRENT_TENANT_ID = '11111111-1111-1111-1111-111111111111';
+  private readonly CURRENT_TENANT_ID = '00000000-0000-0000-0000-000000000001';
 
   /**
    * Get all result centers with filters

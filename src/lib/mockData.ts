@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 
-const TENANT_ID = '11111111-1111-1111-1111-111111111111';
+const TENANT_ID = '00000000-0000-0000-0000-000000000001';
 const USER_ID = '22222222-2222-2222-2222-222222222222';
 
 // Gerar IDs únicos para relacionamentos
