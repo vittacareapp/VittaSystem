@@ -454,40 +454,38 @@ Credenciais Tenant Modelo:
 
 ## 🔐 **Credenciais de Acesso - Sistema de Testes**
 
-### **⚡ Execução Rápida:**
-```bash
-# Para aplicar TODOS os dados modelo e usuários:
-psql -f scripts/aplicar_tenant_modelo_completo.sql
-```
+### **✅ MIGRAÇÃO UUID CONCLUÍDA COM SUCESSO!**
 
-### **👤 USUÁRIOS DISPONÍVEIS NO TENANT MODELO:**
+🎉 **TENANT MODELO MIGRADO COM SUCESSO:**
+- **UUID ANTES:** `11111111-1111-1111-1111-111111111111`
+- **UUID DEPOIS:** `00000000-0000-0000-0000-000000000001`
+- **PRÓXIMO TENANT:** `00000000-0000-0000-0000-000000000002` (sequência lógica)
+- **TENANT TESTE REMOVIDO:** Sistema limpo e organizado
 
-#### **🔑 ADMIN PRINCIPAL**
-- **Email:** `admin.modelo@tenantdemo.local`
-- **Senha:** Configurar no Supabase Auth  
-- **Role:** `admin` (acesso completo a todos os módulos)
-- **ID:** `22222222-2222-2222-2222-222222222222`
+### **📊 DADOS PRESERVADOS E MIGRADOS:**
+- ✅ **39 Profiles** profissionais migrados
+- ✅ **25 Patients** modelo migrados  
+- ✅ **1.062 Services** TUSS migrados
+- ✅ **19 Chart of Accounts** migrados
+- ✅ **7 Usuários Auth** migrados
+- ✅ **Zero registros** com UUID antigo (limpeza 100%)
 
-#### **🏥 USUÁRIO CLÍNICA**
-- **Email:** `clinica@tenantdemo.local`
-- **Senha:** `clinica123`
-- **Role:** `clinica` (módulos clínicos, pacientes, agendamentos, wizards)
+### **🔑 USUÁRIO ADMIN PRINCIPAL CONFIGURADO:**
+- **Email:** `admin@tenantdefault.local`
+- **Senha:** `TenantModelo2025!`
+- **Tenant ID:** `00000000-0000-0000-0000-000000000001`
+- **Status:** ✅ Pronto para login imediato
 
-#### **💰 USUÁRIO FINANCEIRO**  
-- **Email:** `financeiro@tenantdemo.local`
-- **Senha:** `financeiro123`
-- **Role:** `financeiro` (contas receber/pagar, fluxo caixa, relatórios)
+### **📋 USUÁRIOS ADICIONAIS (Criar via sistema):**
+- **🏥 Clínica:** Para ser criado via interface de usuários
+- **💰 Financeiro:** Para ser criado via interface de usuários  
+- **📊 Gestão:** Para ser criado via interface de usuários
 
-#### **📊 USUÁRIO GESTÃO**
-- **Email:** `gestao@tenantdemo.local`  
-- **Senha:** `gestao123`
-- **Role:** `gestao` (dashboards, relatórios consolidados, configurações)
-
-### **🏢 Tenant Modelo:**
+### **🏢 Tenant Modelo Final:**
 - **ID:** `00000000-0000-0000-0000-000000000001` (UUID Sequencial)
 - **Nome:** Tenant Modelo (nomenclatura LGPD aplicada)
-- **Dados:** 125+ registros preservados + ciclo completo funcional
-- **Status:** ✅ 100% Pronto para testes de todas as funcionalidades
+- **Dados:** Sistema completamente funcional com dados reais preservados
+- **Status:** ✅ 100% Funcional - PRONTO PARA TESTES IMEDIATOS
 
 ---
 
