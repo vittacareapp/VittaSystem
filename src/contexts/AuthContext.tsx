@@ -128,53 +128,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { success: false, error: 'Formato de email inválido' };
     }
     
-    // Handle demo credentials
-    if (sanitizedEmail === 'admin@demo.com' && password === 'demo123') {
-      // Set mock user session
-      const mockUser = {
-        id: '22222222-2222-2222-2222-222222222222',
-        email: sanitizedEmail,
-        user_metadata: { tenant_id: '11111111-1111-1111-1111-111111111111' }
-      };
-      
-      const mockProfile = {
-        id: '22222222-2222-2222-2222-222222222222',
-        tenant_id: '11111111-1111-1111-1111-111111111111',
-        first_name: 'Admin',
-        last_name: 'Demo',
-        email: sanitizedEmail,
-        role: 'admin',
-        professional_type: 'dentist',
-        module_permissions: {
-          clinical: ['patients', 'appointments', 'prostheses', 'orthodontic', 'services_catalog'],
-          financial: ['contracts', 'sales', 'purchases', 'accounts_receivable', 'accounts_payable', 'cash_flow'],
-          management: ['suppliers', 'accounting_entries', 'budget', 'reports', 'chart_of_accounts', 'settings']
-        },
-        status: 'active'
-      };
-      
-      const mockTenant = {
-        id: '11111111-1111-1111-1111-111111111111',
-        name: 'Clínica São João',
-        cnpj: '12.345.678/0001-90',
-        email: 'contato@clinicasaojoao.com.br',
-        phone: '(11) 3456-7890',
-        onboarding_completed: true,
-        plan: 'premium'
-      };
-      
-      setUser(mockUser as any);
-      setProfile(mockProfile as any);
-      setTenant(mockTenant as any);
-      setSession({ user: mockUser } as any);
-      
-      return { success: true };
-    }
-    
-    // Check if using Supabase or mock mode
-    if (!isUsingSupabase()) {
-      return { success: false, error: 'Credenciais inválidas. Use admin@demo.com / demo123 para a conta demo.' };
-    }
+    // Sempre usar autenticação Supabase
     
     try {
       const { data, error } = await supabase.auth.signInWithPassword({

@@ -1,38 +1,28 @@
-import { supabase, isUsingSupabase, CURRENT_TENANT_ID, CURRENT_USER_ID } from '../lib/supabase';
+import { supabase, CURRENT_TENANT_ID, CURRENT_USER_ID } from '../lib/supabase';
 import { getDatabase } from '../lib/database';
 
 export class FinancialService {
   
   static getClient() {
-    if (isUsingSupabase()) {
-      return supabase;
-    } else {
-      return getDatabase();
-    }
+    return supabase;
   }
 
   static async getCurrentTenantId(): Promise<string> {
-    if (isUsingSupabase()) {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        return user?.user_metadata?.tenant_id || CURRENT_TENANT_ID;
-      } catch (error) {
-        return CURRENT_TENANT_ID;
-      }
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      return user?.user_metadata?.tenant_id || CURRENT_TENANT_ID;
+    } catch (error) {
+      return CURRENT_TENANT_ID;
     }
-    return CURRENT_TENANT_ID;
   }
 
   static async getCurrentUserId(): Promise<string> {
-    if (isUsingSupabase()) {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        return user?.id || CURRENT_USER_ID;
-      } catch (error) {
-        return CURRENT_USER_ID;
-      }
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      return user?.id || CURRENT_USER_ID;
+    } catch (error) {
+      return CURRENT_USER_ID;
     }
-    return CURRENT_USER_ID;
   }
 
   // ===== PATIENTS =====
@@ -128,8 +118,9 @@ export class FinancialService {
     try {
       const client = this.getClient();
       const { data, error } = await client
-        .from('professionals')
+        .from('profiles')
         .select('*')
+        .eq('role', 'professional')
         .order('first_name');
 
       if (error) throw error;
@@ -144,9 +135,10 @@ export class FinancialService {
     try {
       const client = this.getClient();
       const { data, error } = await client
-        .from('professionals')
+        .from('profiles')
         .insert([{
           ...professionalData,
+          role: 'professional',
           tenant_id: await this.getCurrentTenantId()
         }])
         .select()
@@ -164,7 +156,7 @@ export class FinancialService {
     try {
       const client = this.getClient();
       const { data, error } = await client
-        .from('professionals')
+        .from('profiles')
         .update(updates)
         .eq('id', id)
         .select()
@@ -182,8 +174,8 @@ export class FinancialService {
     try {
       const client = this.getClient();
       const { error } = await client
-        .from('professionals')
-        .delete()
+        .from('profiles')
+        .update({ status: 'inactive' })
         .eq('id', id);
 
       if (error) throw error;
@@ -203,7 +195,7 @@ export class FinancialService {
         .select(`
           *,
           patient:patients(*),
-          dentist:profiles(*)
+          professional:profiles(*)
         `)
         .order('start_time');
 
@@ -382,7 +374,7 @@ export class FinancialService {
         .from('accounts_receivable')
         .select(`
           *,
-          customer:customers(*),
+          patient:patients(*),
           cost_center:cost_centers(*)
         `)
         .order('due_date');
@@ -558,15 +550,15 @@ export class FinancialService {
     }
   }
 
-  // ===== CUSTOMERS =====
+  // ===== CUSTOMERS (mapped to patients) =====
   static async getCustomers() {
     try {
       const client = this.getClient();
       const { data, error } = await client
-        .from('customers')
+        .from('patients')
         .select('*')
         .eq('active', true)
-        .order('name');
+        .order('first_name');
 
       if (error) throw error;
       return data || [];
@@ -602,7 +594,7 @@ export class FinancialService {
         .from('contracts')
         .select(`
           *,
-          customer:customers(*)
+          patient:patients(*)
         `)
         .order('created_at', { ascending: false });
 
@@ -727,7 +719,7 @@ export class FinancialService {
         .from('quotes')
         .select(`
           *,
-          customer:customers(*),
+          patient:patients(*),
           quote_items:quote_items(*)
         `)
         .order('created_at', { ascending: false });
@@ -796,6 +788,87 @@ export class FinancialService {
   }
 
   // ===== DASHBOARD =====
+  static async getDashboardData() {
+    try {
+      const kpis = await this.getDashboardKPIs();
+      const charts = await this.getMonthlyRevenueExpenses();
+      
+      return {
+        // KPIs básicos
+        monthlyRevenue: `R$ ${kpis.monthlyRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        accountsReceivable: `R$ ${kpis.totalReceivable.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        accountsPayable: `R$ ${kpis.totalPayable.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        cashFlow: `R$ ${kpis.bankBalance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        
+        // Métricas calculadas
+        profitMargin: `${((kpis.netProfit / kpis.monthlyRevenue) * 100).toFixed(1)}%`,
+        defaultRate: `${((kpis.overdueReceivable / kpis.totalReceivable) * 100).toFixed(1)}%`,
+        averageROI: `${(((kpis.monthlyRevenue - kpis.monthlyExpenses) / kpis.monthlyExpenses) * 100).toFixed(1)}%`,
+        currentLiquidity: (kpis.bankBalance / kpis.totalPayable).toFixed(2),
+        
+        // Trends (simulado para demo)
+        revenueChange: '+12.5%',
+        receivableChange: '+8.3%',
+        payableChange: '-5.2%',
+        cashFlowChange: '+15.7%',
+        marginChange: '+2.1%',
+        defaultChange: '-1.8%',
+        roiChange: '+4.3%',
+        liquidityChange: '+6.9%',
+        
+        // Trends direction
+        revenueTrend: 'up',
+        receivableTrend: 'up',
+        payableTrend: 'down',
+        cashFlowTrend: 'up',
+        marginTrend: 'up',
+        defaultTrend: 'down',
+        roiTrend: 'up',
+        liquidityTrend: 'up',
+        
+        // Dados dos gráficos
+        revenueChart: charts,
+        
+        // Resumo financeiro
+        totalRevenue: `R$ ${kpis.monthlyRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        totalExpenses: `R$ ${kpis.monthlyExpenses.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+        netProfit: `R$ ${kpis.netProfit.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+      };
+    } catch (error) {
+      console.error('Erro ao carregar dados do dashboard:', error);
+      return {
+        monthlyRevenue: 'R$ 0,00',
+        accountsReceivable: 'R$ 0,00',
+        accountsPayable: 'R$ 0,00',
+        cashFlow: 'R$ 0,00',
+        profitMargin: '0%',
+        defaultRate: '0%',
+        averageROI: '0%',
+        currentLiquidity: '0',
+        revenueChange: '0%',
+        receivableChange: '0%',
+        payableChange: '0%',
+        cashFlowChange: '0%',
+        marginChange: '0%',
+        defaultChange: '0%',
+        roiChange: '0%',
+        liquidityChange: '0%',
+        revenueTrend: 'neutral',
+        receivableTrend: 'neutral',
+        payableTrend: 'neutral',
+        cashFlowTrend: 'neutral',
+        marginTrend: 'neutral',
+        defaultTrend: 'neutral',
+        roiTrend: 'neutral',
+        liquidityTrend: 'neutral',
+        revenueChart: [],
+        totalRevenue: 'R$ 0,00',
+        totalExpenses: 'R$ 0,00',
+        netProfit: 'R$ 0,00'
+      };
+    }
+  }
+
   static async getDashboardKPIs() {
     try {
       // Simular KPIs para demonstração
@@ -958,7 +1031,7 @@ export class FinancialService {
       const { data, error } = await client
         .from('contracts')
         .select('*')
-        .eq('customer_id', patientId)
+        .eq('patient_id', patientId)
         .order('created_at', { ascending: false });
 
       if (error) throw error;

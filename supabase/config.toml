@@ -55,7 +55,7 @@ schema_paths = []
 enabled = true
 # Specifies an ordered list of seed files to load during db reset.
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-sql_paths = ["./seed/demo/20250807_seed_demo.sql"]
+sql_paths = ["./seed/demo/20250807_seed_demo.sql", "./seed/demo/20250808_complete_tuss_services.sql", "./seed/demo/20250808_robust_demo_data.sql"]
 
 [realtime]
 enabled = true
