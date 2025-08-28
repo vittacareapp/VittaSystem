@@ -1,0 +1,2 @@
+id,tenant_id,first_name,last_name,email,role,cro,phone,status
+22222222-2222-2222-2222-222222222222,00000000-0000-0000-0000-000000000001,Dr. João,Silva,joao.silva@clinicasaojoao.com.br,owner,CRO-SP 12345,(11) 99999-9999,active

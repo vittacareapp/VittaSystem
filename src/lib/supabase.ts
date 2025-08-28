@@ -9,8 +9,20 @@ if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error('VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY são obrigatórias');
 }
 
-// Cliente Supabase
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Cliente Supabase com configurações específicas
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: true
+  },
+  global: {
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json'
+    }
+  }
+});
 
 export const CURRENT_TENANT_ID = '00000000-0000-0000-0000-000000000001';
 export const CURRENT_USER_ID = '22222222-2222-2222-2222-222222222222';

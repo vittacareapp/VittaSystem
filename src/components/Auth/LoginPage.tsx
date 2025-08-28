@@ -62,7 +62,7 @@ export default function LoginPage() {
           }, 15 * 60 * 1000);
         }
         
-        setError(result.error || 'Credenciais inválidas. Use admin@demo.com / demo123 para a conta demo.');
+        setError(result.error || 'Credenciais inválidas. Use admin@demo.local / admin123 para a conta demo.');
       }
     } catch (error) {
       setError('Erro inesperado. Tente novamente.');
@@ -72,8 +72,10 @@ export default function LoginPage() {
   };
 
   const handleDemoLogin = async () => {
-    setFormData({ email: 'admin@demo.com', password: 'demo123' });
-    handleSubmit({ preventDefault: () => {} } as React.FormEvent);
+    setFormData({ email: 'admin@demo.local', password: 'admin123' });
+    // Simular o submit do formulário
+    const fakeEvent = { preventDefault: () => {} } as React.FormEvent;
+    await handleSubmit(fakeEvent);
   };
 
   return (

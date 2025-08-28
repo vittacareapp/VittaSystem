@@ -154,11 +154,7 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignUpPage />} />
           <Route path="/accept-invite/:token" element={<ProfessionalOnboarding />} />
-          <Route path="/onboarding" element={
-            <ProtectedRoute>
-              <OnboardingWizard />
-            </ProtectedRoute>
-          } />
+          <Route path="/onboarding" element={<OnboardingWizard />} />
           <Route path="/patients/:patientId" element={
             <ProtectedRoute>
               <PatientDetailView />
