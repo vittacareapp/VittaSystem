@@ -109,7 +109,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.error('❌ Erro ao carregar perfil:', profileError);
         // Tentar busca direta via SQL como fallback
         try {
-          const { data: fallbackData, error: fallbackError } = await supabase.rpc('get_user_profile', { user_id: userId });
+          const { data: fallbackData, error: fallbackError } = await supabase.rpc('get_user_profile', { user_id_param: userId });
           if (!fallbackError && fallbackData) {
             profileData = fallbackData;
             profileError = null;
@@ -123,7 +123,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.error('❌ Não foi possível carregar perfil');
         
         // Fallback para dados demo se for o usuário admin@demo.local
-        if (userId === 'f953cb12-40e8-4e22-b68d-53742c8a87bd') {
+        if (userId === '3b22a90a-6b59-4380-ab04-329eafbb9c02' || userId === 'f953cb12-40e8-4e22-b68d-53742c8a87bd') {
           console.log('🔄 Usando dados demo como fallback');
           profileData = {
             id: 'f953cb12-40e8-4e22-b68d-53742c8a87bd',
