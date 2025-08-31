@@ -123,13 +123,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.error('❌ Não foi possível carregar perfil');
         
         // Fallback para dados demo se for o usuário admin@demo.local
-        if (userId === 'a448af63-64d6-40cc-8812-55727eb23abd') {
+        if (userId === 'f953cb12-40e8-4e22-b68d-53742c8a87bd') {
           console.log('🔄 Usando dados demo como fallback');
           profileData = {
-            id: 'a448af63-64d6-40cc-8812-55727eb23abd',
+            id: 'f953cb12-40e8-4e22-b68d-53742c8a87bd',
             tenant_id: '00000000-0000-0000-0000-000000000001',
             first_name: 'Admin',
-            last_name: 'Demo',
+            last_name: 'Sistema',
             role: 'admin',
             email: 'admin@demo.local',
             active: true,

@@ -440,17 +440,17 @@ SELECT
   tp.quote_valid_until,
   
   -- Dados do paciente
-  p.full_name as patient_name,
+  (p.first_name || ' ' || p.last_name) as patient_name,
   p.email as patient_email,
   p.phone as patient_phone,
   p.cpf as patient_cpf,
   
   -- Dados do dentista
-  d.full_name as dentist_name,
-  d.specialty as dentist_specialty,
+  (d.first_name || ' ' || d.last_name) as dentist_name,
+  d.specializations[1] as dentist_specialty,
   
   -- Dados da secretária
-  s.full_name as secretary_name,
+  (s.first_name || ' ' || s.last_name) as secretary_name,
   
   -- Métricas calculadas
   CASE 
@@ -529,18 +529,18 @@ INSERT INTO audit_logs (
   tenant_id,
   user_id, 
   action,
-  entity_type,
-  entity_id,
-  changes,
-  ip_address,
-  user_agent
+  table_name,
+  record_id,
+  old_values,
+  new_values,
+  ip_address
 ) VALUES (
   '00000000-0000-0000-0000-000000000001',
   NULL,
   'MIGRATION_APPLIED',
   'database',
-  '20250131_sprint1_asaas_kanban',
+  gen_random_uuid(),
+  NULL,
   '{"sprint": "1", "features": ["asaas_gateway", "kanban_board", "notifications"], "tables_created": ["payment_gateway_configurations", "payment_transactions"], "tables_modified": ["treatment_plans"], "functions_created": ["notify_quote_status_change", "update_kanban_position", "get_asaas_config"]}'::jsonb,
-  '127.0.0.1',
-  'HelixDev v2.0 - Sprint 1 Migration'
+  '127.0.0.1'
 );

@@ -95,7 +95,7 @@ INSERT INTO profiles (
   professional_type, module_permissions, status, active
 ) VALUES (
   '33333333-3333-3333-3333-333333333333',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Dr. Carlos',
   'Mendes',
   'admin',
@@ -136,7 +136,7 @@ INSERT INTO profiles (
   professional_type, module_permissions, status, active
 ) VALUES (
   '44444444-4444-4444-4444-444444444444',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Dra. Ana',
   'Rodrigues',
   'professional',
@@ -177,7 +177,7 @@ INSERT INTO profiles (
   professional_type, module_permissions, status, active
 ) VALUES (
   '55555555-5555-5555-5555-555555555555',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Dr. Roberto',
   'Silva',
   'professional',
@@ -218,7 +218,7 @@ INSERT INTO profiles (
   professional_type, module_permissions, status, active
 ) VALUES (
   '66666666-6666-6666-6666-666666666666',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Dra. Fernanda',
   'Lima',
   'professional',
@@ -259,7 +259,7 @@ INSERT INTO profiles (
   professional_type, module_permissions, status, active
 ) VALUES (
   '77777777-7777-7777-7777-777777777777',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Mariana',
   'Santos',
   'assistant',
@@ -300,7 +300,7 @@ INSERT INTO profiles (
   professional_type, module_permissions, status, active
 ) VALUES (
   '88888888-8888-8888-8888-888888888888',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Juliana',
   'Costa',
   'receptionist',
@@ -344,56 +344,56 @@ INSERT INTO patients (
 ) VALUES
 
 -- Paciente 1 - Jovem para ortodontia
-('11111111-1111-1111-1111-111111111111', 'Lucas', 'Ferreira', '12312312312', '12.345.678-1', '2005-08-15', 'M', '(11) 91111-2222', 'lucas.ferreira@email.com',
+('00000000-0000-0000-0000-000000000001', 'Lucas', 'Ferreira', '12312312312', '12.345.678-1', '2005-08-15', 'M', '(11) 91111-2222', 'lucas.ferreira@email.com',
  '{"street": "Rua das Palmeiras, 456", "city": "São Paulo", "state": "SP", "zip": "01234-567", "neighborhood": "Vila Madalena"}',
  '{"name": "Maria Ferreira", "relationship": "Mãe", "phone": "(11) 92222-3333"}',
  '{"allergies": [], "medications": [], "conditions": [], "orthodontic_need": true}',
  'active'),
 
 -- Paciente 2 - Adulto para implante
-('11111111-1111-1111-1111-111111111111', 'Sandra', 'Almeida', '23423423423', '23.456.789-2', '1978-03-22', 'F', '(11) 93333-4444', 'sandra.almeida@email.com',
+('00000000-0000-0000-0000-000000000001', 'Sandra', 'Almeida', '23423423423', '23.456.789-2', '1978-03-22', 'F', '(11) 93333-4444', 'sandra.almeida@email.com',
  '{"street": "Av. Faria Lima, 789", "city": "São Paulo", "state": "SP", "zip": "04567-890", "neighborhood": "Itaim Bibi"}',
  '{"name": "Carlos Almeida", "relationship": "Marido", "phone": "(11) 94444-5555"}',
  '{"allergies": ["Penicilina"], "medications": ["Losartana 50mg"], "conditions": ["Hipertensão", "Diabetes tipo 2"], "implant_candidate": true}',
  'active'),
 
 -- Paciente 3 - Criança para odontopediatria
-('11111111-1111-1111-1111-111111111111', 'Sofia', 'Ribeiro', '34534534534', '34.567.890-3', '2015-12-10', 'F', '(11) 95555-6666', 'sofia.ribeiro@email.com',
+('00000000-0000-0000-0000-000000000001', 'Sofia', 'Ribeiro', '34534534534', '34.567.890-3', '2015-12-10', 'F', '(11) 95555-6666', 'sofia.ribeiro@email.com',
  '{"street": "Rua dos Girassóis, 321", "city": "São Paulo", "state": "SP", "zip": "05678-901", "neighborhood": "Morumbi"}',
  '{"name": "Patricia Ribeiro", "relationship": "Mãe", "phone": "(11) 96666-7777"}',
  '{"allergies": ["Látex"], "medications": [], "conditions": [], "pediatric_patient": true}',
  'active'),
 
 -- Paciente 4 - Idoso para prótese
-('11111111-1111-1111-1111-111111111111', 'José', 'Oliveira', '45645645645', '45.678.901-4', '1945-05-18', 'M', '(11) 97777-8888', 'jose.oliveira@email.com',
+('00000000-0000-0000-0000-000000000001', 'José', 'Oliveira', '45645645645', '45.678.901-4', '1945-05-18', 'M', '(11) 97777-8888', 'jose.oliveira@email.com',
  '{"street": "Rua das Acácias, 654", "city": "São Paulo", "state": "SP", "zip": "06789-012", "neighborhood": "Tatuapé"}',
  '{"name": "Maria Oliveira", "relationship": "Esposa", "phone": "(11) 98888-9999"}',
  '{"allergies": [], "medications": ["Atenolol 25mg", "AAS 100mg"], "conditions": ["Hipertensão", "Cardiopatia"], "prosthesis_need": true}',
  'active'),
 
 -- Paciente 5 - Jovem adulto para estética
-('11111111-1111-1111-1111-111111111111', 'Camila', 'Martins', '56756756756', '56.789.012-5', '1992-09-30', 'F', '(11) 99999-0000', 'camila.martins@email.com',
+('00000000-0000-0000-0000-000000000001', 'Camila', 'Martins', '56756756756', '56.789.012-5', '1992-09-30', 'F', '(11) 99999-0000', 'camila.martins@email.com',
  '{"street": "Av. Paulista, 1500", "city": "São Paulo", "state": "SP", "zip": "01310-100", "neighborhood": "Bela Vista"}',
  '{"name": "Roberto Martins", "relationship": "Pai", "phone": "(11) 90000-1111"}',
  '{"allergies": [], "medications": [], "conditions": [], "aesthetic_interest": true}',
  'active'),
 
 -- Paciente 6 - Adulto para periodontia
-('11111111-1111-1111-1111-111111111111', 'Ricardo', 'Lima', '67867867867', '67.890.123-6', '1985-11-12', 'M', '(11) 91111-0000', 'ricardo.lima@email.com',
+('00000000-0000-0000-0000-000000000001', 'Ricardo', 'Lima', '67867867867', '67.890.123-6', '1985-11-12', 'M', '(11) 91111-0000', 'ricardo.lima@email.com',
  '{"street": "Rua Augusta, 2000", "city": "São Paulo", "state": "SP", "zip": "01305-100", "neighborhood": "Consolação"}',
  '{"name": "Ana Lima", "relationship": "Esposa", "phone": "(11) 92222-1111"}',
  '{"allergies": [], "medications": [], "conditions": [], "periodontal_disease": true}',
  'active'),
 
 -- Paciente 7 - Emergência
-('11111111-1111-1111-1111-111111111111', 'Fernando', 'Santos', '78978978978', '78.901.234-7', '1988-07-25', 'M', '(11) 93333-0000', 'fernando.santos@email.com',
+('00000000-0000-0000-0000-000000000001', 'Fernando', 'Santos', '78978978978', '78.901.234-7', '1988-07-25', 'M', '(11) 93333-0000', 'fernando.santos@email.com',
  '{"street": "Rua do Bosque, 888", "city": "São Paulo", "state": "SP", "zip": "04567-123", "neighborhood": "Vila Olímpia"}',
  '{"name": "Carla Santos", "relationship": "Esposa", "phone": "(11) 94444-0000"}',
  '{"allergies": ["Ibuprofeno"], "medications": [], "conditions": [], "emergency_patient": true}',
  'active'),
 
 -- Paciente 8 - Paciente VIP
-('11111111-1111-1111-1111-111111111111', 'Patricia', 'Mendes', '89089089089', '89.012.345-8', '1975-01-08', 'F', '(11) 95555-0000', 'patricia.mendes@email.com',
+('00000000-0000-0000-0000-000000000001', 'Patricia', 'Mendes', '89089089089', '89.012.345-8', '1975-01-08', 'F', '(11) 95555-0000', 'patricia.mendes@email.com',
  '{"street": "Rua Oscar Freire, 1200", "city": "São Paulo", "state": "SP", "zip": "01426-001", "neighborhood": "Jardins"}',
  '{"name": "Eduardo Mendes", "relationship": "Marido", "phone": "(11) 96666-0000"}',
  '{"allergies": [], "medications": ["Vitamina D"], "conditions": [], "vip_patient": true}',
@@ -410,7 +410,7 @@ INSERT INTO contracts (
   tenant_id, customer_id, template_id, contract_number, title, content, total_value,
   start_date, end_date, status, variables_data, created_by
 ) VALUES (
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   NULL, -- Template, sem cliente específico
   gen_random_uuid(),
   'TEMPLATE_ORTODONTIA',
@@ -470,7 +470,7 @@ INSERT INTO contracts (
   tenant_id, customer_id, template_id, contract_number, title, content, total_value,
   start_date, end_date, status, variables_data, created_by
 ) VALUES (
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   NULL,
   gen_random_uuid(),
   'TEMPLATE_IMPLANTE',
@@ -532,7 +532,7 @@ INSERT INTO contracts (
   tenant_id, customer_id, template_id, contract_number, title, content, total_value,
   start_date, end_date, status, variables_data, created_by
 ) VALUES (
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   NULL,
   gen_random_uuid(),
   'TEMPLATE_GERAL',
@@ -607,33 +607,33 @@ DECLARE
   periodontist_fernanda_id uuid := '66666666-6666-6666-6666-666666666666';
 BEGIN
   -- Buscar IDs dos pacientes
-  SELECT id INTO patient_lucas_id FROM patients WHERE cpf = '12312312312' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_sandra_id FROM patients WHERE cpf = '23423423423' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_sofia_id FROM patients WHERE cpf = '34534534534' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_jose_id FROM patients WHERE cpf = '45645645645' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_camila_id FROM patients WHERE cpf = '56756756756' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_ricardo_id FROM patients WHERE cpf = '67867867867' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_fernando_id FROM patients WHERE cpf = '78978978978' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_patricia_id FROM patients WHERE cpf = '89089089089' AND tenant_id = '11111111-1111-1111-1111-111111111111';
+  SELECT id INTO patient_lucas_id FROM patients WHERE cpf = '12312312312' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_sandra_id FROM patients WHERE cpf = '23423423423' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_sofia_id FROM patients WHERE cpf = '34534534534' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_jose_id FROM patients WHERE cpf = '45645645645' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_camila_id FROM patients WHERE cpf = '56756756756' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_ricardo_id FROM patients WHERE cpf = '67867867867' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_fernando_id FROM patients WHERE cpf = '78978978978' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_patricia_id FROM patients WHERE cpf = '89089089089' AND tenant_id = '00000000-0000-0000-0000-000000000001';
 
   -- Agendamentos para hoje e próximos dias
   INSERT INTO appointments (tenant_id, patient_id, dentist_id, title, description, start_time, end_time, status, type, price) VALUES
   
   -- Hoje
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 'Consulta Ortodôntica Inicial', 'Primeira consulta para avaliação ortodôntica', CURRENT_DATE + TIME '09:00', CURRENT_DATE + TIME '10:00', 'scheduled', 'consultation', 450.00),
-  ('11111111-1111-1111-1111-111111111111', patient_sandra_id, implantologist_roberto_id, 'Avaliação para Implante', 'Consulta para planejamento de implante dentário', CURRENT_DATE + TIME '10:30', CURRENT_DATE + TIME '11:30', 'scheduled', 'consultation', 280.00),
-  ('11111111-1111-1111-1111-111111111111', patient_sofia_id, dentist_carlos_id, 'Consulta Odontopediátrica', 'Primeira consulta odontológica da criança', CURRENT_DATE + TIME '14:00', CURRENT_DATE + TIME '14:45', 'scheduled', 'pediatric', 120.00),
-  ('11111111-1111-1111-1111-111111111111', patient_fernando_id, dentist_joao_id, 'Urgência - Dor de Dente', 'Atendimento de urgência por dor intensa', CURRENT_DATE + TIME '16:00', CURRENT_DATE + TIME '16:45', 'scheduled', 'emergency', 150.00),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 'Consulta Ortodôntica Inicial', 'Primeira consulta para avaliação ortodôntica', CURRENT_DATE + TIME '09:00', CURRENT_DATE + TIME '10:00', 'scheduled', 'consultation', 450.00),
+  ('00000000-0000-0000-0000-000000000001', patient_sandra_id, implantologist_roberto_id, 'Avaliação para Implante', 'Consulta para planejamento de implante dentário', CURRENT_DATE + TIME '10:30', CURRENT_DATE + TIME '11:30', 'scheduled', 'consultation', 280.00),
+  ('00000000-0000-0000-0000-000000000001', patient_sofia_id, dentist_carlos_id, 'Consulta Odontopediátrica', 'Primeira consulta odontológica da criança', CURRENT_DATE + TIME '14:00', CURRENT_DATE + TIME '14:45', 'scheduled', 'pediatric', 120.00),
+  ('00000000-0000-0000-0000-000000000001', patient_fernando_id, dentist_joao_id, 'Urgência - Dor de Dente', 'Atendimento de urgência por dor intensa', CURRENT_DATE + TIME '16:00', CURRENT_DATE + TIME '16:45', 'scheduled', 'emergency', 150.00),
   
   -- Amanhã
-  ('11111111-1111-1111-1111-111111111111', patient_jose_id, dentist_carlos_id, 'Consulta para Prótese', 'Avaliação para confecção de prótese total', CURRENT_DATE + 1 + TIME '08:00', CURRENT_DATE + 1 + TIME '09:00', 'scheduled', 'consultation', 120.00),
-  ('11111111-1111-1111-1111-111111111111', patient_camila_id, dentist_joao_id, 'Clareamento Dental', 'Sessão de clareamento em consultório', CURRENT_DATE + 1 + TIME '10:00', CURRENT_DATE + 1 + TIME '11:30', 'scheduled', 'aesthetic', 650.00),
-  ('11111111-1111-1111-1111-111111111111', patient_ricardo_id, periodontist_fernanda_id, 'Raspagem Periodontal', 'Tratamento periodontal - primeira sessão', CURRENT_DATE + 1 + TIME '15:00', CURRENT_DATE + 1 + TIME '16:00', 'scheduled', 'treatment', 200.00),
-  ('11111111-1111-1111-1111-111111111111', patient_patricia_id, orthodontist_ana_id, 'Manutenção Ortodôntica', 'Consulta mensal de manutenção', CURRENT_DATE + 1 + TIME '16:30', CURRENT_DATE + 1 + TIME '17:00', 'scheduled', 'maintenance', 220.00),
+  ('00000000-0000-0000-0000-000000000001', patient_jose_id, dentist_carlos_id, 'Consulta para Prótese', 'Avaliação para confecção de prótese total', CURRENT_DATE + 1 + TIME '08:00', CURRENT_DATE + 1 + TIME '09:00', 'scheduled', 'consultation', 120.00),
+  ('00000000-0000-0000-0000-000000000001', patient_camila_id, dentist_joao_id, 'Clareamento Dental', 'Sessão de clareamento em consultório', CURRENT_DATE + 1 + TIME '10:00', CURRENT_DATE + 1 + TIME '11:30', 'scheduled', 'aesthetic', 650.00),
+  ('00000000-0000-0000-0000-000000000001', patient_ricardo_id, periodontist_fernanda_id, 'Raspagem Periodontal', 'Tratamento periodontal - primeira sessão', CURRENT_DATE + 1 + TIME '15:00', CURRENT_DATE + 1 + TIME '16:00', 'scheduled', 'treatment', 200.00),
+  ('00000000-0000-0000-0000-000000000001', patient_patricia_id, orthodontist_ana_id, 'Manutenção Ortodôntica', 'Consulta mensal de manutenção', CURRENT_DATE + 1 + TIME '16:30', CURRENT_DATE + 1 + TIME '17:00', 'scheduled', 'maintenance', 220.00),
   
   -- Próxima semana
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 'Instalação de Aparelho', 'Instalação do aparelho ortodôntico fixo', CURRENT_DATE + 7 + TIME '09:00', CURRENT_DATE + 7 + TIME '11:00', 'scheduled', 'treatment', 1800.00),
-  ('11111111-1111-1111-1111-111111111111', patient_sandra_id, implantologist_roberto_id, 'Cirurgia de Implante', 'Cirurgia para instalação de implante', CURRENT_DATE + 7 + TIME '14:00', CURRENT_DATE + 7 + TIME '15:30', 'scheduled', 'surgery', 2500.00)
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 'Instalação de Aparelho', 'Instalação do aparelho ortodôntico fixo', CURRENT_DATE + 7 + TIME '09:00', CURRENT_DATE + 7 + TIME '11:00', 'scheduled', 'treatment', 1800.00),
+  ('00000000-0000-0000-0000-000000000001', patient_sandra_id, implantologist_roberto_id, 'Cirurgia de Implante', 'Cirurgia para instalação de implante', CURRENT_DATE + 7 + TIME '14:00', CURRENT_DATE + 7 + TIME '15:30', 'scheduled', 'surgery', 2500.00)
   
   ON CONFLICT DO NOTHING;
 END $$;
@@ -653,29 +653,29 @@ DECLARE
   periodontist_fernanda_id uuid := '66666666-6666-6666-6666-666666666666';
 BEGIN
   -- Buscar IDs dos pacientes
-  SELECT id INTO patient_lucas_id FROM patients WHERE cpf = '12312312312' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_sandra_id FROM patients WHERE cpf = '23423423423' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO patient_ricardo_id FROM patients WHERE cpf = '67867867867' AND tenant_id = '11111111-1111-1111-1111-111111111111';
+  SELECT id INTO patient_lucas_id FROM patients WHERE cpf = '12312312312' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_sandra_id FROM patients WHERE cpf = '23423423423' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO patient_ricardo_id FROM patients WHERE cpf = '67867867867' AND tenant_id = '00000000-0000-0000-0000-000000000001';
 
   -- Registros para Lucas (ortodontia)
   INSERT INTO odontogram_entries (tenant_id, patient_id, dentist_id, tooth_number, surface, condition, procedure, date_recorded) VALUES
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 11, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 12, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 13, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 21, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 22, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_lucas_id, orthodontist_ana_id, 23, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 11, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 12, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 13, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 21, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 22, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_lucas_id, orthodontist_ana_id, 23, NULL, 'Saudável', 'Avaliação ortodôntica', CURRENT_DATE - 1),
   
   -- Registros para Sandra (implante)
-  ('11111111-1111-1111-1111-111111111111', patient_sandra_id, dentist_joao_id, 16, NULL, 'Ausente', 'Dente perdido - candidato a implante', CURRENT_DATE - 2),
-  ('11111111-1111-1111-1111-111111111111', patient_sandra_id, dentist_joao_id, 15, 'D', 'Cárie', 'Cárie distal - necessita restauração', CURRENT_DATE - 2),
-  ('11111111-1111-1111-1111-111111111111', patient_sandra_id, dentist_joao_id, 17, 'O', 'Restauração', 'Restauração oclusal em amálgama', CURRENT_DATE - 30),
+  ('00000000-0000-0000-0000-000000000001', patient_sandra_id, dentist_joao_id, 16, NULL, 'Ausente', 'Dente perdido - candidato a implante', CURRENT_DATE - 2),
+  ('00000000-0000-0000-0000-000000000001', patient_sandra_id, dentist_joao_id, 15, 'D', 'Cárie', 'Cárie distal - necessita restauração', CURRENT_DATE - 2),
+  ('00000000-0000-0000-0000-000000000001', patient_sandra_id, dentist_joao_id, 17, 'O', 'Restauração', 'Restauração oclusal em amálgama', CURRENT_DATE - 30),
   
   -- Registros para Ricardo (periodontia)
-  ('11111111-1111-1111-1111-111111111111', patient_ricardo_id, periodontist_fernanda_id, 31, 'V,L', 'Mobilidade', 'Mobilidade grau II - doença periodontal', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_ricardo_id, periodontist_fernanda_id, 32, 'V,L', 'Mobilidade', 'Mobilidade grau I - doença periodontal', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_ricardo_id, periodontist_fernanda_id, 41, 'V,L', 'Mobilidade', 'Mobilidade grau I - doença periodontal', CURRENT_DATE - 1),
-  ('11111111-1111-1111-1111-111111111111', patient_ricardo_id, periodontist_fernanda_id, 42, 'V,L', 'Mobilidade', 'Mobilidade grau II - doença periodontal', CURRENT_DATE - 1)
+  ('00000000-0000-0000-0000-000000000001', patient_ricardo_id, periodontist_fernanda_id, 31, 'V,L', 'Mobilidade', 'Mobilidade grau II - doença periodontal', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_ricardo_id, periodontist_fernanda_id, 32, 'V,L', 'Mobilidade', 'Mobilidade grau I - doença periodontal', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_ricardo_id, periodontist_fernanda_id, 41, 'V,L', 'Mobilidade', 'Mobilidade grau I - doença periodontal', CURRENT_DATE - 1),
+  ('00000000-0000-0000-0000-000000000001', patient_ricardo_id, periodontist_fernanda_id, 42, 'V,L', 'Mobilidade', 'Mobilidade grau II - doença periodontal', CURRENT_DATE - 1)
   
   ON CONFLICT DO NOTHING;
 END $$;
@@ -693,7 +693,7 @@ DECLARE
   service_orthodontic_id uuid;
   service_maintenance_id uuid;
 BEGIN
-  SELECT id INTO patient_lucas_id FROM patients WHERE cpf = '12312312312' AND tenant_id = '11111111-1111-1111-1111-111111111111';
+  SELECT id INTO patient_lucas_id FROM patients WHERE cpf = '12312312312' AND tenant_id = '00000000-0000-0000-0000-000000000001';
   SELECT id INTO service_orthodontic_id FROM services WHERE tuss_code = '31201024' AND tenant_id IS NULL;
   SELECT id INTO service_maintenance_id FROM services WHERE tuss_code = '31201032' AND tenant_id IS NULL;
 
@@ -703,7 +703,7 @@ BEGIN
     payment_method, installments_count, down_payment, installment_value,
     issue_date, validity_date, status, terms_conditions
   ) VALUES (
-    '11111111-1111-1111-1111-111111111111',
+    '00000000-0000-0000-0000-000000000001',
     patient_lucas_id,
     orthodontist_ana_id,
     'ORC-001-2025',
@@ -725,8 +725,8 @@ BEGIN
 
   -- Itens do orçamento
   INSERT INTO quote_items (tenant_id, quote_id, service_id, description, quantity, unit_price, total_price, sequence_order) VALUES
-  ('11111111-1111-1111-1111-111111111111', quote_id, service_orthodontic_id, 'Instalação de aparelho ortodôntico fixo', 1, 1800.00, 1800.00, 1),
-  ('11111111-1111-1111-1111-111111111111', quote_id, service_maintenance_id, 'Manutenção ortodôntica mensal (24 sessões)', 24, 220.00, 5280.00, 2);
+  ('00000000-0000-0000-0000-000000000001', quote_id, service_orthodontic_id, 'Instalação de aparelho ortodôntico fixo', 1, 1800.00, 1800.00, 1),
+  ('00000000-0000-0000-0000-000000000001', quote_id, service_maintenance_id, 'Manutenção ortodôntica mensal (24 sessões)', 24, 220.00, 5280.00, 2);
 END $$;
 
 -- =============================================
@@ -744,12 +744,12 @@ BEGIN
   SELECT c.id INTO customer_id 
   FROM customers c 
   JOIN patients p ON p.cpf = c.document 
-  WHERE p.cpf = '12312312312' AND c.tenant_id = '11111111-1111-1111-1111-111111111111';
+  WHERE p.cpf = '12312312312' AND c.tenant_id = '00000000-0000-0000-0000-000000000001';
   
   -- Se não existe, criar customer
   IF customer_id IS NULL THEN
     INSERT INTO customers (tenant_id, name, document, document_type, email, phone, active)
-    SELECT '11111111-1111-1111-1111-111111111111', 
+    SELECT '00000000-0000-0000-0000-000000000001', 
            p.first_name || ' ' || p.last_name,
            p.cpf,
            'CPF',
@@ -757,12 +757,12 @@ BEGIN
            p.phone,
            true
     FROM patients p 
-    WHERE p.cpf = '12312312312' AND p.tenant_id = '11111111-1111-1111-1111-111111111111'
+    WHERE p.cpf = '12312312312' AND p.tenant_id = '00000000-0000-0000-0000-000000000001'
     RETURNING id INTO customer_id;
   END IF;
 
-  SELECT id INTO cost_center_id FROM cost_centers WHERE code = '004' AND tenant_id = '11111111-1111-1111-1111-111111111111';
-  SELECT id INTO category_id FROM financial_categories WHERE name = 'Ortodontia' AND tenant_id = '11111111-1111-1111-1111-111111111111';
+  SELECT id INTO cost_center_id FROM cost_centers WHERE code = '004' AND tenant_id = '00000000-0000-0000-0000-000000000001';
+  SELECT id INTO category_id FROM financial_categories WHERE name = 'Ortodontia' AND tenant_id = '00000000-0000-0000-0000-000000000001';
 
   -- Criar conta a receber para o tratamento ortodôntico
   INSERT INTO accounts_receivable (
@@ -770,7 +770,7 @@ BEGIN
     document_number, description, total_amount, received_amount, remaining_amount,
     installments_count, issue_date, due_date, status
   ) VALUES (
-    '11111111-1111-1111-1111-111111111111',
+    '00000000-0000-0000-0000-000000000001',
     customer_id,
     cost_center_id,
     category_id,
@@ -805,7 +805,7 @@ ANALYZE accounts_receivable;
 INSERT INTO audit_logs (
   tenant_id, action, table_name, record_id, new_values
 ) VALUES (
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'SYSTEM_SETUP',
   'complete_test_data',
   gen_random_uuid(),

@@ -184,10 +184,9 @@ export default function LoginPage() {
               type="button"
               onClick={handleDemoLogin}
               disabled={isLoading || loading}
-              className="w-full bg-green-100 hover:bg-green-200 disabled:bg-gray-50 text-green-700 font-medium py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+              className="w-full bg-gray-100 hover:bg-gray-200 disabled:bg-gray-50 text-gray-700 font-medium py-3 px-4 rounded-lg transition-colors duration-200"
             >
-              <Building2 className="h-4 w-4" />
-              Acessar Demo - Clínica São João
+              Acessar Conta Demo
             </button>
           </form>
 
@@ -213,15 +212,12 @@ export default function LoginPage() {
 
         {/* Informações demo */}
         <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <h3 className="font-medium text-blue-900 mb-2">🏥 Conta Demo - Tenant Modelo</h3>
+          <h3 className="font-medium text-blue-900 mb-2">Conta Demo</h3>
           <div className="text-sm text-blue-800 space-y-1">
-            <p><strong>Email:</strong> admin@demo.local</p>
-            <p><strong>Senha:</strong> admin123</p>
+            <p><strong>Email:</strong> admin@demo.com</p>
+            <p><strong>Senha:</strong> demo123</p>
             <p className="text-xs text-blue-600 mt-2">
-              Tenant: Clínica São João - Modelo | CNPJ: 11.111.111/0001-11
-            </p>
-            <p className="text-xs text-blue-600">
-              🚀 Sistema completo: ASAAS + Kanban + NFS-e Nacional (5.568 municípios)
+              Use estas credenciais para explorar todas as funcionalidades do sistema.
             </p>
           </div>
         </div>

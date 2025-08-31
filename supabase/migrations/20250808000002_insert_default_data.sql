@@ -38,8 +38,8 @@ INSERT INTO tenants (
   created_at,
   updated_at
 ) VALUES (
-  '11111111-1111-1111-1111-111111111111',
-  'Clínica São João - Modelo',
+  '00000000-0000-0000-0000-000000000001',
+  'VittaSystem Clinical Default',
   '12345678000190',
   'professional',
   '{"dentists": 10, "patients": 500, "appointments_month": 1000}',
@@ -95,7 +95,7 @@ INSERT INTO tenant_settings (
   require_2fa,
   password_expiry_days
 ) VALUES (
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   '{
     "monday": {"start": "08:00", "end": "18:00", "active": true, "lunch_start": "12:00", "lunch_end": "13:00"},
     "tuesday": {"start": "08:00", "end": "18:00", "active": true, "lunch_start": "12:00", "lunch_end": "13:00"},
@@ -138,117 +138,117 @@ INSERT INTO tenant_settings (
 
 -- Contas do Ativo
 INSERT INTO chart_of_accounts (tenant_id, code, name, type, nature, class, level, accepts_entry, active) VALUES
-('11111111-1111-1111-1111-111111111111', '1', 'ATIVO', 'SINTETICA', 'DEBITO', 'ATIVO', 1, false, true),
-('11111111-1111-1111-1111-111111111111', '1.1', 'ATIVO CIRCULANTE', 'SINTETICA', 'DEBITO', 'ATIVO', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '1.1.01', 'DISPONIBILIDADES', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '1.1.01.01', 'Caixa', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.01.02', 'Bancos Conta Movimento', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.01.03', 'Aplicações Financeiras de Liquidez Imediata', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1', 'ATIVO', 'SINTETICA', 'DEBITO', 'ATIVO', 1, false, true),
+('00000000-0000-0000-0000-000000000001', '1.1', 'ATIVO CIRCULANTE', 'SINTETICA', 'DEBITO', 'ATIVO', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '1.1.01', 'DISPONIBILIDADES', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '1.1.01.01', 'Caixa', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.01.02', 'Bancos Conta Movimento', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.01.03', 'Aplicações Financeiras de Liquidez Imediata', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '1.1.02', 'DIREITOS REALIZÁVEIS NO CURSO DO EXERCÍCIO SEGUINTE', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '1.1.02.01', 'Clientes', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.02.02', 'Duplicatas a Receber', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.02.03', 'Provisão para Créditos de Liquidação Duvidosa', 'ANALITICA', 'CREDITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.02.04', 'Adiantamentos a Fornecedores', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.02.05', 'Impostos a Recuperar', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.02', 'DIREITOS REALIZÁVEIS NO CURSO DO EXERCÍCIO SEGUINTE', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '1.1.02.01', 'Clientes', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.02.02', 'Duplicatas a Receber', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.02.03', 'Provisão para Créditos de Liquidação Duvidosa', 'ANALITICA', 'CREDITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.02.04', 'Adiantamentos a Fornecedores', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.02.05', 'Impostos a Recuperar', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '1.1.03', 'ESTOQUES', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '1.1.03.01', 'Materiais Odontológicos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.03.02', 'Medicamentos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.1.03.03', 'Material de Expediente', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.03', 'ESTOQUES', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '1.1.03.01', 'Materiais Odontológicos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.03.02', 'Medicamentos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.1.03.03', 'Material de Expediente', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
 
 -- Ativo Não Circulante
-('11111111-1111-1111-1111-111111111111', '1.2', 'ATIVO NÃO CIRCULANTE', 'SINTETICA', 'DEBITO', 'ATIVO', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '1.2.01', 'REALIZÁVEL A LONGO PRAZO', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '1.2.01.01', 'Títulos a Receber a Longo Prazo', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2', 'ATIVO NÃO CIRCULANTE', 'SINTETICA', 'DEBITO', 'ATIVO', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '1.2.01', 'REALIZÁVEL A LONGO PRAZO', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '1.2.01.01', 'Títulos a Receber a Longo Prazo', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '1.2.02', 'INVESTIMENTOS', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '1.2.02.01', 'Participações em Outras Empresas', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.02', 'INVESTIMENTOS', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '1.2.02.01', 'Participações em Outras Empresas', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '1.2.03', 'IMOBILIZADO', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '1.2.03.01', 'Equipamentos Odontológicos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.2.03.02', 'Móveis e Utensílios', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.2.03.03', 'Veículos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.2.03.04', 'Computadores e Periféricos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.2.03.05', 'Depreciação Acumulada - Equipamentos', 'ANALITICA', 'CREDITO', 'ATIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '1.2.03.06', 'Depreciação Acumulada - Móveis', 'ANALITICA', 'CREDITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03', 'IMOBILIZADO', 'SINTETICA', 'DEBITO', 'ATIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03.01', 'Equipamentos Odontológicos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03.02', 'Móveis e Utensílios', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03.03', 'Veículos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03.04', 'Computadores e Periféricos', 'ANALITICA', 'DEBITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03.05', 'Depreciação Acumulada - Equipamentos', 'ANALITICA', 'CREDITO', 'ATIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '1.2.03.06', 'Depreciação Acumulada - Móveis', 'ANALITICA', 'CREDITO', 'ATIVO', 4, true, true),
 
 -- Contas do Passivo
-('11111111-1111-1111-1111-111111111111', '2', 'PASSIVO', 'SINTETICA', 'CREDITO', 'PASSIVO', 1, false, true),
-('11111111-1111-1111-1111-111111111111', '2.1', 'PASSIVO CIRCULANTE', 'SINTETICA', 'CREDITO', 'PASSIVO', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '2.1.01', 'OBRIGAÇÕES TRABALHISTAS', 'SINTETICA', 'CREDITO', 'PASSIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '2.1.01.01', 'Salários a Pagar', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '2.1.01.02', 'INSS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '2.1.01.03', 'FGTS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2', 'PASSIVO', 'SINTETICA', 'CREDITO', 'PASSIVO', 1, false, true),
+('00000000-0000-0000-0000-000000000001', '2.1', 'PASSIVO CIRCULANTE', 'SINTETICA', 'CREDITO', 'PASSIVO', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '2.1.01', 'OBRIGAÇÕES TRABALHISTAS', 'SINTETICA', 'CREDITO', 'PASSIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '2.1.01.01', 'Salários a Pagar', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.01.02', 'INSS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.01.03', 'FGTS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '2.1.02', 'OBRIGAÇÕES FISCAIS', 'SINTETICA', 'CREDITO', 'PASSIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '2.1.02.01', 'ICMS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '2.1.02.02', 'ISS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '2.1.02.03', 'Simples Nacional a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.02', 'OBRIGAÇÕES FISCAIS', 'SINTETICA', 'CREDITO', 'PASSIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '2.1.02.01', 'ICMS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.02.02', 'ISS a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.02.03', 'Simples Nacional a Recolher', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '2.1.03', 'CONTAS A PAGAR', 'SINTETICA', 'CREDITO', 'PASSIVO', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '2.1.03.01', 'Fornecedores', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '2.1.03.02', 'Duplicatas a Pagar', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '2.1.03.03', 'Empréstimos e Financiamentos', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.03', 'CONTAS A PAGAR', 'SINTETICA', 'CREDITO', 'PASSIVO', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '2.1.03.01', 'Fornecedores', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.03.02', 'Duplicatas a Pagar', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '2.1.03.03', 'Empréstimos e Financiamentos', 'ANALITICA', 'CREDITO', 'PASSIVO', 4, true, true),
 
 -- Patrimônio Líquido
-('11111111-1111-1111-1111-111111111111', '3', 'PATRIMÔNIO LÍQUIDO', 'SINTETICA', 'CREDITO', 'PATRIMONIO', 1, false, true),
-('11111111-1111-1111-1111-111111111111', '3.1', 'CAPITAL SOCIAL', 'SINTETICA', 'CREDITO', 'PATRIMONIO', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '3.1.01', 'Capital Social Subscrito', 'ANALITICA', 'CREDITO', 'PATRIMONIO', 3, true, true),
-('11111111-1111-1111-1111-111111111111', '3.1.02', 'Capital Social a Integralizar', 'ANALITICA', 'DEBITO', 'PATRIMONIO', 3, true, true),
+('00000000-0000-0000-0000-000000000001', '3', 'PATRIMÔNIO LÍQUIDO', 'SINTETICA', 'CREDITO', 'PATRIMONIO', 1, false, true),
+('00000000-0000-0000-0000-000000000001', '3.1', 'CAPITAL SOCIAL', 'SINTETICA', 'CREDITO', 'PATRIMONIO', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '3.1.01', 'Capital Social Subscrito', 'ANALITICA', 'CREDITO', 'PATRIMONIO', 3, true, true),
+('00000000-0000-0000-0000-000000000001', '3.1.02', 'Capital Social a Integralizar', 'ANALITICA', 'DEBITO', 'PATRIMONIO', 3, true, true),
 
-('11111111-1111-1111-1111-111111111111', '3.2', 'RESERVAS', 'SINTETICA', 'CREDITO', 'PATRIMONIO', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '3.2.01', 'Reservas de Lucros', 'ANALITICA', 'CREDITO', 'PATRIMONIO', 3, true, true),
+('00000000-0000-0000-0000-000000000001', '3.2', 'RESERVAS', 'SINTETICA', 'CREDITO', 'PATRIMONIO', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '3.2.01', 'Reservas de Lucros', 'ANALITICA', 'CREDITO', 'PATRIMONIO', 3, true, true),
 
-('11111111-1111-1111-1111-111111111111', '3.3', 'LUCROS OU PREJUÍZOS ACUMULADOS', 'ANALITICA', 'CREDITO', 'PATRIMONIO', 2, true, true),
+('00000000-0000-0000-0000-000000000001', '3.3', 'LUCROS OU PREJUÍZOS ACUMULADOS', 'ANALITICA', 'CREDITO', 'PATRIMONIO', 2, true, true),
 
 -- Contas de Receita
-('11111111-1111-1111-1111-111111111111', '4', 'RECEITAS', 'SINTETICA', 'CREDITO', 'RECEITA', 1, false, true),
-('11111111-1111-1111-1111-111111111111', '4.1', 'RECEITA BRUTA', 'SINTETICA', 'CREDITO', 'RECEITA', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '4.1.01', 'RECEITA DE SERVIÇOS', 'SINTETICA', 'CREDITO', 'RECEITA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '4.1.01.01', 'Consultas Odontológicas', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '4.1.01.02', 'Procedimentos Odontológicos', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '4.1.01.03', 'Tratamentos Ortodônticos', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '4.1.01.04', 'Implantes Dentários', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '4.1.01.05', 'Próteses Dentárias', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '4', 'RECEITAS', 'SINTETICA', 'CREDITO', 'RECEITA', 1, false, true),
+('00000000-0000-0000-0000-000000000001', '4.1', 'RECEITA BRUTA', 'SINTETICA', 'CREDITO', 'RECEITA', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '4.1.01', 'RECEITA DE SERVIÇOS', 'SINTETICA', 'CREDITO', 'RECEITA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '4.1.01.01', 'Consultas Odontológicas', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '4.1.01.02', 'Procedimentos Odontológicos', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '4.1.01.03', 'Tratamentos Ortodônticos', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '4.1.01.04', 'Implantes Dentários', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '4.1.01.05', 'Próteses Dentárias', 'ANALITICA', 'CREDITO', 'RECEITA', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '4.2', 'DEDUÇÕES DA RECEITA BRUTA', 'SINTETICA', 'DEBITO', 'RECEITA', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '4.2.01', 'Impostos sobre Serviços', 'ANALITICA', 'DEBITO', 'RECEITA', 3, true, true),
-('11111111-1111-1111-1111-111111111111', '4.2.02', 'Descontos Concedidos', 'ANALITICA', 'DEBITO', 'RECEITA', 3, true, true),
+('00000000-0000-0000-0000-000000000001', '4.2', 'DEDUÇÕES DA RECEITA BRUTA', 'SINTETICA', 'DEBITO', 'RECEITA', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '4.2.01', 'Impostos sobre Serviços', 'ANALITICA', 'DEBITO', 'RECEITA', 3, true, true),
+('00000000-0000-0000-0000-000000000001', '4.2.02', 'Descontos Concedidos', 'ANALITICA', 'DEBITO', 'RECEITA', 3, true, true),
 
 -- Contas de Despesa
-('11111111-1111-1111-1111-111111111111', '5', 'DESPESAS', 'SINTETICA', 'DEBITO', 'DESPESA', 1, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1', 'DESPESAS OPERACIONAIS', 'SINTETICA', 'DEBITO', 'DESPESA', 2, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.01', 'DESPESAS COM PESSOAL', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.01.01', 'Salários e Ordenados', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.01.02', 'Encargos Sociais', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.01.03', 'Benefícios', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5', 'DESPESAS', 'SINTETICA', 'DEBITO', 'DESPESA', 1, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1', 'DESPESAS OPERACIONAIS', 'SINTETICA', 'DEBITO', 'DESPESA', 2, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.01', 'DESPESAS COM PESSOAL', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.01.01', 'Salários e Ordenados', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.01.02', 'Encargos Sociais', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.01.03', 'Benefícios', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '5.1.02', 'DESPESAS GERAIS E ADMINISTRATIVAS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.01', 'Aluguel', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.02', 'Energia Elétrica', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.03', 'Telefone e Internet', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.04', 'Material de Expediente', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.05', 'Material de Limpeza', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.06', 'Manutenção e Conservação', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.02.07', 'Seguros', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02', 'DESPESAS GERAIS E ADMINISTRATIVAS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.01', 'Aluguel', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.02', 'Energia Elétrica', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.03', 'Telefone e Internet', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.04', 'Material de Expediente', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.05', 'Material de Limpeza', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.06', 'Manutenção e Conservação', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.02.07', 'Seguros', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '5.1.03', 'DESPESAS COM MATERIAIS ODONTOLÓGICOS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.03.01', 'Materiais de Consumo', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.03.02', 'Medicamentos', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.03.03', 'Próteses e Laboratório', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.03', 'DESPESAS COM MATERIAIS ODONTOLÓGICOS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.03.01', 'Materiais de Consumo', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.03.02', 'Medicamentos', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.03.03', 'Próteses e Laboratório', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '5.1.04', 'DESPESAS TRIBUTÁRIAS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.04.01', 'Simples Nacional', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.04.02', 'ISS', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.04', 'DESPESAS TRIBUTÁRIAS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.04.01', 'Simples Nacional', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.04.02', 'ISS', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '5.1.05', 'DESPESAS FINANCEIRAS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.05.01', 'Juros Passivos', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.05.02', 'Tarifas Bancárias', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.05', 'DESPESAS FINANCEIRAS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.05.01', 'Juros Passivos', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.05.02', 'Tarifas Bancárias', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
 
-('11111111-1111-1111-1111-111111111111', '5.1.06', 'OUTRAS DESPESAS OPERACIONAIS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
-('11111111-1111-1111-1111-111111111111', '5.1.06.01', 'Depreciações', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
-('11111111-1111-1111-1111-111111111111', '5.1.06.02', 'Perdas com Clientes', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true)
+('00000000-0000-0000-0000-000000000001', '5.1.06', 'OUTRAS DESPESAS OPERACIONAIS', 'SINTETICA', 'DEBITO', 'DESPESA', 3, false, true),
+('00000000-0000-0000-0000-000000000001', '5.1.06.01', 'Depreciações', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true),
+('00000000-0000-0000-0000-000000000001', '5.1.06.02', 'Perdas com Clientes', 'ANALITICA', 'DEBITO', 'DESPESA', 4, true, true)
 
 ON CONFLICT (tenant_id, code) DO NOTHING;
 
@@ -257,16 +257,16 @@ ON CONFLICT (tenant_id, code) DO NOTHING;
 -- =============================================
 
 INSERT INTO cost_centers (tenant_id, code, name, description, active) VALUES
-('11111111-1111-1111-1111-111111111111', '001', 'Administrativo', 'Despesas administrativas e gerenciais da clínica', true),
-('11111111-1111-1111-1111-111111111111', '002', 'Consultório 1', 'Atendimentos e procedimentos do consultório principal', true),
-('11111111-1111-1111-1111-111111111111', '003', 'Consultório 2', 'Atendimentos e procedimentos do consultório secundário', true),
-('11111111-1111-1111-1111-111111111111', '004', 'Ortodontia', 'Centro de custo específico para tratamentos ortodônticos', true),
-('11111111-1111-1111-1111-111111111111', '005', 'Implantodontia', 'Centro de custo para implantes e cirurgias', true),
-('11111111-1111-1111-1111-111111111111', '006', 'Laboratório', 'Despesas com próteses e laboratório externo', true),
-('11111111-1111-1111-1111-111111111111', '007', 'Radiologia', 'Exames radiológicos e de imagem', true),
-('11111111-1111-1111-1111-111111111111', '008', 'Marketing', 'Campanhas publicitárias e marketing digital', true),
-('11111111-1111-1111-1111-111111111111', '009', 'Tecnologia', 'Sistemas, software e equipamentos de TI', true),
-('11111111-1111-1111-1111-111111111111', '010', 'Manutenção', 'Manutenção de equipamentos e infraestrutura', true)
+('00000000-0000-0000-0000-000000000001', '001', 'Administrativo', 'Despesas administrativas e gerenciais da clínica', true),
+('00000000-0000-0000-0000-000000000001', '002', 'Consultório 1', 'Atendimentos e procedimentos do consultório principal', true),
+('00000000-0000-0000-0000-000000000001', '003', 'Consultório 2', 'Atendimentos e procedimentos do consultório secundário', true),
+('00000000-0000-0000-0000-000000000001', '004', 'Ortodontia', 'Centro de custo específico para tratamentos ortodônticos', true),
+('00000000-0000-0000-0000-000000000001', '005', 'Implantodontia', 'Centro de custo para implantes e cirurgias', true),
+('00000000-0000-0000-0000-000000000001', '006', 'Laboratório', 'Despesas com próteses e laboratório externo', true),
+('00000000-0000-0000-0000-000000000001', '007', 'Radiologia', 'Exames radiológicos e de imagem', true),
+('00000000-0000-0000-0000-000000000001', '008', 'Marketing', 'Campanhas publicitárias e marketing digital', true),
+('00000000-0000-0000-0000-000000000001', '009', 'Tecnologia', 'Sistemas, software e equipamentos de TI', true),
+('00000000-0000-0000-0000-000000000001', '010', 'Manutenção', 'Manutenção de equipamentos e infraestrutura', true)
 
 ON CONFLICT (tenant_id, code) DO NOTHING;
 
@@ -292,24 +292,24 @@ END $$;
 -- Inserção idempotente via NOT EXISTS
 WITH payload (tenant_id, name, type, description, active) AS (
   VALUES
-  ('11111111-1111-1111-1111-111111111111', 'Consultas Odontológicas', 'RECEITA', 'Receitas de consultas e avaliações', true),
-  ('11111111-1111-1111-1111-111111111111', 'Procedimentos Restauradores', 'RECEITA', 'Restaurações, obturações e afins', true),
-  ('11111111-1111-1111-1111-111111111111', 'Tratamentos Endodônticos', 'RECEITA', 'Tratamentos de canal e retratamentos', true),
-  ('11111111-1111-1111-1111-111111111111', 'Procedimentos Cirúrgicos', 'RECEITA', 'Extrações, implantes e cirurgias', true),
-  ('11111111-1111-1111-1111-111111111111', 'Ortodontia', 'RECEITA', 'Aparelhos ortodônticos e manutenções', true),
-  ('11111111-1111-1111-1111-111111111111', 'Próteses Dentárias', 'RECEITA', 'Coroas, pontes e próteses removíveis', true),
-  ('11111111-1111-1111-1111-111111111111', 'Periodontia', 'RECEITA', 'Tratamentos gengivais e periodontais', true),
-  ('11111111-1111-1111-1111-111111111111', 'Estética Dental', 'RECEITA', 'Clareamentos, facetas e procedimentos estéticos', true),
-  ('11111111-1111-1111-1111-111111111111', 'Materiais Odontológicos', 'DESPESA', 'Compra de materiais de consumo', true),
-  ('11111111-1111-1111-1111-111111111111', 'Medicamentos', 'DESPESA', 'Anestésicos, antibióticos e medicamentos', true),
-  ('11111111-1111-1111-1111-111111111111', 'Laboratório Externo', 'DESPESA', 'Próteses e trabalhos de laboratório', true),
-  ('11111111-1111-1111-1111-111111111111', 'Pessoal e Encargos', 'DESPESA', 'Salários, encargos e benefícios', true),
-  ('11111111-1111-1111-1111-111111111111', 'Aluguel e Condomínio', 'DESPESA', 'Despesas com instalações', true),
-  ('11111111-1111-1111-1111-111111111111', 'Utilities', 'DESPESA', 'Energia, água, telefone e internet', true),
-  ('11111111-1111-1111-1111-111111111111', 'Marketing e Publicidade', 'DESPESA', 'Campanhas e material publicitário', true),
-  ('11111111-1111-1111-1111-111111111111', 'Manutenção Equipamentos', 'DESPESA', 'Manutenção preventiva e corretiva', true),
-  ('11111111-1111-1111-1111-111111111111', 'Impostos e Taxas', 'DESPESA', 'Tributos e taxas regulamentares', true),
-  ('11111111-1111-1111-1111-111111111111', 'Despesas Bancárias', 'DESPESA', 'Tarifas e juros bancários', true)
+  ('00000000-0000-0000-0000-000000000001', 'Consultas Odontológicas', 'RECEITA', 'Receitas de consultas e avaliações', true),
+  ('00000000-0000-0000-0000-000000000001', 'Procedimentos Restauradores', 'RECEITA', 'Restaurações, obturações e afins', true),
+  ('00000000-0000-0000-0000-000000000001', 'Tratamentos Endodônticos', 'RECEITA', 'Tratamentos de canal e retratamentos', true),
+  ('00000000-0000-0000-0000-000000000001', 'Procedimentos Cirúrgicos', 'RECEITA', 'Extrações, implantes e cirurgias', true),
+  ('00000000-0000-0000-0000-000000000001', 'Ortodontia', 'RECEITA', 'Aparelhos ortodônticos e manutenções', true),
+  ('00000000-0000-0000-0000-000000000001', 'Próteses Dentárias', 'RECEITA', 'Coroas, pontes e próteses removíveis', true),
+  ('00000000-0000-0000-0000-000000000001', 'Periodontia', 'RECEITA', 'Tratamentos gengivais e periodontais', true),
+  ('00000000-0000-0000-0000-000000000001', 'Estética Dental', 'RECEITA', 'Clareamentos, facetas e procedimentos estéticos', true),
+  ('00000000-0000-0000-0000-000000000001', 'Materiais Odontológicos', 'DESPESA', 'Compra de materiais de consumo', true),
+  ('00000000-0000-0000-0000-000000000001', 'Medicamentos', 'DESPESA', 'Anestésicos, antibióticos e medicamentos', true),
+  ('00000000-0000-0000-0000-000000000001', 'Laboratório Externo', 'DESPESA', 'Próteses e trabalhos de laboratório', true),
+  ('00000000-0000-0000-0000-000000000001', 'Pessoal e Encargos', 'DESPESA', 'Salários, encargos e benefícios', true),
+  ('00000000-0000-0000-0000-000000000001', 'Aluguel e Condomínio', 'DESPESA', 'Despesas com instalações', true),
+  ('00000000-0000-0000-0000-000000000001', 'Utilities', 'DESPESA', 'Energia, água, telefone e internet', true),
+  ('00000000-0000-0000-0000-000000000001', 'Marketing e Publicidade', 'DESPESA', 'Campanhas e material publicitário', true),
+  ('00000000-0000-0000-0000-000000000001', 'Manutenção Equipamentos', 'DESPESA', 'Manutenção preventiva e corretiva', true),
+  ('00000000-0000-0000-0000-000000000001', 'Impostos e Taxas', 'DESPESA', 'Tributos e taxas regulamentares', true),
+  ('00000000-0000-0000-0000-000000000001', 'Despesas Bancárias', 'DESPESA', 'Tarifas e juros bancários', true)
 )
 INSERT INTO financial_categories (tenant_id, name, type, description, active)
 SELECT p.tenant_id::uuid, p.name, p.type, p.description, p.active
@@ -330,13 +330,13 @@ DECLARE
 BEGIN
   SELECT id INTO account_id 
   FROM chart_of_accounts 
-  WHERE tenant_id = '11111111-1111-1111-1111-111111111111' 
+  WHERE tenant_id = '00000000-0000-0000-0000-000000000001' 
     AND code = '1.1.01.02';
 
   INSERT INTO bank_accounts (tenant_id, chart_account_id, name, bank_code, bank_name, agency, account_number, account_type, initial_balance, current_balance, active) VALUES
-  ('11111111-1111-1111-1111-111111111111', account_id, 'Banco do Brasil - Conta Corrente', '001', 'Banco do Brasil S.A.', '1234-5', '12345-6', 'CORRENTE', 50000.00, 50000.00, true),
-  ('11111111-1111-1111-1111-111111111111', account_id, 'Bradesco - Conta Corrente', '237', 'Banco Bradesco S.A.', '0987-6', '98765-4', 'CORRENTE', 25000.00, 25000.00, true),
-  ('11111111-1111-1111-1111-111111111111', account_id, 'Itaú - Poupança', '341', 'Itaú Unibanco S.A.', '5678-9', '56789-0', 'POUPANCA', 10000.00, 10000.00, true)
+  ('00000000-0000-0000-0000-000000000001', account_id, 'Banco do Brasil - Conta Corrente', '001', 'Banco do Brasil S.A.', '1234-5', '12345-6', 'CORRENTE', 50000.00, 50000.00, true),
+  ('00000000-0000-0000-0000-000000000001', account_id, 'Bradesco - Conta Corrente', '237', 'Banco Bradesco S.A.', '0987-6', '98765-4', 'CORRENTE', 25000.00, 25000.00, true),
+  ('00000000-0000-0000-0000-000000000001', account_id, 'Itaú - Poupança', '341', 'Itaú Unibanco S.A.', '5678-9', '56789-0', 'POUPANCA', 10000.00, 10000.00, true)
   
   ON CONFLICT DO NOTHING;
 END $$;
@@ -447,7 +447,7 @@ INSERT INTO profiles (
   active
 ) VALUES (
   '22222222-2222-2222-2222-222222222222',
-  '11111111-1111-1111-1111-111111111111',
+  '00000000-0000-0000-0000-000000000001',
   'Dr. João',
   'Silva',
   'admin',
@@ -486,19 +486,19 @@ INSERT INTO patients (
   tenant_id, first_name, last_name, cpf, rg, birth_date, gender, phone, email,
   address, emergency_contact, medical_history, status
 ) VALUES
-('11111111-1111-1111-1111-111111111111', 'Maria', 'Santos', '00000000001', '12.345.678-9', '1985-03-15', 'F', '(11) 91234-5678', 'maria.santos@email.com',
+('00000000-0000-0000-0000-000000000001', 'Maria', 'Santos', '00000000001', '12.345.678-9', '1985-03-15', 'F', '(11) 91234-5678', 'maria.santos@email.com',
  '{"street": "Rua das Flores, 123", "city": "São Paulo", "state": "SP", "zip": "01234-567"}',
  '{"name": "João Santos", "relationship": "Esposo", "phone": "(11) 98765-4321"}',
  '{"allergies": ["Penicilina"], "medications": ["Losartana 50mg"], "conditions": ["Hipertensão"]}',
  'active'),
 
-('11111111-1111-1111-1111-111111111111', 'Pedro', 'Oliveira', '00000000002', '23.456.789-0', '1990-07-22', 'M', '(11) 92345-6789', 'pedro.oliveira@email.com',
+('00000000-0000-0000-0000-000000000001', 'Pedro', 'Oliveira', '00000000002', '23.456.789-0', '1990-07-22', 'M', '(11) 92345-6789', 'pedro.oliveira@email.com',
  '{"street": "Av. Paulista, 1000", "city": "São Paulo", "state": "SP", "zip": "01310-100"}',
  '{"name": "Ana Oliveira", "relationship": "Mãe", "phone": "(11) 97654-3210"}',
  '{"allergies": [], "medications": [], "conditions": []}',
  'active'),
 
-('11111111-1111-1111-1111-111111111111', 'Ana', 'Costa', '00000000003', '34.567.890-1', '1978-11-08', 'F', '(11) 93456-7890', 'ana.costa@email.com',
+('00000000-0000-0000-0000-000000000001', 'Ana', 'Costa', '00000000003', '34.567.890-1', '1978-11-08', 'F', '(11) 93456-7890', 'ana.costa@email.com',
  '{"street": "Rua Augusta, 456", "city": "São Paulo", "state": "SP", "zip": "01305-000"}',
  '{"name": "Carlos Costa", "relationship": "Marido", "phone": "(11) 96543-2109"}',
  '{"allergies": ["Látex"], "medications": [], "conditions": ["Diabetes tipo 2"]}',
