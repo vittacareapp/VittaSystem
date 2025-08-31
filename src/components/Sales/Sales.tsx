@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Search, Filter, ShoppingBag, FileText, Users, TrendingUp } from 'lucide-react';
+import { Plus, Search, Filter, ShoppingBag, FileText, Users, TrendingUp, LayoutGrid } from 'lucide-react';
 import QuoteToContractForm from './QuoteToContractForm';
+import KanbanBoard from './KanbanBoard';
 import type { Quote, Sale, Service } from '../../types/accounting';
 import { CURRENT_TENANT_ID } from '../../lib/supabase';
+import { useLogger } from '@/lib/logger';
 
 export default function Sales() {
-  const [activeTab, setActiveTab] = useState('quotes');
+  const logger = useLogger('SalesPage');
+  const [activeTab, setActiveTab] = useState('kanban'); // Sprint 1: Iniciar com kanban
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [sales, setSales] = useState<Sale[]>([]);
   const [services, setServices] = useState<Service[]>([]);
@@ -314,6 +317,7 @@ export default function Sales() {
   };
 
   const tabs = [
+    { id: 'kanban', label: 'Funil de Vendas', icon: LayoutGrid }, // Sprint 1: Nova aba
     { id: 'quotes', label: 'Orçamentos', icon: FileText },
     { id: 'sales', label: 'Vendas', icon: ShoppingBag },
     { id: 'services', label: 'Serviços', icon: Users },
@@ -400,6 +404,34 @@ export default function Sales() {
       </div>
 
       {/* Conteúdo das tabs */}
+      {activeTab === 'kanban' && (
+        <div className="space-y-6">
+          {/* Sprint 1: Funil de Vendas Kanban */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">Funil de Vendas - Sprint 1 MVP</h3>
+                <p className="text-gray-600">Gerencie orçamentos através do quadro kanban</p>
+              </div>
+              
+              {/* Indicador Sprint 1 */}
+              <div className="bg-blue-100 border border-blue-200 rounded-lg px-3 py-2">
+                <span className="text-blue-800 text-sm font-medium">🚀 Sprint 1 - ASAAS + Kanban</span>
+              </div>
+            </div>
+            
+            <KanbanBoard 
+              onQuoteSelect={(quoteId) => {
+                logger.info('Quote selected from kanban', { quoteId });
+                // TODO: Implementar detalhes do orçamento na Sprint 2
+                alert(`Sprint 1: Orçamento ${quoteId} selecionado. Detalhes na Sprint 2.`);
+              }}
+              className="w-full"
+            />
+          </div>
+        </div>
+      )}
+
       {activeTab === 'quotes' && (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-6 border-b border-gray-200">
