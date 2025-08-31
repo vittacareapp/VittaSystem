@@ -1,6 +1,6 @@
-# NFS-e Libraries (Enterprise - Atualizadas)
-PyNFe==1.4.0                 # ✅ Mantida ativamente vs nfselib
-python-nfse==1.8.2           # ✅ 50+ municípios suportados  
+# NFS-e Libraries (Enterprise - CORRETO)
+PyNFe==0.6.0                 # ✅ VERSÃO ATUAL (May 2025) + padrão ABRASF
+# python-nfse==1.8.2         # ❌ Desnecessário com PyNFe ABRASF
 signxml==3.2.1               # ✅ Assinatura digital robusta
 
 # FastAPI (Atual)
