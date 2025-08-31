@@ -33,11 +33,12 @@ app.add_middleware(
 )
 
 # Import routers
-from app.routers import nfse, health, certificates
+from app.routers import nfse, health, certificates, nfse_enterprise
 
 # Include routers
 app.include_router(health.router, prefix="/health", tags=["health"])
-app.include_router(nfse.router, prefix="/api/nfse", tags=["nfse"])
+app.include_router(nfse.router, prefix="/api/nfse", tags=["nfse"])  # Backward compatibility
+app.include_router(nfse_enterprise.router, prefix="/api/nfse-enterprise", tags=["nfse-enterprise"])
 app.include_router(certificates.router, prefix="/api/certificates", tags=["certificates"])
 
 @app.get("/")
