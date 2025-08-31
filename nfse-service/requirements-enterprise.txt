@@ -1,0 +1,36 @@
+# NFS-e Libraries (Enterprise - Atualizadas)
+PyNFe==1.4.0                 # ✅ Mantida ativamente vs nfselib
+python-nfse==1.8.2           # ✅ 50+ municípios suportados  
+signxml==3.2.1               # ✅ Assinatura digital robusta
+
+# FastAPI (Atual)
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+
+# Security & Certificates (Enterprise)
+cryptography==41.0.7         # ✅ AES-256 + certificados
+PyKCS11==1.5.12             # ✅ Suporte tokens A3/smartcards
+requests-pkcs12==1.13       # ✅ Certificados PKCS12 (.pfx)
+bcrypt==4.1.2               # ✅ Hash senhas certificados
+
+# Database & XML (Enterprise)
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+lxml==4.9.3                 # ✅ XML processing robusto
+xmlschema==2.5.1            # ✅ Validação schemas municipais
+
+# HTTP & Networking
+httpx==0.25.2
+requests==2.31.0
+
+# Utils (Enterprise)
+python-dotenv==1.0.0
+python-multipart==0.0.6
+redis==5.0.1                # ✅ Cache municipal configs
+psutil==5.9.6               # ✅ System monitoring
+
+# Development
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-asyncio==0.21.1

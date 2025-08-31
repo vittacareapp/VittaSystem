@@ -2,30 +2,33 @@ import { logger } from '@/lib/logger';
 import { captureError } from '@/lib/errorTracking';
 import { supabase } from '@/lib/supabase';
 
-interface NFSeEmissionData {
-  tenantId: string;
-  paymentTransactionId: string;
-  serviceDescription: string;
-  serviceCode: string;
-  serviceValue: number;
-}
-
-interface NFSeConfiguration {
+interface MunicipalConfig {
   id: string;
-  tenantId: string;
-  cnpj: string;
-  inscricaoMunicipal: string;
-  razaoSocial: string;
-  nomeFantasia?: string;
-  enderecoCompleto: string;
   municipioCodigo: string;
   municipioNome: string;
   uf: string;
-  cep?: string;
-  aliquotaIssPadrao: number;
-  nfseServiceUrl: string;
-  nfseServiceApiKey: string;
+  webserviceProducao: string;
+  layoutVersion: string;
+  supportMei: boolean;
   active: boolean;
+}
+
+interface CertificateInfo {
+  id: string;
+  type: 'A1' | 'A3';
+  serial: string;
+  validUntil: Date;
+  ownerCnpj: string;
+  status: 'active' | 'expired' | 'revoked';
+  daysUntilExpiry: number;
+}
+
+interface FiscalComplianceResult {
+  isCompliant: boolean;
+  situacaoFiscal: string;
+  regimeTributario: string;
+  isMei: boolean;
+  issues: string[];
 }
 
 interface NFSeEmissionResult {
@@ -33,11 +36,12 @@ interface NFSeEmissionResult {
   nfseNumero?: string;
   protocolo?: string;
   linkVisualizacao?: string;
+  emissionType?: 'municipal' | 'nacional' | 'mei';
+  municipioUsado?: string;
   errorMessage?: string;
-  errorCode?: string;
 }
 
-export class NFSeService {
+export class NFSeServiceEnterprise {
   private tenantId: string;
   private microserviceUrl: string;
   
@@ -47,9 +51,176 @@ export class NFSeService {
   }
   
   /**
-   * Emitir NFS-e via microserviço
+   * Listar municípios suportados dinamicamente
    */
-  async emitNFSe(paymentTransactionId: string): Promise<NFSeEmissionResult> {
+  async getSupportedMunicipalities(uf?: string, supportMei?: boolean) {
+    try {
+      let query = supabase
+        .from('municipal_nfse_configurations')
+        .select('*')
+        .eq('active', true);
+        
+      if (uf) query = query.eq('uf', uf);
+      if (supportMei !== undefined) query = query.eq('support_mei', supportMei);
+      
+      const { data, error } = await query.order('municipio_nome');
+      
+      if (error) throw error;
+      
+      return data?.map(config => ({
+        codigo: config.municipio_codigo,
+        nome: config.municipio_nome,
+        uf: config.uf,
+        layoutVersion: config.layout_version,
+        supportMei: config.support_mei,
+        webservice: config.webservice_producao
+      })) || [];
+      
+    } catch (error) {
+      logger.error('Error listing municipalities', error as Error);
+      return [];
+    }
+  }
+  
+  /**
+   * Verificar situação fiscal automaticamente
+   */
+  async verifyFiscalCompliance(cnpj: string): Promise<FiscalComplianceResult> {
+    try {
+      // Chamar função PostgreSQL que verifica cache + API Receita Federal
+      const { data, error } = await supabase
+        .rpc('verify_fiscal_compliance', {
+          p_cnpj: cnpj,
+          p_tenant_id: this.tenantId
+        });
+        
+      if (error) throw error;
+      
+      return {
+        isCompliant: data.is_compliant,
+        situacaoFiscal: data.situacao_fiscal,
+        regimeTributario: data.regime_tributario,
+        isMei: data.mei,
+        issues: data.compliance_issues || []
+      };
+      
+    } catch (error) {
+      logger.error('Error verifying fiscal compliance', error as Error);
+      
+      return {
+        isCompliant: false,
+        situacaoFiscal: 'UNKNOWN',
+        regimeTributario: 'UNKNOWN',
+        isMei: false,
+        issues: ['Erro na verificação automática']
+      };
+    }
+  }
+  
+  /**
+   * Upload e validação de certificado A1/A3
+   */
+  async uploadCertificate(
+    certificateFile: File, 
+    password: string,
+    type: 'A1' | 'A3'
+  ): Promise<{ success: boolean; certificateId?: string; error?: string }> {
+    try {
+      // Converter arquivo para base64
+      const arrayBuffer = await certificateFile.arrayBuffer();
+      const base64Certificate = btoa(
+        new Uint8Array(arrayBuffer).reduce((data, byte) => data + String.fromCharCode(byte), '')
+      );
+      
+      // Chamar microserviço para processar certificado
+      const response = await fetch(`${this.microserviceUrl}/api/certificates/upload`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          tenant_id: this.tenantId,
+          certificate_data: base64Certificate,
+          password: password,
+          certificate_type: type
+        })
+      });
+      
+      const result = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(result.detail || 'Erro no upload do certificado');
+      }
+      
+      logger.info('Certificate uploaded successfully', {
+        tenantId: this.tenantId,
+        certificateId: result.certificate_id,
+        type
+      });
+      
+      return {
+        success: true,
+        certificateId: result.certificate_id
+      };
+      
+    } catch (error) {
+      logger.error('Error uploading certificate', error as Error);
+      
+      return {
+        success: false,
+        error: (error as Error).message
+      };
+    }
+  }
+  
+  /**
+   * Listar certificados do tenant
+   */
+  async listCertificates(): Promise<CertificateInfo[]> {
+    try {
+      const { data, error } = await supabase
+        .from('tenant_certificates')
+        .select(`
+          id,
+          certificate_type,
+          certificate_serial,
+          valid_until,
+          owner_cnpj,
+          status,
+          (valid_until - CURRENT_DATE) as days_until_expiry
+        `)
+        .eq('tenant_id', this.tenantId)
+        .order('created_at', { ascending: false });
+        
+      if (error) throw error;
+      
+      return data?.map(cert => ({
+        id: cert.id,
+        type: cert.certificate_type as 'A1' | 'A3',
+        serial: cert.certificate_serial,
+        validUntil: new Date(cert.valid_until),
+        ownerCnpj: cert.owner_cnpj,
+        status: cert.status as 'active' | 'expired' | 'revoked',
+        daysUntilExpiry: cert.days_until_expiry
+      })) || [];
+      
+    } catch (error) {
+      logger.error('Error listing certificates', error as Error);
+      return [];
+    }
+  }
+  
+  /**
+   * Emitir NFS-e via microserviço enterprise
+   */
+  async emitNFSe(
+    paymentTransactionId: string,
+    options?: {
+      municipioOverride?: string;
+      certificateId?: string;
+      isMei?: boolean;
+    }
+  ): Promise<NFSeEmissionResult> {
     try {
       logger.info('Starting NFS-e emission process', {
         tenantId: this.tenantId,
@@ -455,10 +626,20 @@ export class NFSeService {
 }
 
 // Factory function
-export function createNFSeService(tenantId: string): NFSeService {
-  return new NFSeService(tenantId);
+export function createNFSeServiceEnterprise(tenantId: string): NFSeServiceEnterprise {
+  return new NFSeServiceEnterprise(tenantId);
+}
+
+// Backward compatibility
+export function createNFSeService(tenantId: string): NFSeServiceEnterprise {
+  return new NFSeServiceEnterprise(tenantId);
 }
 
 // Constants
 export const NFSE_STATUSES = ['pending', 'emitted', 'error', 'cancelled'] as const;
+export const EMISSION_TYPES = ['municipal', 'nacional', 'mei'] as const;
+export const CERTIFICATE_TYPES = ['A1', 'A3'] as const;
+
 export type NFSeStatus = typeof NFSE_STATUSES[number];
+export type EmissionType = typeof EMISSION_TYPES[number];
+export type CertificateType = typeof CERTIFICATE_TYPES[number];
