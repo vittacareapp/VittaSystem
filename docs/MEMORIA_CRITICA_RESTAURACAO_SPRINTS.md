@@ -1,6 +1,6 @@
 # 🧠 MEMÓRIA CRÍTICA - RESTAURAÇÃO SPRINTS 1 E 2
 
-**📅 Data**: 31 de Janeiro de 2025  
+**📅 Data**: 31 de Agosto de 2025  
 **🎯 Sessão**: Restauração completa Sprints 1 e 2 após violação protocolo  
 **👨‍💻 Arquiteto**: HelixDev v2.0  
 **⚠️ Criticidade**: **NUNCA MAIS REPETIR ESTES ERROS**
@@ -469,7 +469,7 @@ Esta sessão **PROVOU** a importância do protocolo:
 
 ---
 
-**📅 CRIADO**: 31 de Janeiro de 2025  
+**📅 CRIADO**: 31 de Agosto de 2025  
 **🎯 PROPÓSITO**: Evitar perda de dados das Sprints 1-2  
 **👨‍💻 RESPONSÁVEL**: HelixDev v2.0  
 **⚠️ CRITICIDADE**: **LEITURA OBRIGATÓRIA EM TODA NOVA SESSÃO**
