@@ -1,0 +1,50 @@
+github
+
+git remote add origin https://github.com/vittacareapp/vc_beta.git
+git branch -M main
+git push -u origin main
+repositiry: https://github.com/vittacareapp/vc_beta.git
+login: vittacare
+Senha: Vitta@2025
+
+Supabase
+url:https://gkabguupvhezjgdfpkxw.supabase.co
+database_key: 6&c2GsXL8%rCMWU
+Project ID:gkabguupvhezjgdfpkxw
+Service role: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrYWJndXVwdmhlempnZGZwa3h3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1MjMzNTA0MywiZXhwIjoyMDY3OTExMDQzfQ.pP4SOoZGmHbV5OCuHDxGRdBmvaQVJA8i7qniHDHB29o 
+Anon API key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrYWJndXVwdmhlempnZGZwa3h3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzUwNDMsImV4cCI6MjA2NzkxMTA0M30.87b__nf9ZGsJQWPWNQ7Gk1AzpQDY5xyDFgZUEOUtwaM
+
+Use as seguintes credenciais para criar a conta:
+Nome da Clínica: Clínica VittaDev
+Seu Nome: Dev
+Seu Sobrenome: User
+Email: dev@vittacare.io
+Senha: VittaDev2025!
+
+
+API de dados - Cadastro de Usuário
+E-mail enviado com sucesso com novo token gerado.
+Usuário autenticado
+
+
+
+token portal da transparecia Gov_BR: bcd7d64421194ce5ed9aa0760d467005
+
+A chave de acesso é de uso pessoal, intransferível e de conhecimento exclusivo. É da inteira responsabilidade do usuário todo e qualquer prejuízo causado pelo fornecimento de sua chave pessoal a terceiros.
+
+
+O acesso às API's deverá ser feito passando os seguintes dados no header da requisição:
+
+            "[{"key":"chave-api-dados","value":"bcd7d64421194ce5ed9aa0760d467005"}]
+        
+
+Qualquer dúvida, favor entrar em contato com listaapitransparencia@cgu.gov.br
+
+ Receber email informativo
+VOLTAR   GERAR NOVO TOKEN    DESATIVAR TOKEN
+
+
+
+https://sandbox.asaas.com/dashboard/home
+login: dra.fernandakonrad@outlook.com
+Senha: Assas@2025!sandbox
