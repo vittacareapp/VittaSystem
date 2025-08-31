@@ -5,7 +5,8 @@ import './index.css';
 
 // Sprint 0: Inicializar logging e error tracking
 import { logger } from './lib/logger';
-import { initializeErrorTracking, checkDependencies } from './lib/config';
+import { initializeErrorTracking } from './lib/errorTracking';
+import { checkDependencies } from './lib/config';
 
 // Função de inicialização da aplicação
 async function initializeApp() {
