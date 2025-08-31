@@ -70,8 +70,8 @@ export function loadAndValidateConfig(): EnvironmentConfig {
   }
   
   try {
-    // Parse e validação das variáveis de ambiente
-    validatedConfig = envSchema.parse(process.env);
+    // Parse e validação das variáveis de ambiente do Vite
+    validatedConfig = envSchema.parse(import.meta.env);
     
     logger.info('Environment configuration validated successfully', {
       nodeEnv: validatedConfig.NODE_ENV,
@@ -120,7 +120,7 @@ function validateEnvironmentSpecificConfig(config: EnvironmentConfig) {
     ];
     
     const missingVars = requiredProdVars.filter(varName => {
-      const value = process.env[varName];
+      const value = import.meta.env[varName];
       return !value || value.trim() === '';
     });
     
@@ -258,12 +258,5 @@ export function checkDependencies(): { ready: boolean; missing: string[] } {
   };
 }
 
-// Inicializar configuração no import
-if (typeof window === 'undefined') {
-  // Só carregar no servidor/Node.js, não no cliente
-  try {
-    loadAndValidateConfig();
-  } catch (error) {
-    // Error já foi logado na função
-  }
-}
+// Configuração para browser React (não Node.js)
+// Environment variables são acessadas via import.meta.env no Vite

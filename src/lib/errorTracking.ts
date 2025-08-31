@@ -1,4 +1,4 @@
-import * as Sentry from "@sentry/node";
+import * as Sentry from "@sentry/react";
 import { logger } from './logger';
 
 interface ErrorContext {
@@ -20,17 +20,17 @@ interface BusinessError {
  * Deve ser chamado no startup da aplicação
  */
 export function initializeErrorTracking() {
-  // Só inicializar Sentry em produção
-  if (process.env.NODE_ENV === 'production' && process.env.SENTRY_DSN) {
+  // Inicializar Sentry React para browser
+  if (import.meta.env.VITE_SENTRY_DSN) {
     Sentry.init({
-      dsn: process.env.SENTRY_DSN,
-      environment: process.env.NODE_ENV,
-      release: process.env.VITE_APP_VERSION || '2.1.0',
+      dsn: import.meta.env.VITE_SENTRY_DSN,
+      environment: import.meta.env.MODE,
+      release: import.meta.env.VITE_APP_VERSION || '2.1.0',
       
       // Performance monitoring
-      tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+      tracesSampleRate: import.meta.env.PROD ? 0.1 : 1.0,
       
-      // Session tracking
+      // Session tracking (React specific)
       autoSessionTracking: true,
       
       // Filtros para evitar spam
@@ -52,17 +52,22 @@ export function initializeErrorTracking() {
       // Tags padrão
       tags: {
         app: 'vittasystem',
-        version: process.env.VITE_APP_VERSION || '2.1.0'
-      }
+        version: import.meta.env.VITE_APP_VERSION || '2.1.0'
+      },
+      
+      // React specific integrations
+      integrations: [
+        // BrowserTracing e Replay serão configurados conforme docs oficiais
+      ]
     });
     
-    logger.info('Sentry error tracking initialized', {
-      environment: process.env.NODE_ENV,
-      release: process.env.VITE_APP_VERSION
+    logger.info('Sentry React tracking initialized', {
+      environment: import.meta.env.MODE,
+      release: import.meta.env.VITE_APP_VERSION
     });
   } else {
     logger.info('Error tracking not initialized', {
-      reason: process.env.NODE_ENV !== 'production' ? 'development mode' : 'no Sentry DSN'
+      reason: !import.meta.env.VITE_SENTRY_DSN ? 'no Sentry DSN configured' : 'unknown'
     });
   }
 }
@@ -73,7 +78,7 @@ export function initializeErrorTracking() {
 export function captureError(error: Error, context?: ErrorContext) {
   logger.error('Error captured', error, context);
   
-  if (process.env.NODE_ENV === 'production') {
+  if (import.meta.env.PROD) {
     Sentry.withScope((scope) => {
       if (context?.userId) {
         scope.setUser({ id: context.userId });
@@ -110,7 +115,7 @@ export function captureBusinessError(businessError: BusinessError) {
     ...businessError.context
   });
   
-  if (process.env.NODE_ENV === 'production') {
+  if (import.meta.env.PROD) {
     Sentry.withScope((scope) => {
       scope.setLevel('warning');
       scope.setTag('errorType', 'business');
@@ -136,7 +141,7 @@ export function capturePerformanceIssue(operation: string, duration: number, con
     ...context
   });
   
-  if (process.env.NODE_ENV === 'production' && duration > 5000) {
+  if (import.meta.env.PROD && duration > 5000) {
     Sentry.withScope((scope) => {
       scope.setLevel('warning');
       scope.setTag('errorType', 'performance');

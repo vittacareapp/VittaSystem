@@ -1,4 +1,4 @@
-import { createLogger, format, transports } from 'winston';
+// Browser-compatible logger (substitui Winston que é Node.js-only)
 
 interface LogContext {
   userId?: string;
@@ -9,90 +9,136 @@ interface LogContext {
   metadata?: Record<string, any>;
 }
 
-class Logger {
-  private logger;
+type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+
+class BrowserLogger {
+  private level: LogLevel;
+  private service: string;
+  private version: string;
   
   constructor() {
-    this.logger = createLogger({
-      level: process.env.LOG_LEVEL || 'info',
-      format: format.combine(
-        format.timestamp({
-          format: 'YYYY-MM-DD HH:mm:ss'
-        }),
-        format.errors({ stack: true }),
-        format.splat(),
-        format.json()
-      ),
-      defaultMeta: {
-        service: 'vittasystem',
-        version: process.env.VITE_APP_VERSION || '2.1.0'
-      },
-      transports: [
-        // Console transport com formatação diferente para desenvolvimento
-        new transports.Console({
-          format: process.env.NODE_ENV === 'development' 
-            ? format.combine(
-                format.colorize(),
-                format.simple(),
-                format.printf(({ timestamp, level, message, ...meta }) => {
-                  const metaStr = Object.keys(meta).length ? JSON.stringify(meta, null, 2) : '';
-                  return `${timestamp} [${level}]: ${message} ${metaStr}`;
-                })
-              )
-            : format.json()
-        }),
-        
-        // File transports para produção
-        ...(process.env.NODE_ENV === 'production' ? [
-          new transports.File({ 
-            filename: 'logs/error.log', 
-            level: 'error',
-            maxsize: 5242880, // 5MB
-            maxFiles: 5
-          }),
-          new transports.File({ 
-            filename: 'logs/combined.log',
-            maxsize: 5242880,
-            maxFiles: 5
-          })
-        ] : [])
-      ],
-      
-      // Não logar em produção se não houver transports configurados
-      silent: process.env.NODE_ENV === 'test'
-    });
+    this.level = (import.meta.env.VITE_LOG_LEVEL as LogLevel) || 'info';
+    this.service = 'vittasystem';
+    this.version = import.meta.env.VITE_APP_VERSION || '2.1.0';
+  }
+  
+  /**
+   * Verificar se deve logar baseado no nível
+   */
+  private shouldLog(messageLevel: LogLevel): boolean {
+    const levels: Record<LogLevel, number> = {
+      debug: 0,
+      info: 1,
+      warn: 2,
+      error: 3
+    };
+    
+    return levels[messageLevel] >= levels[this.level];
+  }
+  
+  /**
+   * Formatar contexto para logging
+   */
+  private formatContext(context?: LogContext): Record<string, any> {
+    const baseContext = {
+      service: this.service,
+      version: this.version,
+      timestamp: new Date().toISOString()
+    };
+    
+    if (!context) return baseContext;
+    
+    return {
+      ...baseContext,
+      userId: context.userId,
+      tenantId: context.tenantId,
+      requestId: context.requestId,
+      component: context.component,
+      operation: context.operation,
+      ...context.metadata
+    };
   }
   
   /**
    * Log informativo para operações normais
    */
   info(message: string, context?: LogContext) {
-    this.logger.info(message, this.formatContext(context));
+    if (!this.shouldLog('info')) return;
+    
+    const logData = this.formatContext(context);
+    
+    if (import.meta.env.DEV) {
+      console.log(`📋 [INFO] ${message}`, logData);
+    } else {
+      console.info(message, logData);
+    }
   }
   
   /**
    * Log de erro com stack trace
    */
   error(message: string, error?: Error, context?: LogContext) {
-    this.logger.error(message, {
+    if (!this.shouldLog('error')) return;
+    
+    const logData = {
+      ...this.formatContext(context),
       error: error?.message,
-      stack: error?.stack,
-      ...this.formatContext(context)
-    });
+      stack: error?.stack
+    };
+    
+    if (import.meta.env.DEV) {
+      console.error(`🚨 [ERROR] ${message}`, logData);
+      if (error?.stack) {
+        console.error('Stack trace:', error.stack);
+      }
+    } else {
+      console.error(message, logData);
+    }
+    
+    // Em produção, enviar para Sentry se disponível
+    if (import.meta.env.PROD && error) {
+      try {
+        const Sentry = (window as any).Sentry;
+        if (Sentry) {
+          Sentry.captureException(error, {
+            tags: { component: context?.component },
+            extra: context
+          });
+        }
+      } catch (sentryError) {
+        console.warn('Failed to send error to Sentry:', sentryError);
+      }
+    }
   }
   
   /**
    * Log de warning para situações que precisam atenção
    */
   warn(message: string, context?: LogContext) {
-    this.logger.warn(message, this.formatContext(context));
+    if (!this.shouldLog('warn')) return;
+    
+    const logData = this.formatContext(context);
+    
+    if (import.meta.env.DEV) {
+      console.warn(`⚠️ [WARN] ${message}`, logData);
+    } else {
+      console.warn(message, logData);
+    }
   }
   
   /**
    * Log de debug para desenvolvimento
    */
   debug(message: string, context?: LogContext) {
-    this.logger.debug(message, this.formatContext(context));
+    if (!this.shouldLog('debug')) return;
+    
+    const logData = this.formatContext(context);
+    
+    if (import.meta.env.DEV) {
+      console.debug(`🔍 [DEBUG] ${message}`, logData);
+    } else {
+      console.debug(message, logData);
+    }
   }
   
   /**
@@ -100,11 +146,20 @@ class Logger {
    */
   performance(operation: string, duration: number, context?: LogContext) {
     const level = duration > 1000 ? 'warn' : 'info';
-    this.logger.log(level, `Performance: ${operation}`, {
+    const emoji = duration > 1000 ? '🐌' : '⚡';
+    
+    const message = `Performance: ${operation}`;
+    const logData = {
+      ...this.formatContext(context),
       duration: `${duration}ms`,
-      performance: true,
-      ...this.formatContext(context)
-    });
+      performance: true
+    };
+    
+    if (level === 'warn') {
+      this.warn(`${emoji} ${message} (SLOW)`, { ...context, metadata: { duration } });
+    } else {
+      this.info(`${emoji} ${message}`, { ...context, metadata: { duration } });
+    }
   }
   
   /**
@@ -115,11 +170,21 @@ class Logger {
     entityId?: string; 
     changes?: Record<string, any>;
   }) {
-    this.logger.info(`Audit: ${action}`, {
+    const message = `Audit: ${action}`;
+    const logData = {
+      ...this.formatContext(context),
       audit: true,
       action,
-      ...this.formatContext(context)
-    });
+      entityType: context?.entityType,
+      entityId: context?.entityId,
+      changes: context?.changes
+    };
+    
+    if (import.meta.env.DEV) {
+      console.log(`📊 [AUDIT] ${action}`, logData);
+    } else {
+      console.info(message, logData);
+    }
   }
   
   /**
@@ -130,29 +195,27 @@ class Logger {
     userAgent?: string;
     success?: boolean;
   }) {
-    this.logger.info(`Security: ${event}`, {
+    const message = `Security: ${event}`;
+    const emoji = context?.success ? '🔒' : '🚨';
+    const logData = {
+      ...this.formatContext(context),
       security: true,
       event,
-      ...this.formatContext(context)
-    });
-  }
-  
-  private formatContext(context?: LogContext): Record<string, any> {
-    if (!context) return {};
-    
-    return {
-      userId: context.userId,
-      tenantId: context.tenantId,
-      requestId: context.requestId,
-      component: context.component,
-      operation: context.operation,
-      ...context.metadata
+      success: context?.success,
+      ipAddress: context?.ipAddress,
+      userAgent: context?.userAgent
     };
+    
+    if (import.meta.env.DEV) {
+      console.log(`${emoji} [SECURITY] ${event}`, logData);
+    } else {
+      console.info(message, logData);
+    }
   }
 }
 
 // Singleton instance
-export const logger = new Logger();
+export const logger = new BrowserLogger();
 
 /**
  * Hook para usar logging em componentes React
@@ -213,7 +276,7 @@ export function logPerformance(operationName?: string) {
         
         logger.error(`Error in ${operation}`, error as Error, {
           component: target.constructor.name,
-          duration: `${duration}ms`
+          metadata: { duration: `${duration}ms` }
         });
         
         throw error;
