@@ -1,0 +1,214 @@
+name: VittaSystem MVP - CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop, feature/mvp-completo ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  NODE_VERSION: '18'
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  # =====================================================
+  # TESTES FRONTEND
+  # =====================================================
+  test-frontend:
+    runs-on: ubuntu-latest
+    name: 🧪 Frontend Tests
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: 📦 Install dependencies
+      run: npm ci
+    
+    - name: 🔍 Run ESLint
+      run: npm run lint
+    
+    - name: 🔧 Type check
+      run: npx tsc --noEmit
+    
+    - name: 🏗️ Build application
+      run: npm run build
+      env:
+        VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'http://localhost:54321' }}
+        VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'test-key' }}
+        VITE_APP_VERSION: 2.1.0-mvp
+        NODE_ENV: production
+
+  # =====================================================
+  # TESTES MICROSERVIÇOS (Sprint 2+)
+  # =====================================================
+  test-microservices:
+    runs-on: ubuntu-latest
+    name: 🐍 Microservices Tests
+    if: contains(github.event.head_commit.message, 'nfse') || contains(github.ref, 'feature/mvp-completo')
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🐍 Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: 📦 Install Python dependencies
+      run: |
+        if [ -d "nfse-service" ]; then
+          cd nfse-service
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+        else
+          echo "NFS-e service not found - skipping tests"
+        fi
+    
+    - name: 🧪 Run Python tests
+      run: |
+        if [ -d "nfse-service" ]; then
+          cd nfse-service
+          pytest --cov=app tests/ --cov-report=xml
+        else
+          echo "NFS-e service not found - skipping tests"
+        fi
+
+  # =====================================================
+  # SECURITY SCAN
+  # =====================================================
+  security-scan:
+    runs-on: ubuntu-latest
+    name: 🔒 Security Scan
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🔍 Run security audit
+      run: npm audit --audit-level=moderate
+    
+    - name: 🔒 Check for secrets
+      uses: trufflesecurity/trufflehog@main
+      with:
+        path: ./
+        base: main
+        head: HEAD
+
+  # =====================================================
+  # DEPLOY STAGING
+  # =====================================================
+  deploy-staging:
+    needs: [test-frontend, security-scan]
+    runs-on: ubuntu-latest
+    name: 🚀 Deploy Staging
+    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/feature/mvp-completo'
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: 📦 Install dependencies
+      run: npm ci
+    
+    - name: 🏗️ Build for staging
+      run: npm run build
+      env:
+        VITE_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+        VITE_SUPABASE_ANON_KEY: ${{ secrets.STAGING_SUPABASE_ANON_KEY }}
+        VITE_APP_VERSION: 2.1.0-mvp-staging
+        NODE_ENV: staging
+    
+    - name: 🌐 Deploy to Netlify Staging
+      uses: nwtgck/actions-netlify@v2.1
+      with:
+        publish-dir: './dist'
+        production-deploy: false
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        deploy-message: "Deploy staging: ${{ github.event.head_commit.message }}"
+        enable-pull-request-comment: true
+        enable-commit-comment: true
+      env:
+        NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        NETLIFY_SITE_ID: ${{ secrets.NETLIFY_STAGING_SITE_ID }}
+
+  # =====================================================
+  # DEPLOY PRODUCTION
+  # =====================================================
+  deploy-production:
+    needs: [test-frontend, test-microservices, security-scan]
+    runs-on: ubuntu-latest
+    name: 🏭 Deploy Production
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: 📦 Install dependencies
+      run: npm ci
+    
+    - name: 🏗️ Build for production
+      run: npm run build
+      env:
+        VITE_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+        VITE_SUPABASE_ANON_KEY: ${{ secrets.PROD_SUPABASE_ANON_KEY }}
+        VITE_APP_VERSION: 2.1.0-mvp
+        NODE_ENV: production
+    
+    - name: 🌐 Deploy to Netlify Production
+      uses: nwtgck/actions-netlify@v2.1
+      with:
+        publish-dir: './dist'
+        production-deploy: true
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        deploy-message: "Production deploy: ${{ github.event.head_commit.message }}"
+      env:
+        NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        NETLIFY_SITE_ID: ${{ secrets.NETLIFY_PROD_SITE_ID }}
+    
+    - name: 📊 Notify Sentry of release
+      run: |
+        curl -sX POST "https://sentry.io/api/0/organizations/${{ secrets.SENTRY_ORG }}/releases/" \
+          -H "Authorization: Bearer ${{ secrets.SENTRY_AUTH_TOKEN }}" \
+          -H "Content-Type: application/json" \
+          -d '{"version":"2.1.0-mvp","projects":["vittasystem"]}'
+
+  # =====================================================
+  # PERFORMANCE MONITORING
+  # =====================================================
+  lighthouse-audit:
+    needs: [deploy-staging]
+    runs-on: ubuntu-latest
+    name: 🔍 Performance Audit
+    if: github.ref == 'refs/heads/feature/mvp-completo'
+    
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+    
+    - name: 🔍 Run Lighthouse CI
+      uses: treosh/lighthouse-ci-action@v10
+      with:
+        configPath: './lighthouse.config.js'
+        uploadArtifacts: true
+        temporaryPublicStorage: true

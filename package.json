@@ -1,17 +1,29 @@
 {
-  "name": "vite-react-typescript-starter",
+  "name": "vittasystem-mvp",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.1.0-mvp",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit",
+    "test": "echo 'Tests will be added in Sprint 6'",
+    "test:ci": "npm run type-check && npm run lint",
+    "commit": "npx commitizen",
+    "prepare": "husky install",
+    "db:reset": "supabase db reset --local",
+    "db:seed": "supabase db reset --local && echo 'Database reset with seeds'",
+    "logs:view": "tail -f logs/combined.log",
+    "logs:error": "tail -f logs/error.log",
+    "health": "curl -f http://localhost:5173/api/health || echo 'Health check failed'"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.7",
     "@hookform/resolvers": "^5.2.1",
+    "@sentry/node": "^10.8.0",
+    "@sentry/vite-plugin": "^4.2.0",
     "@supabase/supabase-js": "^2.53.0",
     "cpf-cnpj-validator": "^1.0.3",
     "date-fns": "^4.1.0",
@@ -22,9 +34,13 @@
     "react-router-dom": "^7.7.1",
     "recharts": "^3.1.0",
     "uuid": "^11.1.0",
-    "yup": "^1.7.0"
+    "winston": "^3.17.0",
+    "yup": "^1.7.0",
+    "zod": "^4.1.5"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@eslint/js": "^9.9.1",
     "@types/better-sqlite3": "^7.6.13",
     "@types/react": "^18.3.5",
@@ -36,6 +52,7 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.11",
     "globals": "^15.9.0",
+    "husky": "^9.1.7",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.5.3",

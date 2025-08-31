@@ -1,0 +1,99 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "type-enum": [
+      2, 
+      "always", 
+      [
+        "feat", 
+        "fix", 
+        "docs", 
+        "style", 
+        "refactor", 
+        "perf", 
+        "test", 
+        "build", 
+        "ci", 
+        "chore",
+        "sprint"
+      ]
+    ],
+    "scope-enum": [
+      2, 
+      "always", 
+      [
+        "asaas", 
+        "nfse", 
+        "kanban", 
+        "contracts", 
+        "banking", 
+        "accounting", 
+        "sped", 
+        "auth",
+        "config",
+        "logging",
+        "monitoring",
+        "tenant",
+        "api",
+        "ui",
+        "db",
+        "infra"
+      ]
+    ],
+    "subject-case": [2, "always", "lower-case"],
+    "subject-empty": [2, "never"],
+    "subject-max-length": [2, "always", 72],
+    "header-max-length": [2, "always", 100]
+  },
+  "prompt": {
+    "questions": {
+      "type": {
+        "description": "Selecione o tipo de mudança que você está commitando:",
+        "enum": {
+          "feat": {
+            "description": "Nova funcionalidade"
+          },
+          "fix": {
+            "description": "Correção de bug"
+          },
+          "docs": {
+            "description": "Mudanças apenas na documentação"
+          },
+          "style": {
+            "description": "Mudanças que não afetam o código (espaços, formatação, etc)"
+          },
+          "refactor": {
+            "description": "Mudança de código que não corrige bug nem adiciona funcionalidade"
+          },
+          "perf": {
+            "description": "Mudança que melhora performance"
+          },
+          "test": {
+            "description": "Adição ou correção de testes"
+          },
+          "build": {
+            "description": "Mudanças no sistema de build ou dependências"
+          },
+          "ci": {
+            "description": "Mudanças nos arquivos de CI/CD"
+          },
+          "chore": {
+            "description": "Outras mudanças que não modificam src ou arquivos de teste"
+          },
+          "sprint": {
+            "description": "Commits relacionados a sprints específicas do MVP"
+          }
+        }
+      },
+      "scope": {
+        "description": "Qual é o escopo da mudança:"
+      },
+      "subject": {
+        "description": "Escreva uma descrição curta das mudanças:"
+      },
+      "body": {
+        "description": "Forneça uma descrição mais detalhada das mudanças (opcional):"
+      }
+    }
+  }
+}
