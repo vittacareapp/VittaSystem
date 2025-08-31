@@ -18,7 +18,7 @@ import Reports from './components/Reports/Reports';
 import ChartOfAccounts from './components/Accounting/ChartOfAccounts';
 import AccountingEntries from './components/Accounting/AccountingEntries';
 import Budget from './components/Budget/Budget';
-import Sales from './components/Sales/Sales';
+import SalesPage from './components/Sales/SalesPage';
 import Patients from './components/Clinical/Patients';
 import Appointments from './components/Clinical/Appointments';
 import Prostheses from './components/Clinical/Prostheses';
@@ -97,7 +97,7 @@ function MainApp() {
       case 'budget':
         return <Budget />;
       case 'sales':
-        return <Sales />;
+        return <SalesPage />;
       case 'patients':
         return <Patients />;
       case 'professionals':

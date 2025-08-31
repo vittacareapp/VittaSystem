@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Search, Filter, ShoppingBag, FileText, Users, TrendingUp, LayoutGrid } from 'lucide-react';
 import QuoteToContractForm from './QuoteToContractForm';
 import KanbanBoard from './KanbanBoard';
+import NFSePage from '../NFSe/NFSePage';
 import type { Quote, Sale, Service } from '../../types/accounting';
 import { CURRENT_TENANT_ID } from '../../lib/supabase';
 import { useLogger } from '@/lib/logger';

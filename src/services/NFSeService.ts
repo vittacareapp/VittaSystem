@@ -598,9 +598,9 @@ export class NFSeServiceEnterprise {
   }
   
   /**
-   * Buscar municípios suportados
+   * Buscar municípios suportados (legacy method)
    */
-  async getSupportedMunicipalities() {
+  async getSupportedMunicipalitiesLegacy() {
     try {
       const response = await fetch(`${this.microserviceUrl}/api/nfse/municipalities`);
       
