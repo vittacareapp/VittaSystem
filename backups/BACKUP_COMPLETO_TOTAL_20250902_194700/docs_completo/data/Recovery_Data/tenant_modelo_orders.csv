@@ -1,0 +1,10 @@
+                                   header                                    
+-----------------------------------------------------------------------------
+ PO-2025-0005,Pedido materiais Fornecedor 5A Especialidades,3500.00,APROVADO
+ PO-2025-0004,Pedido materiais Fornecedor 4A Laboratório,3000.00,APROVADO
+ PO-2025-0003,Pedido materiais Fornecedor 3A Produtos,2500.00,APROVADO
+ PO-2025-0002,Pedido materiais Fornecedor 2A Equipamentos,2000.00,APROVADO
+ PO-2025-0001,Pedido materiais Fornecedor 1A Materiais,1500.00,APROVADO
+ order_number,description,total_amount,status
+(6 rows)
+

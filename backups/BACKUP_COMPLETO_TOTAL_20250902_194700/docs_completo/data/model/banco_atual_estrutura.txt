@@ -1,0 +1,39 @@
+                  List of relations
+ Schema |          Name           | Type  |  Owner   
+--------+-------------------------+-------+----------
+ public | accounting_entries      | table | postgres
+ public | accounts_payable        | table | postgres
+ public | accounts_receivable     | table | postgres
+ public | appointments            | table | postgres
+ public | audit_logs              | table | postgres
+ public | bank_accounts           | table | postgres
+ public | chart_of_accounts       | table | postgres
+ public | contract_addenda        | table | postgres
+ public | contract_signatures     | table | postgres
+ public | contract_templates      | table | postgres
+ public | contracts               | table | postgres
+ public | cost_centers            | table | postgres
+ public | customers               | table | postgres
+ public | fichas_avaliacao        | table | postgres
+ public | financial_categories    | table | postgres
+ public | installments            | table | postgres
+ public | journal_entries         | table | postgres
+ public | odontogram_entries      | table | postgres
+ public | patients                | table | postgres
+ public | profiles                | table | postgres
+ public | purchase_orders         | table | postgres
+ public | quote_items             | table | postgres
+ public | quotes                  | table | postgres
+ public | result_centers          | table | postgres
+ public | service_classifications | table | postgres
+ public | services                | table | postgres
+ public | suppliers               | table | postgres
+ public | tenant_settings         | table | postgres
+ public | tenants                 | table | postgres
+ public | treatment_plan_items    | table | postgres
+ public | treatment_plans         | table | postgres
+ public | users                   | table | postgres
+ public | wizard_atendimentos     | table | postgres
+ public | wizard_avaliacoes       | table | postgres
+(34 rows)
+

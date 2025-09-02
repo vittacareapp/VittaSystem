@@ -9,7 +9,7 @@ interface Profile {
   first_name: string;
   last_name: string;
   email: string;
-  role: 'admin' | 'professional' | 'assistant';
+  role: 'ADMIN' | 'PROFESSIONAL' | 'ASSISTANT' | 'admin' | 'professional' | 'assistant';
   professional_type?: string;
   module_permissions: {
     clinical: string[];
@@ -108,15 +108,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (profileError) {
         console.error('❌ Erro ao carregar perfil:', profileError);
         // Tentar busca direta via SQL como fallback
-        try {
-          const { data: fallbackData, error: fallbackError } = await supabase.rpc('get_user_profile', { user_id_param: userId });
-          if (!fallbackError && fallbackData) {
-            profileData = fallbackData;
-            profileError = null;
+              try {
+        const { data: fallbackData, error: fallbackError } = await supabase.rpc('get_user_profile', { user_id_param: userId });
+        if (!fallbackError && fallbackData) {
+          // Mapear dados da função get_user_profile para a estrutura esperada
+          profileData = {
+            id: fallbackData.id,
+            tenant_id: fallbackData.tenant_id,
+            first_name: fallbackData.first_name,
+            last_name: fallbackData.last_name,
+            email: fallbackData.email,
+            role: fallbackData.role,
+            professional_type: fallbackData.professional_type,
+            module_permissions: fallbackData.module_permissions,
+            status: fallbackData.status
+          };
+          profileError = null;
+          
+          // Também mapear dados do tenant se disponível
+          if (fallbackData.tenant) {
+            setTenant({
+              id: fallbackData.tenant.id,
+              name: fallbackData.tenant.name,
+              cnpj: fallbackData.tenant.cnpj,
+              plan: fallbackData.tenant.plan,
+              onboarding_completed: fallbackData.tenant.onboarding_completed
+            });
           }
-        } catch (fallbackErr) {
-          console.error('Fallback também falhou:', fallbackErr);
         }
+      } catch (fallbackErr) {
+        console.error('Fallback também falhou:', fallbackErr);
+      }
       }
 
       if (profileError || !profileData) {
@@ -307,7 +329,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const hasPermission = (module: string, action: string) => {
     if (!profile) return false;
-    if (profile.role === 'admin') return true;
+    if (profile.role === 'admin' || profile.role === 'ADMIN') return true;
 
     const permissions = profile.module_permissions;
     const modulePermissions = permissions[module as keyof typeof permissions];
@@ -316,7 +338,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const isAdmin = () => {
-    return profile?.role === 'admin';
+    return profile?.role === 'admin' || profile?.role === 'ADMIN';
   };
 
   const value = {

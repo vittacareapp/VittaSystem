@@ -45,7 +45,7 @@ export default function ProtectedRoute({
   }
 
   // Verificar se requer admin
-  if (requireAdmin && profile.role !== 'admin') {
+  if (requireAdmin && profile.role !== 'admin' && profile.role !== 'ADMIN') {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -58,7 +58,7 @@ export default function ProtectedRoute({
 
   // Verificar permissões específicas
   if (requiredModule && requiredAction) {
-    const hasPermission = profile.role === 'admin' || 
+    const hasPermission = profile.role === 'admin' || profile.role === 'ADMIN' || 
       profile.module_permissions[requiredModule as keyof typeof profile.module_permissions]?.includes(requiredAction);
 
     if (!hasPermission) {

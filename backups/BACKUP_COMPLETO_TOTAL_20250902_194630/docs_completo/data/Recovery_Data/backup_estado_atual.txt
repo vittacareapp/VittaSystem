@@ -1,0 +1,5 @@
+     ?column?      
+-------------------
+ Result Centers: 0
+(1 row)
+

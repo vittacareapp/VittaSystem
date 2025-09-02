@@ -1,0 +1,3 @@
+id,tenant_id,tuss_code,cbhpm_code,name,description,category,subcategory,specialty_category,complexity_level,duration_minutes,reference_price,clinic_price,requires_authorization,is_official,active,created_at,updated_at
+7dce40de-d5f7-4498-8d54-8fdc6391ff75,,31101012,81000030,Consulta odontológica inicial,Primeira consulta odontológica com anamnese completa exame clínico e plano de tratamento,Consultas,Consulta inicial,odontologia,low,60,85,120,false,true,true,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+528a2b8c-6352-4e07-9fd2-a0ef5d7fcba2,,31101020,81000048,Consulta odontológica de retorno,Consulta de acompanhamento e reavaliação do tratamento em andamento,Consultas,Consulta retorno,odontologia,low,30,55,80,false,true,true,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z

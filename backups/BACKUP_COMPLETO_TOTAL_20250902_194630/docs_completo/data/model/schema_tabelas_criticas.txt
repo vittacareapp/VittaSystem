@@ -1,0 +1,75 @@
+      table_name      |         column_name          |        data_type         | is_nullable |   column_default    
+----------------------+------------------------------+--------------------------+-------------+---------------------
+ bank_accounts        | id                           | uuid                     | NO          | gen_random_uuid()
+ bank_accounts        | tenant_id                    | uuid                     | NO          | 
+ bank_accounts        | chart_account_id             | uuid                     | YES         | 
+ bank_accounts        | name                         | character varying        | NO          | 
+ bank_accounts        | bank_code                    | character varying        | YES         | 
+ bank_accounts        | bank_name                    | character varying        | YES         | 
+ bank_accounts        | agency                       | character varying        | YES         | 
+ bank_accounts        | account_number               | character varying        | YES         | 
+ bank_accounts        | account_type                 | text                     | YES         | 
+ bank_accounts        | initial_balance              | numeric                  | YES         | 0
+ bank_accounts        | current_balance              | numeric                  | YES         | 0
+ bank_accounts        | active                       | boolean                  | YES         | true
+ bank_accounts        | created_at                   | timestamp with time zone | YES         | now()
+ bank_accounts        | updated_at                   | timestamp with time zone | YES         | now()
+ chart_of_accounts    | id                           | uuid                     | NO          | gen_random_uuid()
+ chart_of_accounts    | tenant_id                    | uuid                     | NO          | 
+ chart_of_accounts    | code                         | character varying        | NO          | 
+ chart_of_accounts    | name                         | character varying        | NO          | 
+ chart_of_accounts    | type                         | text                     | YES         | 'ANALITICA'::text
+ chart_of_accounts    | nature                       | text                     | NO          | 
+ chart_of_accounts    | class                        | text                     | NO          | 
+ chart_of_accounts    | parent_id                    | uuid                     | YES         | 
+ chart_of_accounts    | level                        | integer                  | YES         | 1
+ chart_of_accounts    | accepts_entry                | boolean                  | YES         | true
+ chart_of_accounts    | active                       | boolean                  | YES         | true
+ chart_of_accounts    | created_at                   | timestamp with time zone | YES         | now()
+ chart_of_accounts    | updated_at                   | timestamp with time zone | YES         | now()
+ financial_categories | id                           | uuid                     | NO          | gen_random_uuid()
+ financial_categories | tenant_id                    | uuid                     | NO          | 
+ financial_categories | name                         | character varying        | NO          | 
+ financial_categories | type                         | text                     | NO          | 
+ financial_categories | description                  | text                     | YES         | 
+ financial_categories | active                       | boolean                  | YES         | true
+ financial_categories | created_at                   | timestamp with time zone | YES         | now()
+ financial_categories | updated_at                   | timestamp with time zone | YES         | now()
+ result_centers       | id                           | uuid                     | NO          | gen_random_uuid()
+ result_centers       | tenant_id                    | uuid                     | NO          | 
+ result_centers       | name                         | text                     | NO          | 
+ result_centers       | code                         | text                     | NO          | 
+ result_centers       | tuss_category                | text                     | YES         | 
+ result_centers       | specialty                    | text                     | NO          | 
+ result_centers       | description                  | text                     | YES         | 
+ result_centers       | revenue_account_id           | uuid                     | YES         | 
+ result_centers       | cost_account_id              | uuid                     | YES         | 
+ result_centers       | profit_margin_target         | numeric                  | YES         | 0
+ result_centers       | manager_id                   | uuid                     | YES         | 
+ result_centers       | service_classification_rules | jsonb                    | NO          | '[]'::jsonb
+ result_centers       | active                       | boolean                  | NO          | true
+ result_centers       | created_at                   | timestamp with time zone | NO          | now()
+ services             | id                           | uuid                     | NO          | gen_random_uuid()
+ services             | tenant_id                    | uuid                     | YES         | 
+ services             | tuss_code                    | character varying        | YES         | 
+ services             | cbhpm_code                   | character varying        | YES         | 
+ services             | sus_code                     | character varying        | YES         | 
+ services             | name                         | character varying        | NO          | 
+ services             | description                  | text                     | YES         | 
+ services             | category                     | character varying        | NO          | 
+ services             | subcategory                  | character varying        | YES         | 
+ services             | specialty_category           | text                     | YES         | 'odontologia'::text
+ services             | complexity_level             | text                     | YES         | 'medium'::text
+ services             | duration_minutes             | integer                  | YES         | 60
+ services             | reference_price              | numeric                  | NO          | 
+ services             | clinic_price                 | numeric                  | YES         | 
+ services             | requires_authorization       | boolean                  | YES         | false
+ services             | age_restriction              | character varying        | YES         | 
+ services             | gender_restriction           | character                | YES         | 
+ services             | frequency_limit              | integer                  | YES         | 
+ services             | is_official                  | boolean                  | YES         | false
+ services             | active                       | boolean                  | YES         | true
+ services             | created_at                   | timestamp with time zone | YES         | now()
+ services             | updated_at                   | timestamp with time zone | YES         | now()
+(71 rows)
+

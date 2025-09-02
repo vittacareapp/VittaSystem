@@ -1,0 +1,4 @@
+id,tenant_id,chart_account_id,name,document,document_type,email,phone,address_street,address_city,address_state,address_zip,credit_limit,active,created_at,updated_at
+f1a2b3c4-d5e6-4789-f012-abc456789012,00000000-0000-0000-0000-000000000001,,Maria Santos,00000000001,CPF,maria.santos@email.com,(11) 91234-5678,Rua das Flores 123,São Paulo,SP,01234-567,2000.00,true,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+f2a3b4c5-d6e7-4890-f123-bcd567890123,00000000-0000-0000-0000-000000000001,,Pedro Oliveira,00000000002,CPF,pedro.oliveira@email.com,(11) 92345-6789,Av. Paulista 1000,São Paulo,SP,01310-100,1500.00,true,2024-01-02T00:00:00Z,2024-01-02T00:00:00Z
+f3a4b5c6-d7e8-4901-f234-cde678901234,00000000-0000-0000-0000-000000000001,,Ana Silva,00000000003,CPF,ana.silva@email.com,(11) 93456-7890,Rua Augusta 500,São Paulo,SP,01305-000,3000.00,true,2024-01-03T00:00:00Z,2024-01-03T00:00:00Z

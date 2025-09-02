@@ -1,0 +1,3 @@
+id,tenant_id,name,type,description,active,created_at,updated_at
+categoryIds-consultas,00000000-0000-0000-0000-000000000001,Consultas,RECEITA,Receitas de consultas,true,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+categoryIds-fornecedores,00000000-0000-0000-0000-000000000001,Fornecedores,DESPESA,Pagamentos a fornecedores,true,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z

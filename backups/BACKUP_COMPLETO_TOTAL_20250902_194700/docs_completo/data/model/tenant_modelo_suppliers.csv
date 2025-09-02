@@ -1,0 +1,10 @@
+                                                                   header                                                                    
+---------------------------------------------------------------------------------------------------------------------------------------------
+ name,company_name,document,email,phone
+ Fornecedor 5A Especialidades,Fornecedor 5A Especialidades Dentárias Ltda,55555555000555,vendas@fornecedor5a.tenantdemo.local,(11) 5555-5555
+ Fornecedor 4A Laboratório,Fornecedor 4A Laboratório Protético Ltda,44444444000444,vendas@fornecedor4a.tenantdemo.local,(11) 4444-4444
+ Fornecedor 3A Produtos,Fornecedor 3A Produtos Odontológicos Ltda,33333333000333,vendas@fornecedor3a.tenantdemo.local,(11) 3333-3333
+ Fornecedor 2A Equipamentos,Fornecedor 2A Equipamentos Médicos Ltda,22222222000222,vendas@fornecedor2a.tenantdemo.local,(11) 2222-2222
+ Fornecedor 1A Materiais,Fornecedor 1A Materiais Odontológicos Ltda,11111111000111,vendas@fornecedor1a.tenantdemo.local,(11) 1111-1111
+(6 rows)
+

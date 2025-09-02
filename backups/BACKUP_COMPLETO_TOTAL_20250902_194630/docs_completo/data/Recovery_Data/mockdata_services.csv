@@ -1,0 +1,2 @@
+id,tenant_id,name,description,category,reference_price,active
+10000001-0000-0000-0000-000000000001,00000000-0000-0000-0000-000000000001,Consulta odontológica,Consulta odontológica inicial,CONSULTA,80,true
