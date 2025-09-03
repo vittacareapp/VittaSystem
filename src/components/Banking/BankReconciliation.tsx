@@ -19,6 +19,41 @@ const BankReconciliation: React.FC = () => {
   const [uploadError, setUploadError] = useState<string>('');
   const [uploadSuccess, setUploadSuccess] = useState<string>('');
 
+  /**
+   * Sprint 9: Handler upload OFX (interface implementada)
+   */
+  const handleOFXUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || !profile?.tenant_id || !selectedBankAccount) {
+      setUploadError('Selecione um arquivo OFX e uma conta bancária');
+      return;
+    }
+
+    setIsUploading(true);
+    setUploadError('');
+    setUploadSuccess('');
+
+    try {
+      const ofxService = new OFXParserService(profile.tenant_id);
+      const result = await ofxService.parseOFXFile(file, selectedBankAccount);
+      
+      if (result.success) {
+        setUploadSuccess(`Arquivo processado: ${result.transactionsCount} transações encontradas`);
+        await loadUnreconciledTransactions();
+        await loadReconciliationStats();
+      } else {
+        setUploadError(result.error || 'Erro ao processar arquivo OFX');
+      }
+    } catch (error) {
+      setUploadError('Erro inesperado ao processar arquivo');
+      console.error('Erro OFX upload:', error);
+    } finally {
+      setIsUploading(false);
+      // Reset input
+      event.target.value = '';
+    }
+  };
+
   useEffect(() => {
     if (profile?.tenant_id) {
       loadBankAccounts();
