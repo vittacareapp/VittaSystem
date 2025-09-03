@@ -173,7 +173,7 @@ const BankReconciliation: React.FC = () => {
               <p className="text-2xl font-semibold text-gray-900">
                 {reconciliationStats?.total_imports || 0}
               </p>
-            </div>
+              </div>
             </div>
           </div>
 
@@ -187,7 +187,7 @@ const BankReconciliation: React.FC = () => {
               <p className="text-2xl font-semibold text-gray-900">
                 {reconciliationStats?.pending_reconciliation || unreconciledTransactions.length}
               </p>
-            </div>
+              </div>
             </div>
           </div>
 
@@ -201,7 +201,7 @@ const BankReconciliation: React.FC = () => {
               <p className="text-2xl font-semibold text-gray-900">
                 {reconciliationStats?.auto_matched || 0}
               </p>
-            </div>
+              </div>
             </div>
           </div>
 
