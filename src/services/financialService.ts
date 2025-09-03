@@ -1726,4 +1726,63 @@ export class FinancialService {
       throw error;
     }
   }
+
+  /**
+   * Sprint 8: Buscar pacientes por nome/CPF (função faltante)
+   * Implementado conforme melhores práticas React 2025
+   */
+  static async searchPatients(searchTerm: string, tenantId: string = CURRENT_TENANT_ID) {
+    try {
+      if (!searchTerm || searchTerm.length < 2) {
+        return [];
+      }
+
+      const { data, error } = await supabase
+        .from('patients')
+        .select('id, first_name, last_name, cpf, phone, email, birth_date')
+        .eq('tenant_id', tenantId)
+        .or(`first_name.ilike.%${searchTerm}%,last_name.ilike.%${searchTerm}%,cpf.ilike.%${searchTerm}%`)
+        .order('first_name')
+        .limit(20);
+
+      if (error) {
+        console.error('Erro ao buscar pacientes:', error);
+        return [];
+      }
+
+      return data || [];
+    } catch (error) {
+      console.error('Erro na busca de pacientes:', error);
+      return [];
+    }
+  }
+
+  /**
+   * Sprint 8: Criar prótese (função faltante)
+   * Implementado conforme melhores práticas Supabase 2025
+   */
+  static async createProsthesis(prosthesisData: any, tenantId: string = CURRENT_TENANT_ID) {
+    try {
+      const { data, error } = await supabase
+        .from('prostheses')
+        .insert({
+          ...prosthesisData,
+          tenant_id: tenantId,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        })
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Erro ao criar prótese:', error);
+        throw error;
+      }
+
+      return data;
+    } catch (error) {
+      console.error('Erro na criação de prótese:', error);
+      throw error;
+    }
+  }
 }
