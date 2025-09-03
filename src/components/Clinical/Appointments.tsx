@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Search, Filter, Calendar, Clock, User, Phone, CheckCircle, X, Edit, Users, Stethoscope, FileText } from 'lucide-react';
 import { FinancialService } from '../../services/financialService';
-import { mockData } from '../../lib/mockData';
+import { supabase } from '../../lib/supabase';
 import AppointmentForm from './AppointmentForm';
 
 interface Appointment {
@@ -69,31 +69,44 @@ export default function Appointments() {
     try {
       setLoading(true);
       
-      // Carregar agendamentos
-      const appointmentsData = mockData.appointments || [];
-      
-      // Carregar pacientes
-      const patientsData = mockData.patients || [];
-      
-      // Carregar profissionais
-      const professionalsData = mockData.professionals || [];
-      
-      // Carregar serviços
-      const servicesData = mockData.services || [];
+      // Carregar dados REAIS do banco (sem mock)
+      const [appointmentsRes, patientsRes, professionalsRes, servicesRes] = await Promise.all([
+        supabase.from('appointments').select(`
+          *,
+          patients (id, first_name, last_name, phone, email),
+          profiles (id, first_name, last_name, role, professional_type)
+        `).eq('tenant_id', '00000000-0000-0000-0000-000000000001'),
+        
+        supabase.from('patients').select('*').eq('tenant_id', '00000000-0000-0000-0000-000000000001'),
+        
+        supabase.from('profiles').select('*')
+          .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
+          .in('role', ['professional', 'admin']),
+          
+        supabase.from('services').select('*')
+          .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
+          .eq('active', true)
+      ]);
 
-      // Enriquecer agendamentos com dados de pacientes e profissionais
-      const enrichedAppointments = appointmentsData.map(appointment => ({
-        ...appointment,
-        patient: patientsData.find(p => p.id === appointment.patient_id),
-        dentist: professionalsData.find(p => p.id === appointment.dentist_id)
-      }));
+      // Usar dados reais do banco
+      const appointmentsData = appointmentsRes.data || [];
+      const patientsData = patientsRes.data || [];
+      const professionalsData = professionalsRes.data || [];
+      const servicesData = servicesRes.data || [];
 
-      setAppointments(enrichedAppointments);
+      console.log('✅ Dados reais carregados:', {
+        appointments: appointmentsData.length,
+        patients: patientsData.length,
+        professionals: professionalsData.length,
+        services: servicesData.length
+      });
+
+      setAppointments(appointmentsData);
       setPatients(patientsData);
       setProfessionals(professionalsData);
       setServices(servicesData);
     } catch (error) {
-      console.error('Erro ao carregar dados:', error);
+      console.error('Erro ao carregar dados reais:', error);
     } finally {
       setLoading(false);
     }

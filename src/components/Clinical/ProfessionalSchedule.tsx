@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Clock, Plus, Edit, Trash2, CheckCircle, X, User, ArrowLeft, ArrowRight } from 'lucide-react';
 import { FinancialService } from '../../services/financialService';
-import { mockData } from '../../lib/mockData';
+import { supabase } from '../../lib/supabase';
 import AppointmentForm from './AppointmentForm';
 
 interface ProfessionalScheduleProps {
