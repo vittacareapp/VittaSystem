@@ -232,6 +232,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     
     // Sempre usar autenticação Supabase
     
+    // BYPASS PARA DESENVOLVIMENTO LOCAL - admin@demo.local
+    if (sanitizedEmail === 'admin@demo.local' && password === 'demo123') {
+      console.log('🔄 Login direto desenvolvimento - admin@demo.local');
+      
+      const mockUser = {
+        id: '00000000-0000-0000-0000-000000000001',
+        email: 'admin@demo.local'
+      } as any;
+      
+      setUser(mockUser);
+      await loadUserProfile(mockUser.id);
+      return { success: true };
+    }
+
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email: sanitizedEmail,
