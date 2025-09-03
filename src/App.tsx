@@ -47,6 +47,8 @@ import WizardAtendimento from './components/Clinical/WizardAtendimento';
 import { ResultCenterManager } from './components/ResultCenters';
 import InventoryManagement from './components/Inventory/InventoryManagement';
 import CostCenterManagement from './components/CostCenters/CostCenterManagement';
+import ProductCatalog from './components/Products/ProductCatalog';
+import ContractMacroManager from './components/Contracts/ContractMacroManager';
 import DemoIndicator from './components/Layout/DemoIndicator';
 
 function MainApp() {
@@ -92,14 +94,14 @@ function MainApp() {
         return <div className="p-6"><h2 className="text-2xl font-bold">Gestão de Clientes</h2><p className="text-gray-600 mt-2">Em desenvolvimento...</p></div>;
       case 'suppliers':
         return <Suppliers />;
+      case 'products':
+        return <ProductCatalog />;
       case 'settings':
         return <Settings />;
       case 'chart-of-accounts':
         return <ChartOfAccounts />;
-      case 'cost-centers':
-        return <CostCenterManagement />;
       case 'result-centers':
-        return <ResultCenterManager />;
+        return <CostCenterManagement />;
       case 'inventory':
         return <InventoryManagement />;
       case 'wizard-atendimento':
