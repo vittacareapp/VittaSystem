@@ -200,12 +200,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             console.log('🔄 Usando dados do tenant demo como fallback');
             setTenant({
               id: '00000000-0000-0000-0000-000000000001',
-              name: 'Clínica São João - Modelo',
-              cnpj: '12.345.678/0001-90',
+              name: 'VittaSystem Clinical Default',
+              cnpj: '00000000000191',
+              email: 'admin@demo.local',
               plan: 'professional',
-              limits: { dentists: 10, patients: 500 },
               onboarding_completed: true,
               active: true,
+              slug: 'vittasystem-clinical-default',
               created_at: new Date().toISOString(),
               updated_at: new Date().toISOString()
             });
@@ -232,19 +233,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     
     // Sempre usar autenticação Supabase
     
-    // BYPASS PARA DESENVOLVIMENTO LOCAL - admin@demo.local
-    if (sanitizedEmail === 'admin@demo.local' && password === 'demo123') {
-      console.log('🔄 Login direto desenvolvimento - admin@demo.local');
-      
-      const mockUser = {
-        id: '00000000-0000-0000-0000-000000000001',
-        email: 'admin@demo.local'
-      } as any;
-      
-      setUser(mockUser);
-      await loadUserProfile(mockUser.id);
-      return { success: true };
-    }
+         // REMOVIDO: Bypass inadequado que causava vazamento de dados
 
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
