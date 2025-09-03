@@ -45,6 +45,7 @@ import EnterpriseReports from './components/Reports/EnterpriseReports';
 import WizardAvaliacao from './components/Clinical/WizardAvaliacao';
 import WizardAtendimento from './components/Clinical/WizardAtendimento';
 import { ResultCenterManager } from './components/ResultCenters';
+import InventoryManagement from './components/Inventory/InventoryManagement';
 import DemoIndicator from './components/Layout/DemoIndicator';
 
 function MainApp() {
@@ -94,6 +95,12 @@ function MainApp() {
         return <Settings />;
       case 'chart-of-accounts':
         return <ChartOfAccounts />;
+      case 'result-centers':
+        return <ResultCenterManager />;
+      case 'inventory':
+        return <InventoryManagement />;
+      case 'wizard-atendimento':
+        return <WizardAtendimento appointmentId="" patientId="" />;
       case 'accounting-entries':
         return <AccountingEntries />;
       case 'budget':
