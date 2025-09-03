@@ -48,17 +48,23 @@ export default function ProfessionalSchedule({ professionalId }: ProfessionalSch
 
   const loadProfessionals = async () => {
     try {
-      const professionalsData = mockData.professionals || [];
-      setProfessionals(professionalsData);
+      // Carregar profissionais reais do banco
+      const { data: professionalsData } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
+        .in('role', ['professional', 'admin']);
+        
+      setProfessionals(professionalsData || []);
       
       if (professionalId) {
-        const professional = professionalsData.find(p => p.id === professionalId);
+        const professional = professionalsData?.find(p => p.id === professionalId);
         setSelectedProfessional(professional || null);
-      } else if (professionalsData.length > 0) {
+      } else if (professionalsData && professionalsData.length > 0) {
         setSelectedProfessional(professionalsData[0]);
       }
     } catch (error) {
-      console.error('Erro ao carregar profissionais:', error);
+      console.error('Erro ao carregar profissionais reais:', error);
     } finally {
       setLoading(false);
     }
@@ -70,11 +76,14 @@ export default function ProfessionalSchedule({ professionalId }: ProfessionalSch
     try {
       setLoading(true);
       
-      // Carregar agendamentos existentes
-      const appointments = mockData.appointments || [];
-      const professionalAppointments = appointments.filter(
-        app => app.dentist_id === selectedProfessional.id
-      );
+      // Carregar agendamentos reais do banco
+      const { data: appointments } = await supabase
+        .from('appointments')
+        .select('*, patients(first_name, last_name)')
+        .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
+        .eq('professional_id', selectedProfessional.id);
+        
+      const professionalAppointments = appointments || [];
 
       // Gerar slots de horário baseados na data selecionada
       const slots = generateTimeSlots(selectedDate, professionalAppointments);
