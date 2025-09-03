@@ -43,6 +43,8 @@ import AssetManagement from './components/Assets/AssetManagement';
 import NFe_Management from './components/NFe/NFe';
 import EnterpriseReports from './components/Reports/EnterpriseReports';
 import WizardAvaliacao from './components/Clinical/WizardAvaliacao';
+import WizardAtendimento from './components/Clinical/WizardAtendimento';
+import { ResultCenterManager } from './components/ResultCenters';
 import DemoIndicator from './components/Layout/DemoIndicator';
 
 function MainApp() {

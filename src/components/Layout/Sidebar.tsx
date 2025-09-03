@@ -42,6 +42,7 @@ const allMenuItems = [
   { id: 'budget', label: 'Orçamento', icon: Target, module: 'management', action: 'budget' },
   { id: 'reports', label: 'Relatórios', icon: BarChart3, module: 'management', action: 'reports' },
   { id: 'chart-of-accounts', label: 'Plano de Contas', icon: BookOpen, module: 'management', action: 'chart_of_accounts' },
+  { id: 'result-centers', label: 'Centros de Resultado', icon: Target, module: 'management', action: 'result_centers' },
   { id: 'settings', label: 'Configurações', icon: Settings, module: 'management', action: 'settings' },
 ];
 
