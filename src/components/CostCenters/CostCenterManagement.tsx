@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Search, Edit, Trash2, Target, BarChart3, DollarSign, Package, Link } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
-import ServiceMaterialComposition from './ServiceMaterialComposition';
+// REMOVIDO: ServiceMaterialComposition movido para Estoque
 
 interface CostCenter {
   id: string;
@@ -27,7 +27,7 @@ const CostCenterManagement: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [editingCenter, setEditingCenter] = useState<CostCenter | null>(null);
-  const [activeTab, setActiveTab] = useState<'centers' | 'compositions'>('centers');
+  // REMOVIDO: activeTab para compositions (movido para estoque)
 
   useEffect(() => {
     if (profile?.tenant_id) {
@@ -86,35 +86,7 @@ const CostCenterManagement: React.FC = () => {
         </div>
       </div>
 
-      {/* Abas */}
-      <div className="mb-6">
-        <div className="border-b border-gray-200">
-          <nav className="-mb-px flex space-x-8">
-            <button
-              onClick={() => setActiveTab('centers')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'centers'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              <Target className="w-4 h-4 inline mr-2" />
-              Centros de Resultado ({costCenters.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('compositions')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'compositions'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              <Link className="w-4 h-4 inline mr-2" />
-              Composição Serviços x Materiais
-            </button>
-          </nav>
-        </div>
-      </div>
+      {/* REMOVIDO: Abas (composição movida para estoque) */}
 
       {/* Estatísticas */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -167,13 +139,8 @@ const CostCenterManagement: React.FC = () => {
         </div>
       </div>
 
-      {/* Renderizar conteúdo baseado na aba ativa */}
-      {activeTab === 'compositions' ? (
-        <ServiceMaterialComposition />
-      ) : (
-        <>
-          {/* Lista de Centros */}
-          <div className="bg-white rounded-lg shadow">
+      {/* Lista de Centros */}
+      <div className="bg-white rounded-lg shadow">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
@@ -242,8 +209,6 @@ const CostCenterManagement: React.FC = () => {
           )}
         </div>
       </div>
-        </>
-      )}
     </div>
   );
 };

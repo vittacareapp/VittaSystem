@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Search, Filter, Package, AlertTriangle, TrendingDown, TrendingUp, Download, Edit, Trash2 } from 'lucide-react';
+import { Plus, Search, Filter, Package, AlertTriangle, TrendingDown, TrendingUp, Download, Edit, Trash2, Link } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
+import ServiceMaterialComposition from './ServiceMaterialComposition';
 
 interface InventoryItem {
   id: string;
@@ -37,6 +38,7 @@ const InventoryManagement: React.FC = () => {
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [showForm, setShowForm] = useState(false);
   const [editingItem, setEditingItem] = useState<InventoryItem | null>(null);
+  const [activeTab, setActiveTab] = useState<'inventory' | 'compositions'>('inventory');
 
   useEffect(() => {
     if (profile?.tenant_id) {
@@ -131,7 +133,7 @@ const InventoryManagement: React.FC = () => {
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Gestão de Estoque</h1>
             <p className="text-gray-600 mt-2">
-              Controle de materiais consumíveis e medicamentos
+              Controle de materiais + composição serviços x materiais
             </p>
           </div>
           <button
@@ -144,7 +146,42 @@ const InventoryManagement: React.FC = () => {
         </div>
       </div>
 
-      {/* Alertas Estoque Baixo */}
+      {/* Abas */}
+      <div className="mb-6">
+        <div className="border-b border-gray-200">
+          <nav className="-mb-px flex space-x-8">
+            <button
+              onClick={() => setActiveTab('inventory')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeTab === 'inventory'
+                  ? 'border-blue-500 text-blue-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <Package className="w-4 h-4 inline mr-2" />
+              Itens Estoque ({items.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('compositions')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                activeTab === 'compositions'
+                  ? 'border-blue-500 text-blue-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              <Link className="w-4 h-4 inline mr-2" />
+              Composição Serviços x Materiais
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      {/* Renderizar conteúdo baseado na aba */}
+      {activeTab === 'compositions' ? (
+        <ServiceMaterialComposition />
+      ) : (
+        <>
+          {/* Alertas Estoque Baixo */}
       {lowStockItems.length > 0 && (
         <div className="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
           <div className="flex items-center">
@@ -292,6 +329,8 @@ const InventoryManagement: React.FC = () => {
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };
