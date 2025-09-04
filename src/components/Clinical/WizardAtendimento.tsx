@@ -144,12 +144,12 @@ export default function WizardAtendimento({ appointmentId = '', patientId = '', 
       
       const today = new Date().toISOString().split('T')[0];
       
-      const { data: appointments, error } = await supabase
-        .from('appointments')
-                 .select(`
+             const { data: appointments, error } = await supabase
+         .from('appointments')
+         .select(`
            *,
-           patients (id, first_name, last_name, phone),
-           profiles!dentist_id (id, first_name, last_name, role)
+           patients!inner(id, first_name, last_name, cpf, phone, email),
+           profiles!dentist_id(id, first_name, last_name, role)
          `)
         .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
         .gte('start_time', today + 'T00:00:00')
@@ -360,12 +360,15 @@ export default function WizardAtendimento({ appointmentId = '', patientId = '', 
                           <User className="h-5 w-5 text-blue-600" />
                         </div>
                         <div>
-                          <h3 className="font-medium text-gray-900">
-                            {appointment.title}
-                          </h3>
-                          <p className="text-sm text-gray-500">
-                            {appointment.patients?.first_name} {appointment.patients?.last_name}
-                          </p>
+                                                     <h3 className="font-medium text-gray-900">
+                             {appointment.title}
+                           </h3>
+                           <p className="text-sm text-gray-500">
+                             {appointment.patients?.first_name} {appointment.patients?.last_name}
+                           </p>
+                           <p className="text-xs text-gray-400">
+                             CPF: {appointment.patients?.cpf}
+                           </p>
                         </div>
                       </div>
                       <div className="text-right">

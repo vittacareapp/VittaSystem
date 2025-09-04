@@ -4,6 +4,8 @@
 import { supabase } from '../lib/supabase';
 import { WizardAvaliacaoData, WizardStep, AnamnesisType } from '../types/wizardAvaliacao';
 
+import { supabase } from '../lib/supabase';
+
 export class WizardAvaliacaoService {
   
   /**
@@ -451,5 +453,51 @@ export class WizardAvaliacaoService {
       console.error('Erro ao calcular orçamento:', error);
       throw error;
     }
+  }
+
+  /**
+   * Buscar agendamentos por período - MELHORADO
+   */
+  static async getScheduledPatients(dateFrom?: string, dateTo?: string): Promise<any[]> {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const fiveDaysLater = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      
+      const startDate = dateFrom || today;
+      const endDate = dateTo || fiveDaysLater;
+      
+      const { data, error } = await supabase
+        .from('appointments')
+        .select(`
+          *,
+          patients!inner(id, first_name, last_name, cpf, phone, email),
+          profiles!dentist_id(id, first_name, last_name, role)
+        `)
+        .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
+        .gte('start_time', startDate + 'T00:00:00')
+        .lte('start_time', endDate + 'T23:59:59')
+        .in('status', ['scheduled', 'confirmed', 'in_progress'])
+        .order('start_time');
+
+      if (error) {
+        console.error('Erro ao buscar agendamentos período:', error);
+        return [];
+      }
+
+      console.log(`✅ Agendamentos ${startDate} a ${endDate}:`, data?.length);
+      return data || [];
+      
+    } catch (error) {
+      console.error('Erro ao buscar agendamentos período:', error);
+      return [];
+    }
+  }
+
+  /**
+   * Buscar pacientes agendados para hoje - COMPATIBILIDADE
+   */
+  static async getTodayScheduledPatients(): Promise<any[]> {
+    const today = new Date().toISOString().split('T')[0];
+    return this.getScheduledPatients(today, today);
   }
 }

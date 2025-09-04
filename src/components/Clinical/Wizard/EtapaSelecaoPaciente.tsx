@@ -38,7 +38,7 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
     if (selectedType === 'scheduled') {
       loadScheduledPatients();
     }
-  }, [selectedType]);
+  }, [selectedType, dateFrom, dateTo]);
 
   useEffect(() => {
     if (selectedType === 'walk_in' && searchTerm.length >= 3) {
@@ -49,11 +49,17 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
   const loadScheduledPatients = async () => {
     try {
       setLoading(true);
-      const patients = await WizardAvaliacaoService.getTodayScheduledPatients();
-      setScheduledPatients(patients);
+      setError('');
+      
+      const patients = await WizardAvaliacaoService.getScheduledPatients(dateFrom, dateTo);
+      setScheduledPatients(patients || []);
+      
+      console.log('📅 Agendamentos carregados:', patients?.length || 0, 'de', dateFrom, 'até', dateTo);
+      
     } catch (error) {
       console.error('Erro ao carregar pacientes agendados:', error);
-      setError('Erro ao carregar pacientes agendados');
+      setError('Erro ao carregar agendamentos. Tente novamente.');
+      setScheduledPatients([]);
     } finally {
       setLoading(false);
     }
@@ -164,15 +170,22 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
             Pacientes Agendados para Hoje
           </label>
           
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-red-700 text-sm">{error}</p>
+            </div>
+          )}
+
           {loading ? (
             <div className="text-center py-8">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-              <p className="mt-2 text-gray-500">Carregando pacientes...</p>
+              <p className="mt-2 text-gray-500">Carregando agendamentos...</p>
             </div>
           ) : scheduledPatients.length === 0 ? (
             <div className="text-center py-8 bg-gray-50 rounded-lg">
               <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">Nenhum paciente agendado para hoje</p>
+              <p className="text-gray-500">Nenhum agendamento no período selecionado</p>
+              <p className="text-xs text-gray-400 mt-1">Período: {dateFrom} até {dateTo}</p>
             </div>
           ) : (
             <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -191,20 +204,23 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
                       <Users className="h-5 w-5 text-gray-400" />
                       <div>
                         <div className="font-medium text-gray-900">
-                          {patient.first_name} {patient.last_name}
+                          {patient.patients?.first_name || patient.first_name} {patient.patients?.last_name || patient.last_name}
                         </div>
                         <div className="text-sm text-gray-500">
-                          CPF: {patient.cpf} • {patient.phone}
+                          {patient.title}
+                        </div>
+                        <div className="text-xs text-gray-400">
+                          CPF: {patient.patients?.cpf || patient.cpf}
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
                       <div className="flex items-center space-x-2 text-sm text-gray-500">
                         <Clock className="h-4 w-4" />
-                        <span>{formatTime(patient.appointment_time)}</span>
+                        <span>{patient.start_time ? new Date(patient.start_time).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : 'Horário inválido'}</span>
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
-                        {patient.appointment_type} • {patient.dentist_name}
+                        {patient.type || 'Consulta'} • {patient.profiles?.first_name} {patient.profiles?.last_name}
                       </div>
                     </div>
                   </div>
