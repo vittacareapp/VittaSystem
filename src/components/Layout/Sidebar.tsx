@@ -45,6 +45,7 @@ const allMenuItems = [
   { id: 'chart-of-accounts', label: 'Plano de Contas', icon: BookOpen, module: 'management', action: 'chart_of_accounts' },
   { id: 'result-centers', label: 'Centros de Resultado', icon: Target, module: 'management', action: 'result_centers' },
   { id: 'inventory', label: 'Estoque', icon: Package, module: 'management', action: 'inventory' },
+  { id: 'fiscal-module', label: 'Módulo Fiscal', icon: Calculator, module: 'management', action: 'fiscal_module' },
   { id: 'settings', label: 'Configurações', icon: Settings, module: 'management', action: 'settings' },
 ];
 
@@ -220,7 +221,7 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
         </button>
         
         <div className="text-slate-500 text-xs">
-          <p>VittaCare v1.0</p>
+          <p>VittaSystem v1.0.0-beta_branch</p>
           <p>© 2025 VittaCare</p>
         </div>
       </div>

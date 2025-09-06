@@ -1,0 +1,38 @@
+ schemaname |        tablename        | table_exists 
+------------+-------------------------+--------------
+ public     | accounting_entries      |            1
+ public     | accounts_payable        |            1
+ public     | accounts_receivable     |            1
+ public     | appointments            |            1
+ public     | audit_logs              |            1
+ public     | bank_accounts           |            1
+ public     | chart_of_accounts       |            1
+ public     | contract_addenda        |            1
+ public     | contract_signatures     |            1
+ public     | contract_templates      |            1
+ public     | contracts               |            1
+ public     | cost_centers            |            1
+ public     | customers               |            1
+ public     | fichas_avaliacao        |            1
+ public     | financial_categories    |            1
+ public     | installments            |            1
+ public     | journal_entries         |            1
+ public     | odontogram_entries      |            1
+ public     | patients                |            1
+ public     | profiles                |            1
+ public     | purchase_orders         |            1
+ public     | quote_items             |            1
+ public     | quotes                  |            1
+ public     | result_centers          |            1
+ public     | service_classifications |            1
+ public     | services                |            1
+ public     | suppliers               |            1
+ public     | tenant_settings         |            1
+ public     | tenants                 |            1
+ public     | treatment_plan_items    |            1
+ public     | treatment_plans         |            1
+ public     | users                   |            1
+ public     | wizard_atendimentos     |            1
+ public     | wizard_avaliacoes       |            1
+(34 rows)
+

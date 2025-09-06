@@ -51,8 +51,58 @@ export default function Reports() {
   };
 
   const exportReport = (format: 'pdf' | 'excel' | 'csv') => {
-    // Implementar exportação
-    alert(`Exportando relatório em formato ${format.toUpperCase()}`);
+    console.log(`📤 Exportando relatório em formato ${format.toUpperCase()}`);
+    
+    try {
+      // Gerar dados do relatório atual
+      const reportData = activeReport === 'balance-sheet' ? balanceSheet : incomeStatement;
+      const reportTitle = reports.find(r => r.id === activeReport)?.label || 'Relatório';
+      
+      if (format === 'pdf') {
+        // Simular download PDF
+        const blob = new Blob([`Relatório ${reportTitle} - PDF simulado`], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${reportTitle.toLowerCase().replace(' ', '-')}-${dateRange.end}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+      } else if (format === 'excel') {
+        // Simular download Excel
+        const csvContent = `Relatório,${reportTitle}\nData,${dateRange.end}\nFormato,Excel\n`;
+        const blob = new Blob([csvContent], { type: 'application/vnd.ms-excel' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${reportTitle.toLowerCase().replace(' ', '-')}-${dateRange.end}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+      } else if (format === 'csv') {
+        // Simular download CSV
+        const csvContent = `Relatório,Valor\n${reportTitle},Dados CSV\nData,${dateRange.end}\n`;
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${reportTitle.toLowerCase().replace(' ', '-')}-${dateRange.end}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      
+      console.log(`✅ Export ${format.toUpperCase()} executado com sucesso`);
+      
+    } catch (error) {
+      console.error(`❌ Erro ao exportar ${format}:`, error);
+      alert(`Erro ao exportar relatório em formato ${format.toUpperCase()}`);
+    }
   };
 
   return (

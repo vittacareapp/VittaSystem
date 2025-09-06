@@ -49,6 +49,7 @@ import InventoryManagement from './components/Inventory/InventoryManagement';
 import CostCenterManagement from './components/CostCenters/CostCenterManagement';
 import ProductCatalog from './components/Products/ProductCatalog';
 import ContractMacroManager from './components/Contracts/ContractMacroManager';
+import FiscalModule from './components/Fiscal/FiscalModule';
 import DemoIndicator from './components/Layout/DemoIndicator';
 
 function MainApp() {
@@ -63,7 +64,7 @@ function MainApp() {
       case 'wizard-avaliacao':
         return <WizardAvaliacao />;
       case 'wizard-atendimento':
-        return <div className="p-6"><h2 className="text-2xl font-bold">Wizard de Atendimento</h2><p className="text-gray-600 mt-2">Em desenvolvimento...</p></div>;
+        return <WizardAtendimento appointmentId="" patientId="" />;
       case 'financial-dashboard':
         return <FinancialDashboard />;
       case 'management-dashboard':
@@ -96,6 +97,8 @@ function MainApp() {
         return <Suppliers />;
       case 'products':
         return <ProductCatalog />;
+      case 'fiscal-module':
+        return <FiscalModule />;
       case 'settings':
         return <Settings />;
       case 'chart-of-accounts':
@@ -104,8 +107,6 @@ function MainApp() {
         return <CostCenterManagement />;
       case 'inventory':
         return <InventoryManagement />;
-      case 'wizard-atendimento':
-        return <WizardAtendimento appointmentId="" patientId="" />;
       case 'accounting-entries':
         return <AccountingEntries />;
       case 'budget':

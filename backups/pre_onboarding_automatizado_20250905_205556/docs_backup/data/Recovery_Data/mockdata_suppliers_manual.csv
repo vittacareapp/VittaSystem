@@ -1,0 +1,2 @@
+id,tenant_id,chart_account_id,name,company_name,document,document_type,email,phone,address_street,address_city,address_state,address_zip,payment_terms,credit_limit,active,created_at,updated_at
+supplierIds-medsupply,00000000-0000-0000-0000-000000000001,,MedSupply Ltda,MedSupply Equipamentos Médicos Ltda,00000000000100,CNPJ,contato@medsupply.com.br,(11) 2345-6789,Av. Paulista 1000,São Paulo,SP,01310-100,30 dias,50000.00,true,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z

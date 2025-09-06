@@ -163,7 +163,9 @@ export default function ProfessionalManagement() {
   };
 
   const handleEdit = (professional: Professional) => {
+    console.log('✏️ handleEdit chamado para profissional:', professional);
     setEditingProfessional(professional);
+    console.log('📊 setEditingProfessional executado');
     setFormData({
       first_name: professional.first_name,
       last_name: professional.last_name,
@@ -187,7 +189,9 @@ export default function ProfessionalManagement() {
             sunday: { start: '08:00', end: '12:00', active: false }
           }
     });
+    console.log('📝 setFormData executado');
     setShowModal(true);
+    console.log('🔓 setShowModal(true) executado - modal deve abrir');
   };
 
   const handleDelete = async (id: string) => {
@@ -452,23 +456,35 @@ export default function ProfessionalManagement() {
                   <td className="p-4">
                     <div className="flex space-x-2">
                       <button 
-                        onClick={() => {/* Ver agenda */}}
+                        onClick={() => {
+                          console.log('📅 Navegando para agenda do profissional:', professional.id);
+                          // TODO: Implementar navegação para agenda específica do profissional
+                          window.location.href = `/professional-schedule?id=${professional.id}`;
+                        }}
                         className="text-blue-600 hover:text-blue-800 p-1"
-                        title="Ver Agenda"
+                        title="Ver Agenda do Profissional"
+                        aria-label="Abrir agenda do profissional"
                       >
                         <Calendar className="h-4 w-4" />
                       </button>
                       <button 
-                        onClick={() => handleEdit(professional)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          console.log('✏️ Clique botão Editar - Professional:', professional.id);
+                          handleEdit(professional);
+                        }}
                         className="text-green-600 hover:text-green-800 p-1"
-                        title="Editar"
+                        title="Editar Profissional"
+                        aria-label="Editar dados do profissional"
                       >
                         <Edit className="h-4 w-4" />
                       </button>
                       <button 
                         onClick={() => handleDelete(professional.id)}
                         className="text-red-600 hover:text-red-800 p-1"
-                        title="Excluir"
+                        title="Excluir Profissional"
+                        aria-label="Excluir profissional do sistema"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -488,6 +504,14 @@ export default function ProfessionalManagement() {
             <h3 className="text-xl font-bold text-gray-900 mb-6">
               {editingProfessional ? 'Editar Profissional' : 'Novo Profissional'}
             </h3>
+            
+            {/* Debug Info */}
+            {process.env.NODE_ENV === 'development' && (
+              <div className="mb-4 p-2 bg-yellow-100 border border-yellow-300 rounded text-xs">
+                <p>Debug: showModal={String(showModal)}, editingProfessional={editingProfessional?.id || 'null'}</p>
+                <p>FormData: {JSON.stringify(formData).substring(0, 100)}...</p>
+              </div>
+            )}
             
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Dados pessoais */}

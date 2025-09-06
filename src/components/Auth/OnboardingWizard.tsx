@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Building2, User, Settings, CheckCircle, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Building2, User, Settings, CheckCircle, ArrowRight, ArrowLeft, Calculator, FileText, Stethoscope, CreditCard } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { validateCNPJ, formatCNPJ } from '../../utils/validators';
+import { OnboardingAutomationService } from '../../services/OnboardingAutomationService';
+import AutoFillCNPJInput from '../Common/AutoFillCNPJInput';
+import CertificateUpload from './CertificateUpload';
+import SpecialtySelector from './SpecialtySelector';
 
 interface OnboardingData {
   // Dados da clínica
@@ -70,9 +74,13 @@ export default function OnboardingWizard() {
   });
 
   const steps = [
-    { id: 1, title: 'Dados da Clínica', icon: Building2 },
-    { id: 2, title: 'Dados Pessoais', icon: User },
-    { id: 3, title: 'Configurações', icon: Settings }
+    { id: 1, title: 'Consulta CNPJ', icon: Building2, automated: true },
+    { id: 2, title: 'Configuração Fiscal', icon: Calculator, automated: true },
+    { id: 3, title: 'Certificado Digital', icon: FileText, manual: true },
+    { id: 4, title: 'Especialidades', icon: Stethoscope, automated: true },
+    { id: 5, title: 'Usuário Admin', icon: User, manual: true },
+    { id: 6, title: 'Configuração Bancária', icon: CreditCard, manual: true },
+    { id: 7, title: 'Finalização', icon: CheckCircle, automated: true }
   ];
 
   const professionalTypes = [

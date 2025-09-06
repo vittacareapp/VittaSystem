@@ -1,0 +1,209 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e6]:
+        - img [ref=e8]
+        - generic [ref=e12]:
+          - heading "VittaCare" [level=1] [ref=e13]
+          - paragraph [ref=e14]: VittaSystem Clinical Default
+      - navigation [ref=e15]:
+        - button "Dashboard" [ref=e18] [cursor=pointer]:
+          - img [ref=e19] [cursor=pointer]
+          - generic [ref=e24] [cursor=pointer]: Dashboard
+        - generic [ref=e25]:
+          - heading "Clínico" [level=3] [ref=e26]:
+            - img [ref=e27]
+            - generic [ref=e29]: Clínico
+          - list [ref=e30]:
+            - listitem [ref=e31]:
+              - button "Dashboard Clínico" [ref=e32] [cursor=pointer]:
+                - img [ref=e33] [cursor=pointer]
+                - generic [ref=e35] [cursor=pointer]: Dashboard Clínico
+            - listitem [ref=e36]:
+              - button "Wizard Avaliação" [ref=e37] [cursor=pointer]:
+                - img [ref=e38] [cursor=pointer]
+                - generic [ref=e42] [cursor=pointer]: Wizard Avaliação
+            - listitem [ref=e43]:
+              - button "Wizard Atendimento" [ref=e44] [cursor=pointer]:
+                - img [ref=e45] [cursor=pointer]
+                - generic [ref=e48] [cursor=pointer]: Wizard Atendimento
+            - listitem [ref=e49]:
+              - button "Pacientes" [ref=e50] [cursor=pointer]:
+                - img [ref=e51] [cursor=pointer]
+                - generic [ref=e56] [cursor=pointer]: Pacientes
+            - listitem [ref=e57]:
+              - button "Profissionais" [ref=e58] [cursor=pointer]:
+                - img [ref=e59] [cursor=pointer]
+                - generic [ref=e63] [cursor=pointer]: Profissionais
+            - listitem [ref=e64]:
+              - button "Agendar" [ref=e65] [cursor=pointer]:
+                - img [ref=e66] [cursor=pointer]
+                - generic [ref=e68] [cursor=pointer]: Agendar
+            - listitem [ref=e69]:
+              - button "Agenda por Profissional" [ref=e70] [cursor=pointer]:
+                - img [ref=e71] [cursor=pointer]
+                - generic [ref=e73] [cursor=pointer]: Agenda por Profissional
+            - listitem [ref=e74]:
+              - button "Próteses" [ref=e75] [cursor=pointer]:
+                - img [ref=e76] [cursor=pointer]
+                - generic [ref=e80] [cursor=pointer]: Próteses
+            - listitem [ref=e81]:
+              - button "Ortodontia" [ref=e82] [cursor=pointer]:
+                - img [ref=e83] [cursor=pointer]
+                - generic [ref=e86] [cursor=pointer]: Ortodontia
+            - listitem [ref=e87]:
+              - button "Catálogo TUSS" [ref=e88] [cursor=pointer]:
+                - img [ref=e89] [cursor=pointer]
+                - generic [ref=e93] [cursor=pointer]: Catálogo TUSS
+        - generic [ref=e94]:
+          - heading "Financeiro" [level=3] [ref=e95]:
+            - img [ref=e96]
+            - generic [ref=e98]: Financeiro
+          - list [ref=e99]:
+            - listitem [ref=e100]:
+              - button "Dashboard Financeiro" [ref=e101] [cursor=pointer]:
+                - img [ref=e102] [cursor=pointer]
+                - generic [ref=e104] [cursor=pointer]: Dashboard Financeiro
+            - listitem [ref=e105]:
+              - button "Contratos" [ref=e106] [cursor=pointer]:
+                - img [ref=e107] [cursor=pointer]
+                - generic [ref=e111] [cursor=pointer]: Contratos
+            - listitem [ref=e112]:
+              - button "Orçamentos" [ref=e113] [cursor=pointer]:
+                - img [ref=e114] [cursor=pointer]
+                - generic [ref=e117] [cursor=pointer]: Orçamentos
+            - listitem [ref=e118]:
+              - button "Vendas" [ref=e119] [cursor=pointer]:
+                - img [ref=e120] [cursor=pointer]
+                - generic [ref=e123] [cursor=pointer]: Vendas
+            - listitem [ref=e124]:
+              - button "Compras" [ref=e125] [cursor=pointer]:
+                - img [ref=e126] [cursor=pointer]
+                - generic [ref=e130] [cursor=pointer]: Compras
+            - listitem [ref=e131]:
+              - button "Contas a Receber" [ref=e132] [cursor=pointer]:
+                - img [ref=e133] [cursor=pointer]
+                - generic [ref=e136] [cursor=pointer]: Contas a Receber
+            - listitem [ref=e137]:
+              - button "Contas a Pagar" [ref=e138] [cursor=pointer]:
+                - img [ref=e139] [cursor=pointer]
+                - generic [ref=e141] [cursor=pointer]: Contas a Pagar
+            - listitem [ref=e142]:
+              - button "Fluxo de Caixa" [ref=e143] [cursor=pointer]:
+                - img [ref=e144] [cursor=pointer]
+                - generic [ref=e147] [cursor=pointer]: Fluxo de Caixa
+            - listitem [ref=e148]:
+              - button "Contas Bancárias" [active] [ref=e149] [cursor=pointer]:
+                - img [ref=e150] [cursor=pointer]
+                - generic [ref=e154] [cursor=pointer]: Contas Bancárias
+        - generic [ref=e155]:
+          - heading "Gestão" [level=3] [ref=e156]:
+            - img [ref=e157]
+            - generic [ref=e167]: Gestão
+          - list [ref=e168]:
+            - listitem [ref=e169]:
+              - button "Dashboard Gestão" [ref=e170] [cursor=pointer]:
+                - img [ref=e171] [cursor=pointer]
+                - generic [ref=e181] [cursor=pointer]: Dashboard Gestão
+            - listitem [ref=e182]:
+              - button "Fornecedores" [ref=e183] [cursor=pointer]:
+                - img [ref=e184] [cursor=pointer]
+                - generic [ref=e188] [cursor=pointer]: Fornecedores
+            - listitem [ref=e189]:
+              - button "Cadastro de Itens" [ref=e190] [cursor=pointer]:
+                - img [ref=e191] [cursor=pointer]
+                - generic [ref=e195] [cursor=pointer]: Cadastro de Itens
+            - listitem [ref=e196]:
+              - button "Modelos de Contrato" [ref=e197] [cursor=pointer]:
+                - img [ref=e198] [cursor=pointer]
+                - generic [ref=e201] [cursor=pointer]: Modelos de Contrato
+            - listitem [ref=e202]:
+              - button "Lançamentos" [ref=e203] [cursor=pointer]:
+                - img [ref=e204] [cursor=pointer]
+                - generic [ref=e206] [cursor=pointer]: Lançamentos
+            - listitem [ref=e207]:
+              - button "Orçamento" [ref=e208] [cursor=pointer]:
+                - img [ref=e209] [cursor=pointer]
+                - generic [ref=e213] [cursor=pointer]: Orçamento
+            - listitem [ref=e214]:
+              - button "Relatórios" [ref=e215] [cursor=pointer]:
+                - img [ref=e216] [cursor=pointer]
+                - generic [ref=e218] [cursor=pointer]: Relatórios
+            - listitem [ref=e219]:
+              - button "Plano de Contas" [ref=e220] [cursor=pointer]:
+                - img [ref=e221] [cursor=pointer]
+                - generic [ref=e224] [cursor=pointer]: Plano de Contas
+            - listitem [ref=e225]:
+              - button "Centros de Resultado" [ref=e226] [cursor=pointer]:
+                - img [ref=e227] [cursor=pointer]
+                - generic [ref=e231] [cursor=pointer]: Centros de Resultado
+            - listitem [ref=e232]:
+              - button "Estoque" [ref=e233] [cursor=pointer]:
+                - img [ref=e234] [cursor=pointer]
+                - generic [ref=e238] [cursor=pointer]: Estoque
+            - listitem [ref=e239]:
+              - button "Módulo Fiscal" [ref=e240] [cursor=pointer]:
+                - img [ref=e241] [cursor=pointer]
+                - generic [ref=e243] [cursor=pointer]: Módulo Fiscal
+            - listitem [ref=e244]:
+              - button "Configurações" [ref=e245] [cursor=pointer]:
+                - img [ref=e246] [cursor=pointer]
+                - generic [ref=e249] [cursor=pointer]: Configurações
+      - generic [ref=e250]:
+        - generic [ref=e251]:
+          - paragraph [ref=e252]: Admin Sistema Demo
+          - paragraph [ref=e253]: Dentista
+          - paragraph [ref=e254]: Profissional
+        - button "Sair" [ref=e255] [cursor=pointer]
+        - generic [ref=e256]:
+          - paragraph [ref=e257]: VittaCare v1.0
+          - paragraph [ref=e258]: © 2025 VittaCare
+    - main [ref=e259]:
+      - generic [ref=e261]:
+        - img [ref=e262]
+        - generic [ref=e266]: DEMO - VittaSystem Clinical Default
+      - generic [ref=e267]:
+        - generic [ref=e268]:
+          - generic [ref=e269]:
+            - generic [ref=e270]:
+              - heading "Contas Bancárias" [level=2] [ref=e271]
+              - paragraph [ref=e272]: Gestão de contas bancárias e movimentações financeiras
+            - button "Nova Conta" [ref=e273] [cursor=pointer]:
+              - img [ref=e274] [cursor=pointer]
+              - generic [ref=e275] [cursor=pointer]: Nova Conta
+          - generic [ref=e276]:
+            - generic [ref=e277]:
+              - img [ref=e278]
+              - textbox "Buscar por nome, banco ou número da conta..." [ref=e281]
+            - generic [ref=e282]:
+              - button "Filtrar" [ref=e283] [cursor=pointer]:
+                - img [ref=e284] [cursor=pointer]
+                - generic [ref=e286] [cursor=pointer]: Filtrar
+              - button "Exportar" [ref=e287] [cursor=pointer]:
+                - img [ref=e288] [cursor=pointer]
+                - generic [ref=e291] [cursor=pointer]: Exportar
+        - generic [ref=e292]:
+          - generic [ref=e294]:
+            - generic [ref=e295]:
+              - heading "Saldo Total" [level=3] [ref=e296]
+              - paragraph [ref=e297]: R$ 0,00
+            - img [ref=e299]
+          - generic [ref=e302]:
+            - heading "Total de Contas" [level=3] [ref=e303]
+            - paragraph [ref=e304]: "0"
+          - generic [ref=e305]:
+            - heading "Contas Ativas" [level=3] [ref=e306]
+            - paragraph [ref=e307]: "0"
+          - generic [ref=e308]:
+            - heading "Limite Total" [level=3] [ref=e309]
+            - paragraph [ref=e310]: R$ 0,00
+        - heading "Contas Bancárias" [level=3] [ref=e313]
+        - generic [ref=e314]:
+          - img [ref=e315]
+          - paragraph [ref=e318]: Nenhuma conta bancária encontrada
+          - paragraph [ref=e319]: Clique em "Nova Conta" para adicionar a primeira conta bancária
+  - generic [ref=e320]: R$ 0,00
+```

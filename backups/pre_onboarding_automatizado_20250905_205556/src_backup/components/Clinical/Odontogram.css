@@ -1,0 +1,14 @@
+/* Estilos para o componente Odontogram */
+
+.condition-color-caries { background-color: #dc2626; }
+.condition-color-restauracao { background-color: #10b981; }
+.condition-color-missing { background-color: #6b7280; }
+.condition-color-coroa { background-color: #8b5cf6; }
+.condition-color-tratamento-de-canal { background-color: #f59e0b; }
+.condition-color-implante { background-color: #06b6d4; }
+.condition-color-ponte { background-color: #ec4899; }
+.condition-color-fratura { background-color: #dc2626; }
+.condition-color-abscesso { background-color: #991b1b; }
+.condition-color-gengivite { background-color: #f97316; }
+.condition-color-periodontite { background-color: #ea580c; }
+.condition-color-default { background-color: #e5e7eb; }

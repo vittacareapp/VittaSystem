@@ -1,0 +1,2 @@
+id,name,cnpj,email,phone,plan,active,created_at
+00000000-0000-0000-0000-000000000001,Clínica São João,12.345.678/0001-90,contato@clinicasaojoao.com.br,(11) 3456-7890,professional,true,2024-01-01T00:00:00Z

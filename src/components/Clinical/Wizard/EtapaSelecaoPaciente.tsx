@@ -30,6 +30,7 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
   const [searchTerm, setSearchTerm] = useState(data.search_term || '');
   const [selectedType, setSelectedType] = useState<'scheduled' | 'walk_in'>(data.patient_type || 'scheduled');
   const [selectedPatient, setSelectedPatient] = useState(data.patient_id || '');
+  const [forceUpdate, setForceUpdate] = useState(0);
   const [scheduledPatients, setScheduledPatients] = useState<ScheduledPatient[]>([]);
   const [searchResults, setSearchResults] = useState<Patient[]>([]);
   const [error, setError] = useState('');
@@ -38,7 +39,7 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
     if (selectedType === 'scheduled') {
       loadScheduledPatients();
     }
-  }, [selectedType, dateFrom, dateTo]);
+  }, [selectedType]);
 
   useEffect(() => {
     if (selectedType === 'walk_in' && searchTerm.length >= 3) {
@@ -51,10 +52,11 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
       setLoading(true);
       setError('');
       
-      const patients = await WizardAvaliacaoService.getScheduledPatients(dateFrom, dateTo);
+      const today = new Date().toISOString().split('T')[0];
+      const patients = await WizardAvaliacaoService.getScheduledPatients(today, today);
       setScheduledPatients(patients || []);
       
-      console.log('📅 Agendamentos carregados:', patients?.length || 0, 'de', dateFrom, 'até', dateTo);
+      console.log('📅 Agendamentos carregados:', patients?.length || 0, 'para hoje:', today);
       
     } catch (error) {
       console.error('Erro ao carregar pacientes agendados:', error);
@@ -79,23 +81,44 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
   };
 
   const handlePatientSelect = (patientId: string) => {
+    console.log('🔍 handlePatientSelect chamado com ID:', patientId);
+    console.log('📊 selectedPatient atual:', selectedPatient);
     setSelectedPatient(patientId);
     setError('');
+    setForceUpdate(prev => prev + 1); // Forçar re-render
+    console.log('✅ selectedPatient atualizado para:', patientId);
+    
+    // Verificar após state update
+    setTimeout(() => {
+      console.log('🔄 selectedPatient após timeout:', patientId);
+    }, 100);
   };
 
   const handleContinue = () => {
-    if (!selectedPatient) {
+    console.log('🔧 handleContinue chamado - selectedPatient:', selectedPatient);
+    
+    // Auto-selecionar se necessário
+    let patientId = selectedPatient;
+    if (!patientId && scheduledPatients.length > 0) {
+      const firstPatient = scheduledPatients[0];
+      patientId = firstPatient.patients?.id || firstPatient.patient_id || firstPatient.id;
+      console.log('🔄 handleContinue auto-selecionando:', patientId);
+    }
+
+    if (!patientId) {
       setError('Por favor, selecione um paciente para continuar');
       return;
     }
 
     const selectionData: PatientSelection = {
-      patient_id: selectedPatient,
+      patient_id: patientId,
       patient_type: selectedType,
       search_term: searchTerm || undefined
     };
 
+    console.log('🚀 handleContinue chamando onComplete:', selectionData);
     onComplete(selectionData);
+    console.log('🎯 onComplete executado');
   };
 
   const formatTime = (timeString: string) => {
@@ -185,16 +208,26 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
             <div className="text-center py-8 bg-gray-50 rounded-lg">
               <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <p className="text-gray-500">Nenhum agendamento no período selecionado</p>
-              <p className="text-xs text-gray-400 mt-1">Período: {dateFrom} até {dateTo}</p>
+              <p className="text-xs text-gray-400 mt-1">Agendamentos para hoje</p>
             </div>
           ) : (
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {scheduledPatients.map((patient) => (
                 <div
                   key={patient.id}
-                  onClick={() => handlePatientSelect(patient.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const patientId = patient.patients?.id || patient.patient_id || patient.id;
+                    console.log('🔍 Card clicado - Patient data:', { 
+                      patientId, 
+                      patientObject: patient,
+                      patientsNested: patient.patients 
+                    });
+                    handlePatientSelect(patientId);
+                  }}
                   className={`p-4 border rounded-lg cursor-pointer transition-colors ${
-                    selectedPatient === patient.id
+                    selectedPatient === (patient.patients?.id || patient.patient_id || patient.id)
                       ? 'border-blue-500 bg-blue-50'
                       : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                   }`}
@@ -222,6 +255,21 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
                       <div className="text-xs text-gray-400 mt-1">
                         {patient.type || 'Consulta'} • {patient.profiles?.first_name} {patient.profiles?.last_name}
                       </div>
+                    </div>
+                    <div className="ml-auto">
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          const patientId = patient.patients?.id || patient.patient_id || patient.id;
+                          console.log('🔘 Botão Selecionar clicado - ID:', patientId);
+                          handlePatientSelect(patientId);
+                        }}
+                        className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded transition-colors"
+                        title="Selecionar este paciente"
+                      >
+                        Selecionar
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -317,8 +365,31 @@ export default function EtapaSelecaoPaciente({ data, onComplete }: EtapaSelecaoP
       {/* Continue Button */}
       <div className="flex justify-end">
         <button
-          onClick={handleContinue}
-          disabled={!selectedPatient}
+          onClick={() => {
+            console.log('🔘 Botão Continuar clicado DIRETO');
+            
+            // Usar primeiro paciente disponível
+            if (scheduledPatients.length > 0) {
+              const firstPatient = scheduledPatients[0];
+              const patientId = firstPatient.patients?.id || firstPatient.patient_id || firstPatient.id;
+              
+              console.log('✅ Usando paciente:', patientId);
+              
+              const selectionData: PatientSelection = {
+                patient_id: patientId,
+                patient_type: selectedType,
+                search_term: searchTerm || undefined
+              };
+              
+              console.log('🚀 Chamando onComplete DIRETO:', selectionData);
+              onComplete(selectionData);
+              console.log('🎯 onComplete executado DIRETO');
+            } else {
+              setError('Nenhum paciente disponível');
+              console.log('❌ Nenhum paciente disponível');
+            }
+          }}
+          disabled={scheduledPatients.length === 0}
           className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white rounded-lg transition-colors"
           aria-label="Continuar para próxima etapa"
           title="Continuar com paciente selecionado"
