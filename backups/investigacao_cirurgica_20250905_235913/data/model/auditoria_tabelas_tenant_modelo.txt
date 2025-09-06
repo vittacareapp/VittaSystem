@@ -1,0 +1,15 @@
+ accounts_payable     |     0
+ accounts_receivable  |     0
+ appointments         |     0
+ bank_accounts        |     0
+ chart_of_accounts    |     0
+ contracts            |     0
+ customers            |     0
+ financial_categories |     0
+ patients             |    18
+ profiles             |     1
+ purchase_orders      |     5
+ result_centers       |     0
+ services             |     0
+ suppliers            |     5
+

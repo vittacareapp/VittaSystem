@@ -461,16 +461,16 @@ export class WizardAvaliacaoService {
   static async getScheduledPatients(dateFrom?: string, dateTo?: string): Promise<any[]> {
     try {
       const today = new Date().toISOString().split('T')[0];
-      const fiveDaysLater = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      const thirtyDaysLater = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       
       const startDate = dateFrom || today;
-      const endDate = dateTo || fiveDaysLater;
+      const endDate = dateTo || thirtyDaysLater;
       
       const { data, error } = await supabase
         .from('appointments')
         .select(`
           *,
-          patients!inner(id, first_name, last_name, cpf, phone, email),
+          patients(id, first_name, last_name, cpf, phone, email),
           profiles!dentist_id(id, first_name, last_name, role)
         `)
         .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
@@ -493,11 +493,4 @@ export class WizardAvaliacaoService {
     }
   }
 
-  /**
-   * Buscar pacientes agendados para hoje - COMPATIBILIDADE
-   */
-  static async getTodayScheduledPatients(): Promise<any[]> {
-    const today = new Date().toISOString().split('T')[0];
-    return this.getScheduledPatients(today, today);
-  }
 }

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SaleConversion, BudgetData } from '../../../types/wizardAvaliacao';
 import { AccountingEngine } from '../../../services/AccountingEngine';
+import { useAuth } from '../../../contexts/AuthContext';
 
 interface EtapaConversaoVendaProps {
   data: SaleConversion;
@@ -25,6 +26,7 @@ interface EtapaConversaoVendaProps {
 }
 
 export default function EtapaConversaoVenda({ data, budgetData, onComplete }: EtapaConversaoVendaProps) {
+  const { user } = useAuth();
   const [saleData, setSaleData] = useState<SaleConversion>(data);
   const [showApprovalModal, setShowApprovalModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -130,7 +132,7 @@ export default function EtapaConversaoVenda({ data, budgetData, onComplete }: Et
       
       // Disparar motor contábil automático
       try {
-        const engine = new AccountingEngine('00000000-0000-0000-0000-000000000001'); // TODO: usar tenant dinâmico
+        const engine = new AccountingEngine(user?.tenant_id || '00000000-0000-0000-0000-000000000001');
         await engine.processEvent('VENDA_SERVICO', vendaData);
         
         console.log('✅ Lançamentos contábeis criados automaticamente');

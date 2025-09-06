@@ -1189,8 +1189,20 @@ export class FinancialService {
   // ===== ADDITIONAL METHODS =====
   static async getContractTemplates() {
     try {
-      // Simular templates de contrato
-      return [];
+      const client = this.getClient();
+      const { data, error } = await client
+        .from('contract_templates')
+        .select('*')
+        .eq('active', true)
+        .order('name');
+
+      if (error) {
+        console.error('Erro ao carregar templates de contrato:', error);
+        throw error;
+      }
+      
+      console.log('✅ Contract templates carregados:', data?.length);
+      return data || [];
     } catch (error) {
       console.error('Erro ao carregar templates:', error);
       return [];

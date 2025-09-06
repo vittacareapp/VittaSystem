@@ -1,0 +1,2 @@
+id,tenant_id,customer_id,cost_center_id,financial_category_id,document_number,description,total_amount,received_amount,remaining_amount,installments_count,issue_date,due_date,status,observations,tags,created_at,updated_at
+uuid-generated,00000000-0000-0000-0000-000000000001,customerIds-maria,costCenterIds-consultorio,categoryIds-consultas,REC-2024-001,Consulta - Maria Santos,350.00,350.00,0.00,1,2024-01-15,2024-02-15,RECEBIDO,Consulta de rotina,"['consulta']",2024-01-15T00:00:00Z,2024-01-15T00:00:00Z

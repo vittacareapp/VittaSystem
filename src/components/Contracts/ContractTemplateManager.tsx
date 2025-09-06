@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Search, Edit, Trash2, FileText, Copy, Eye, Star, X, Save } from 'lucide-react';
 import { FinancialService } from '../../services/financialService';
+import { supabase } from '../../lib/supabase';
 
 interface ContractTemplate {
   id: string;
   tenant_id: string;
   name: string;
   description?: string;
-  template_type: string;
+  specialty: string;
   content: string;
   variables: any;
   is_default: boolean;
@@ -26,19 +27,18 @@ export default function ContractTemplateManager() {
   const [formData, setFormData] = useState({
     name: '',
     description: '',
-    template_type: 'general',
+    specialty: 'odontologia',
     content: '',
     variables: {},
     is_default: false
   });
 
-  const templateTypes = [
-    { value: 'general', label: 'Geral' },
-    { value: 'orthodontic', label: 'Ortodôntico' },
-    { value: 'prosthetic', label: 'Protético' },
-    { value: 'surgical', label: 'Cirúrgico' },
-    { value: 'implant', label: 'Implante' },
-    { value: 'aesthetic', label: 'Estético' }
+  const specialtyTypes = [
+    { value: 'odontologia', label: 'Odontologia' },
+    { value: 'medicina', label: 'Medicina' },
+    { value: 'fisioterapia', label: 'Fisioterapia' },
+    { value: 'fonoaudiologia', label: 'Fonoaudiologia' },
+    { value: 'radiologia', label: 'Radiologia' }
   ];
 
   useEffect(() => {
@@ -48,8 +48,22 @@ export default function ContractTemplateManager() {
   const loadTemplates = async () => {
     try {
       setLoading(true);
-      const data = await FinancialService.getContractTemplates();
-      setTemplates(data);
+      console.log('🔄 Carregando templates de contrato...');
+      
+      // Consulta direta para contornar possível problema de RLS
+      const { data, error } = await supabase
+        .from('contract_templates')
+        .select('*')
+        .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
+        .eq('active', true)
+        .order('name');
+      
+      if (error) {
+        console.error('❌ Erro ao carregar templates:', error);
+      } else {
+        console.log('✅ Templates carregados:', data?.length, data);
+        setTemplates(data || []);
+      }
     } catch (error) {
       console.error('Erro ao carregar modelos:', error);
     } finally {
@@ -79,7 +93,7 @@ export default function ContractTemplateManager() {
     setFormData({
       name: template.name,
       description: template.description || '',
-      template_type: template.template_type,
+      specialty: template.specialty,
       content: template.content,
       variables: template.variables || {},
       is_default: template.is_default
@@ -109,7 +123,7 @@ export default function ContractTemplateManager() {
     setFormData({
       name: '',
       description: '',
-      template_type: 'general',
+      specialty: 'odontologia',
       content: '',
       variables: {},
       is_default: false
@@ -129,7 +143,7 @@ export default function ContractTemplateManager() {
     setFormData({
       name: `${template.name} (Cópia)`,
       description: template.description || '',
-      template_type: template.template_type,
+      specialty: template.specialty,
       content: template.content,
       variables: template.variables || {},
       is_default: false
@@ -186,8 +200,8 @@ export default function ContractTemplateManager() {
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
                     <h4 className="font-semibold text-gray-900">{template.name}</h4>
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeColor(template.template_type)}`}>
-                      {templateTypes.find(t => t.value === template.template_type)?.label}
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeColor(template.specialty)}`}>
+                      {specialtyTypes.find(t => t.value === template.specialty)?.label}
                     </span>
                     {template.is_default && (
                       <span className="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">
@@ -282,11 +296,11 @@ export default function ContractTemplateManager() {
                     Tipo de Modelo
                   </label>
                   <select
-                    value={formData.template_type}
-                    onChange={(e) => setFormData(prev => ({ ...prev, template_type: e.target.value }))}
+                    value={formData.specialty}
+                    onChange={(e) => setFormData(prev => ({ ...prev, specialty: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
-                    {templateTypes.map(type => (
+                    {specialtyTypes.map(type => (
                       <option key={type.value} value={type.value}>{type.label}</option>
                     ))}
                   </select>

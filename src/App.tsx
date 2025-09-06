@@ -21,17 +21,20 @@ import Budget from './components/Budget/Budget';
 import Sales from './components/Sales/Sales';
 import Patients from './components/Clinical/Patients';
 import Appointments from './components/Clinical/Appointments';
+import ImprovedAppointments from './components/Clinical/ImprovedAppointments';
 import Prostheses from './components/Clinical/Prostheses';
 import OrthodonticTreatments from './components/Clinical/OrthodonticTreatments';
 import ServicesCatalog from './components/Clinical/ServicesCatalog';
 import ProfessionalManagement from './components/Clinical/ProfessionalManagement';
 import ProfessionalSchedule from './components/Clinical/ProfessionalSchedule';
+import ProfessionalAgendaWithCalendar from './components/Clinical/ProfessionalAgendaWithCalendar';
 import UserManagement from './components/Settings/UserManagement';
 import PatientDetailView from './components/Clinical/PatientDetailView';
 import BankAccounts from './components/Banking/BankAccounts';
 import ContractTemplateManager from './components/Contracts/ContractTemplateManager';
 import QuoteManager from './components/Sales/QuoteManager';
 import ClinicalDashboard from './components/Dashboard/ClinicalDashboard';
+import ModernClinicalDashboard from './components/Dashboard/ModernClinicalDashboard';
 import FinancialDashboard from './components/Dashboard/FinancialDashboard';
 import ManagementDashboard from './components/Dashboard/ManagementDashboard';
 import ProfessionalOnboarding from './components/Auth/ProfessionalOnboarding';
@@ -60,7 +63,7 @@ function MainApp() {
       case 'dashboard':
         return <Dashboard />;
       case 'clinical-dashboard':
-        return <ClinicalDashboard />;
+        return <ModernClinicalDashboard />;
       case 'wizard-avaliacao':
         return <WizardAvaliacao />;
       case 'wizard-atendimento':
@@ -118,9 +121,9 @@ function MainApp() {
       case 'professionals':
         return <ProfessionalManagement />;
       case 'appointments':
-        return <Appointments />;
+        return <ImprovedAppointments />;
       case 'professional-schedule':
-        return <ProfessionalSchedule />;
+        return <ProfessionalAgendaWithCalendar />;
       case 'prostheses':
         return <Prostheses />;
       case 'orthodontic':
