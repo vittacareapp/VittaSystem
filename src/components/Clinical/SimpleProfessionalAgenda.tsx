@@ -87,11 +87,7 @@ export default function SimpleProfessionalAgenda() {
       
       const { data, error } = await supabase
         .from('appointments')
-        .select(`
-          id, title, start_time, end_time, status, dentist_id,
-          patients!inner(first_name, last_name),
-          services(name)
-        `)
+        .select('id, title, start_time, end_time, status, dentist_id')
         .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001')
         .eq('dentist_id', activeProfessional)
         .gte('start_time', `${dateStr}T00:00:00`)

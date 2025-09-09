@@ -1,0 +1,11 @@
+  first_name  |  last_name   |         email         |     role     
+--------------+--------------+-----------------------+--------------
+ Dr. Dentista | Demo 3       | dentista3@demo.local  | admin
+ Admin        | Sistema Demo | admin@demo.local      | ADMIN
+ Dr. Dentista | Demo 4       | dentista4@demo.local  | professional
+ Dr. Dentista | Demo 5       | dentista5@demo.local  | professional
+ Dr. Dentista | Demo 6       | dentista6@demo.local  | professional
+ Auxiliar     | Demo 7       | auxiliar@demo.local   | assistant
+ Secretária   | Demo 8       | secretaria@demo.local | receptionist
+(7 rows)
+

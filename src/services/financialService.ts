@@ -29,9 +29,11 @@ export class FinancialService {
   static async getPatients() {
     try {
       const client = this.getClient();
+      const tenantId = await this.getCurrentTenantId();
       const { data, error } = await client
         .from('patients')
         .select('*')
+        .eq('tenant_id', tenantId)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -190,13 +192,11 @@ export class FinancialService {
   static async getAppointments() {
     try {
       const client = this.getClient();
+      const tenantId = await this.getCurrentTenantId();
       const { data, error } = await client
         .from('appointments')
-        .select(`
-          *,
-          patient:patients(*),
-          professional:profiles(*)
-        `)
+        .select('*')
+        .eq('tenant_id', tenantId)
         .order('start_time');
 
       if (error) throw error;

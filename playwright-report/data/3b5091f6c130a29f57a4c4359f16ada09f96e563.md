@@ -1,0 +1,41 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - img [ref=e7]
+    - heading "VittaCare" [level=1] [ref=e11]
+    - paragraph [ref=e12]: Sistema de Gestão para Clínicas
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Email
+        - generic [ref=e17]:
+          - img [ref=e18]
+          - textbox "seu@email.com" [ref=e21]
+      - generic [ref=e22]:
+        - generic [ref=e23]: Senha
+        - generic [ref=e24]:
+          - img [ref=e25]
+          - textbox "••••••••" [ref=e28]
+          - button [ref=e29] [cursor=pointer]:
+            - img [ref=e30] [cursor=pointer]
+      - button "Entrar" [ref=e33] [cursor=pointer]
+      - generic [ref=e38]: ou
+      - button "Acessar Conta Demo" [ref=e39] [cursor=pointer]
+    - generic [ref=e40]:
+      - button "Esqueceu sua senha?" [ref=e41] [cursor=pointer]
+      - generic [ref=e42]:
+        - text: Não tem uma conta?
+        - button "Criar conta" [ref=e43] [cursor=pointer]
+  - generic [ref=e44]:
+    - heading "Conta Demo" [level=3] [ref=e45]
+    - generic [ref=e46]:
+      - paragraph [ref=e47]:
+        - strong [ref=e48]: "Email:"
+        - text: admin@demo.com
+      - paragraph [ref=e49]:
+        - strong [ref=e50]: "Senha:"
+        - text: demo123
+      - paragraph [ref=e51]: Use estas credenciais para explorar todas as funcionalidades do sistema.
+```

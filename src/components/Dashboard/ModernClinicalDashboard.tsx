@@ -95,27 +95,17 @@ export default function ModernClinicalDashboard() {
           .select('id, created_at, status')
           .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001'),
         
-        // Agendamentos
+        // Agendamentos (query simplificada)
         supabase
           .from('appointments')
-          .select(`
-            id, start_time, status, price, dentist_id,
-            patients!inner(first_name, last_name),
-            services(name, clinic_price)
-          `)
+          .select('id, start_time, status, price, dentist_id')
           .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001'),
         
-        // Próteses
-        supabase
-          .from('prostheses')
-          .select('id, status, created_at')
-          .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001'),
+        // Próteses (tabela não existe - retorna array vazio)
+        Promise.resolve({ data: [], error: null }),
         
-        // Ortodontia
-        supabase
-          .from('orthodontic_treatments')
-          .select('id, status, created_at')
-          .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001'),
+        // Ortodontia (tabela não existe - retorna array vazio)
+        Promise.resolve({ data: [], error: null }),
         
         // Orçamentos (quotes)
         supabase
@@ -123,13 +113,10 @@ export default function ModernClinicalDashboard() {
           .select('id, status, total_amount, created_at')
           .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001'),
         
-        // Serviços mais vendidos
+        // Serviços mais vendidos (query simplificada)
         supabase
           .from('appointments')
-          .select(`
-            services!inner(name, clinic_price),
-            status
-          `)
+          .select('id, status, service_id')
           .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001')
           .eq('status', 'completed')
       ]);

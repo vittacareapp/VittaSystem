@@ -146,17 +146,17 @@ export default function WizardAvaliacao({ onClose, initialData }: WizardAvaliaca
   }));
 
   useEffect(() => {
-    // Inicializar wizard se dados iniciais fornecidos
-    if (initialData && !wizardId) {
+    // Inicializar wizard sempre na primeira renderização
+    if (!wizardId) {
       initializeWizard();
     }
-  }, [initialData]);
+  }, []);
 
   const initializeWizard = async () => {
     try {
       setLoading(true);
       const newWizard = await WizardAvaliacaoService.createWizard(wizardData);
-      setWizardId(newWizard.wizard_id || '');
+      setWizardId(newWizard.id || newWizard.wizard_id || '');
     } catch (error) {
       console.error('Erro ao inicializar wizard:', error);
       setError('Erro ao inicializar wizard de avaliação');
@@ -507,11 +507,15 @@ export default function WizardAvaliacao({ onClose, initialData }: WizardAvaliaca
                   type="button"
                   onClick={handleNext}
                   disabled={!updatedSteps[currentStep - 1]?.isComplete}
-                  className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white rounded-lg transition-colors flex items-center space-x-2"
+                  className={`px-8 py-3 rounded-lg transition-all duration-200 flex items-center space-x-2 font-medium ${
+                    updatedSteps[currentStep - 1]?.isComplete
+                      ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105'
+                      : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  }`}
                   aria-label="Próxima etapa"
-                  title="Avançar para próxima etapa"
+                  title={updatedSteps[currentStep - 1]?.isComplete ? "Avançar para próxima etapa" : "Complete a etapa atual para continuar"}
                 >
-                  <span>Próximo</span>
+                  <span>{updatedSteps[currentStep - 1]?.isComplete ? "Próximo" : "Complete a etapa"}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               ) : (

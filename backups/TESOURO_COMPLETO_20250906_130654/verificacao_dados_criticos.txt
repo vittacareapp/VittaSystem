@@ -1,0 +1,5 @@
+       status        | tenants | profiles | patients | services | contas | centros | suppliers | contratos 
+---------------------+---------+----------+----------+----------+--------+---------+-----------+-----------
+ VERIFICACAO_TESOURO |       1 |        7 |       30 |       31 |     87 |      10 |         2 |         2
+(1 row)
+

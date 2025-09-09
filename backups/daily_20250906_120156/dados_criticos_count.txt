@@ -1,0 +1,5 @@
+      tipo      | patients | profiles | services | appointments 
+----------------+----------+----------+----------+--------------
+ DADOS_CRITICOS |       30 |        3 |      213 |           20
+(1 row)
+

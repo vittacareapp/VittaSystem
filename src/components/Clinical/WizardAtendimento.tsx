@@ -146,11 +146,7 @@ export default function WizardAtendimento({ appointmentId = '', patientId = '', 
       
              const { data: appointments, error } = await supabase
          .from('appointments')
-         .select(`
-           *,
-           patients!inner(id, first_name, last_name, cpf, phone, email),
-           profiles!dentist_id(id, first_name, last_name, role)
-         `)
+         .select('*')
         .eq('tenant_id', '00000000-0000-0000-0000-000000000001')
         .gte('start_time', today + 'T00:00:00')
         .lt('start_time', today + 'T23:59:59')

@@ -1,0 +1,5 @@
+       status       | patients_demo | profiles_demo | services | tenant_modelo 
+--------------------+---------------+---------------+----------+---------------
+ TESOURO_RESTAURADO |            18 |             0 |      213 |             1
+(1 row)
+

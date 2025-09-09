@@ -4,8 +4,6 @@
 import { supabase } from '../lib/supabase';
 import { WizardAvaliacaoData, WizardStep, AnamnesisType } from '../types/wizardAvaliacao';
 
-import { supabase } from '../lib/supabase';
-
 export class WizardAvaliacaoService {
   
   /**
@@ -17,6 +15,7 @@ export class WizardAvaliacaoService {
         .from('wizard_avaliacoes')
         .insert([{
           ...data,
+          tenant_id: '00000000-0000-0000-0000-000000000001', // Tenant padrão
           status: 'draft',
           current_step: 1,
           completed_steps: [],
@@ -82,6 +81,10 @@ export class WizardAvaliacaoService {
     try {
       // Buscar wizard atual
       const wizard = await this.getWizard(id);
+      
+      if (!wizard) {
+        throw new Error(`Wizard com ID ${id} não encontrado`);
+      }
       
       // Atualizar dados da etapa específica
       const updatedData = { ...wizard };
@@ -251,10 +254,7 @@ export class WizardAvaliacaoService {
       
       const { data, error } = await supabase
         .from('appointments')
-        .select(`
-          *,
-          patient:patients(*)
-        `)
+        .select('*')
         .gte('start_time', `${today}T00:00:00`)
         .lt('start_time', `${today}T23:59:59`)
         .eq('status', 'scheduled');

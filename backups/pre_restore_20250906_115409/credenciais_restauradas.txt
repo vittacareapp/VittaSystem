@@ -1,0 +1,4 @@
+ tipo | email | role | first_name | last_name 
+------+-------+------+------------+-----------
+(0 rows)
+

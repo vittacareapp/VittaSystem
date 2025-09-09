@@ -99,12 +99,7 @@ export default function ProfessionalAgendaWithCalendar() {
       // Usar mesma consulta do Dashboard para consistência
       const { data, error } = await supabase
         .from('appointments')
-        .select(`
-          *,
-          patient:patients(*),
-          professional:profiles(*),
-          service:services(*)
-        `)
+        .select('*')
         .eq('tenant_id', user?.tenant_id || '00000000-0000-0000-0000-000000000001')
         .eq('dentist_id', activeProfessional)
         .gte('start_time', `${dateStr}T00:00:00`)
@@ -465,12 +460,12 @@ export default function ProfessionalAgendaWithCalendar() {
 
               <div className="p-4">
                 <div className="space-y-2">
-                  {TIME_SLOTS.map((timeSlot) => {
+                  {TIME_SLOTS.map((timeSlot, index) => {
                     const appointment = getAppointmentAtTime(timeSlot);
                     
                     return (
                       <div
-                        key={timeSlot}
+                        key={`${selectedDate}-${timeSlot}-${index}`}
                         className={`flex items-center p-3 rounded-lg border min-h-[60px] transition-colors ${
                           appointment 
                             ? `${getStatusColor(appointment.status)} border` 

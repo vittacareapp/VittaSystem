@@ -71,11 +71,9 @@ export default function Appointments() {
       
              // Carregar dados REAIS do banco (sem mock) - QUERY PADRONIZADA
        const [appointmentsRes, patientsRes, professionalsRes, servicesRes] = await Promise.all([
-         supabase.from('appointments').select(`
-           *,
-           patients!inner(id, first_name, last_name, cpf, phone, email),
-           profiles!dentist_id(id, first_name, last_name, role, professional_type)
-         `).eq('tenant_id', '00000000-0000-0000-0000-000000000001'),
+         supabase.from('appointments')
+           .select('*')
+           .eq('tenant_id', '00000000-0000-0000-0000-000000000001'),
         
         supabase.from('patients').select('*').eq('tenant_id', '00000000-0000-0000-0000-000000000001'),
         

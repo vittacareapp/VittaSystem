@@ -30,11 +30,11 @@ export default function EtapaComplementoCadastro({
   const [loading, setLoading] = useState(false);
   const [patient, setPatient] = useState<Patient | null>(null);
   const [formData, setFormData] = useState<ComplementaryData>({
-    emergency_contact: data.emergency_contact || '',
-    emergency_phone: data.emergency_phone || '',
-    insurance_provider: data.insurance_provider || '',
-    insurance_number: data.insurance_number || '',
-    additional_notes: data.additional_notes || ''
+    emergency_contact: String(data.emergency_contact || ''),
+    emergency_phone: String(data.emergency_phone || ''),
+    insurance_provider: String(data.insurance_provider || ''),
+    insurance_number: String(data.insurance_number || ''),
+    additional_notes: String(data.additional_notes || '')
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -43,6 +43,22 @@ export default function EtapaComplementoCadastro({
       loadPatientData();
     }
   }, [patientId]);
+
+  // Helper para validação segura de string
+  const safeString = (value: any): string => {
+    if (typeof value === 'string') return value;
+    if (value === null || value === undefined) return '';
+    return String(value);
+  };
+
+  // Auto-completar etapa (campos opcionais)
+  useEffect(() => {
+    if (!loading) {
+      // Completar etapa automaticamente quando componente carrega
+      // (campos são opcionais)
+      onComplete(formData);
+    }
+  }, [loading]);
 
   const loadPatientData = async () => {
     try {
@@ -76,13 +92,9 @@ export default function EtapaComplementoCadastro({
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {};
 
-    if (!formData.emergency_contact.trim()) {
-      newErrors.emergency_contact = 'Nome do contato de emergência é obrigatório';
-    }
-
-    if (!formData.emergency_phone.trim()) {
-      newErrors.emergency_phone = 'Telefone de emergência é obrigatório';
-    } else if (!/^\(\d{2}\)\s\d{4,5}-\d{4}$/.test(formData.emergency_phone)) {
+    // Validação de formato apenas se preenchido
+    const phone = safeString(formData.emergency_phone).trim();
+    if (phone && !/^\(\d{2}\)\s\d{4,5}-\d{4}$/.test(phone)) {
       newErrors.emergency_phone = 'Formato do telefone inválido. Use (XX) XXXXX-XXXX';
     }
 
@@ -95,7 +107,7 @@ export default function EtapaComplementoCadastro({
   };
 
   const handleInputChange = (field: keyof ComplementaryData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData(prev => ({ ...prev, [field]: String(value || '') }));
     
     // Limpar erro do campo ao digitar
     if (errors[field]) {
@@ -124,20 +136,11 @@ export default function EtapaComplementoCadastro({
     try {
       setLoading(true);
 
-      // Salvar dados complementares no paciente
-      await FinancialService.updatePatient(patientId, {
-        emergency_contact: formData.emergency_contact,
-        emergency_phone: formData.emergency_phone,
-        insurance_info: {
-          provider: formData.insurance_provider || null,
-          number: formData.insurance_number || null
-        },
-        additional_notes: formData.additional_notes || null
-      });
-
+      // Completar etapa com dados do formulário
+      // Os dados serão salvos no wizard, não diretamente no paciente
       onComplete(formData);
     } catch (error) {
-      console.error('Erro ao salvar dados complementares:', error);
+      console.error('Erro ao completar etapa:', error);
       setErrors({ general: 'Erro ao salvar dados. Tente novamente.' });
     } finally {
       setLoading(false);
@@ -336,21 +339,18 @@ export default function EtapaComplementoCadastro({
         </div>
       )}
 
-      {/* Continue Button */}
-      <div className="flex justify-end">
-        <button
-          onClick={handleContinue}
-          disabled={loading}
-          className="px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white rounded-lg transition-colors flex items-center space-x-2"
-          aria-label="Continuar para próxima etapa"
-          title="Salvar dados e continuar"
-        >
-          {loading ? (
-            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-          ) : (
-            <span>Continuar</span>
-          )}
-        </button>
+      {/* Status da Etapa */}
+      <div className="mt-6">
+        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-center space-x-3">
+          <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+            <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+            </svg>
+          </div>
+          <p className="text-green-700 text-sm font-medium">
+            Etapa completa! Dados complementares são opcionais. Use "Próximo" para continuar.
+          </p>
+        </div>
       </div>
     </div>
   );

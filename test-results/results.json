@@ -83,21 +83,21 @@
   },
   "suites": [
     {
-      "title": "investigation/debug-templates-logs.spec.ts",
-      "file": "investigation/debug-templates-logs.spec.ts",
+      "title": "simple-test.spec.ts",
+      "file": "simple-test.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "Debug - Logs Templates",
-          "file": "investigation/debug-templates-logs.spec.ts",
+          "title": "Teste Simples - Aplicação Funcionando",
+          "file": "simple-test.spec.ts",
           "line": 3,
           "column": 6,
           "specs": [
             {
-              "title": "Capturar logs específicos dos templates",
-              "ok": true,
+              "title": "Deve carregar a aplicação e navegar para Agendar",
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -110,69 +110,211 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 13099,
-                      "errors": [],
-                      "stdout": [
-                        {
-                          "text": "🔍 DEBUG LOGS TEMPLATES\n"
+                      "status": "failed",
+                      "duration": 16426,
+                      "error": {
+                        "message": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Agendar')\u001b[22m\n",
+                        "stack": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Agendar')\u001b[22m\n\n    at /Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts:16:16",
+                        "location": {
+                          "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                          "column": 16,
+                          "line": 16
                         },
+                        "snippet": "\u001b[0m \u001b[90m 14 |\u001b[39m     \n \u001b[90m 15 |\u001b[39m     \u001b[90m// Procurar pelo botão \"Agendar\" (não \"Agendamentos\")\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=Agendar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m     \n \u001b[90m 18 |\u001b[39m     \u001b[90m// Aguardar carregar a tela\u001b[39m\n \u001b[90m 19 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
                         {
-                          "text": "[TEMPLATE] 🔄 Carregando templates de contrato...\n"
-                        },
-                        {
-                          "text": "[TEMPLATE] 🔄 Carregando templates de contrato...\n"
-                        },
-                        {
-                          "text": "[TEMPLATE] ✅ Templates carregados: 5 [Object, Object, Object, Object, Object]\n"
-                        },
-                        {
-                          "text": "[TEMPLATE] ✅ Templates carregados: 5 [Object, Object, Object, Object, Object]\n"
-                        },
-                        {
-                          "text": "📝 Todos os logs capturados:\n"
-                        },
-                        {
-                          "text": "  🔍 ErrorLogger: Iniciando captura de erros...\n"
-                        },
-                        {
-                          "text": "  🔍 ErrorLogger ativado - capturando todos os erros do sistema\n"
-                        },
-                        {
-                          "text": "  ✅ Perfil carregado: {id: 00000000-0000-0000-0000-000000000001, tenant_id: 00000000-0000-0000-0000-000000000001, first_name: Admin, last_name: Sistema Demo, role: ADMIN}\n"
-                        },
-                        {
-                          "text": "  🔄 Carregando templates de contrato...\n"
-                        },
-                        {
-                          "text": "  🔄 Carregando templates de contrato...\n"
-                        },
-                        {
-                          "text": "  ✅ Templates carregados: 5 [Object, Object, Object, Object, Object]\n"
-                        },
-                        {
-                          "text": "  ✅ Templates carregados: 5 [Object, Object, Object, Object, Object]\n"
-                        },
-                        {
-                          "text": "📊 Estado do componente: {\n  hasTemplatesInDOM: \u001b[33m0\u001b[39m,\n  hasLoadingState: \u001b[33mfalse\u001b[39m,\n  hasErrorState: \u001b[33mfalse\u001b[39m,\n  bodyTextSample: \u001b[32m'\\n'\u001b[39m +\n    \u001b[32m'    VittaCareVittaSystem Clinical DefaultDashboardClínicoDashboard ClínicoWizard AvaliaçãoWizard AtendimentoPacientesProfissionaisAgendarAgenda por ProfissionalPrótesesOrtodontiaCatálogo TUSSFinanceiroDashboard FinanceiroContratosOrçamentosVendasComprasContas a ReceberContas a PagarFluxo de CaixaContas BancáriasGestãoDashboard GestãoFornecedoresCadastro de ItensModelos de ContratoLançamentosOrçamentoRelatóriosPlano de ContasCentros de ResultadoEstoqueMódulo FiscalConfiguraçõesAdmin Sistema DemoDentistaProfissionalSairVittaSystem v1.0.0-beta_branch© 2025 VittaCareVittaSystem v1.0.0-beta_branchModelos de ContratoGerencie modelos de contrato para diferentes tipos de serviçoNovo ModeloContrato de FisioterapiaFisioterapiaVariáveis: 11 camposContrato de Prestação de Serviços MédicosMedicinaVariáveis: 10 camposContrato de Serviços ProtéticosOdontologiaVariáveis: 9 camposContrato de Tratamento OrtodônticoOdontologiaVariáveis: 11 camposContrato Geral de Prestação de Serviços OdontológicosOdont'\u001b[39m\n}\n"
-                        },
-                        {
-                          "text": "✅ Debug logs concluído\n"
+                          "location": {
+                            "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                            "column": 16,
+                            "line": 16
+                          },
+                          "message": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Agendar')\u001b[22m\n\n\n\u001b[0m \u001b[90m 14 |\u001b[39m     \n \u001b[90m 15 |\u001b[39m     \u001b[90m// Procurar pelo botão \"Agendar\" (não \"Agendamentos\")\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=Agendar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m     \n \u001b[90m 18 |\u001b[39m     \u001b[90m// Aguardar carregar a tela\u001b[39m\n \u001b[90m 19 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m\n\u001b[2m    at /Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts:16:16\u001b[22m"
                         }
                       ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2025-09-06T05:04:00.933Z",
+                      "startTime": "2025-09-06T15:57:21.039Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--38e27-ação-e-navegar-para-Agendar-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--38e27-ação-e-navegar-para-Agendar-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--38e27-ação-e-navegar-para-Agendar-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                        "column": 16,
+                        "line": 16
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
-              "id": "952bfe0d1e892947c244-ed6f267ad997955f2576",
-              "file": "investigation/debug-templates-logs.spec.ts",
+              "id": "e33182337be27a39af1d-dd2a3c8b3c1efc0c0f77",
+              "file": "simple-test.spec.ts",
               "line": 5,
+              "column": 3
+            },
+            {
+              "title": "Deve mostrar dados reais do tenant",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 14421,
+                      "error": {
+                        "message": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Pacientes')\u001b[22m\n",
+                        "stack": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Pacientes')\u001b[22m\n\n    at /Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts:32:16",
+                        "location": {
+                          "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                          "column": 16,
+                          "line": 32
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 30 |\u001b[39m     \n \u001b[90m 31 |\u001b[39m     \u001b[90m// Ir para pacientes\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=Pacientes'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m     \n \u001b[90m 35 |\u001b[39m     \u001b[90m// Verificar se tem dados\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                            "column": 16,
+                            "line": 32
+                          },
+                          "message": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Pacientes')\u001b[22m\n\n\n\u001b[0m \u001b[90m 30 |\u001b[39m     \n \u001b[90m 31 |\u001b[39m     \u001b[90m// Ir para pacientes\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=Pacientes'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m     \n \u001b[90m 35 |\u001b[39m     \u001b[90m// Verificar se tem dados\u001b[39m\u001b[0m\n\u001b[2m    at /Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts:32:16\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-06T15:57:39.679Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--784e9-strar-dados-reais-do-tenant-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--784e9-strar-dados-reais-do-tenant-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--784e9-strar-dados-reais-do-tenant-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                        "column": 16,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e33182337be27a39af1d-093e2b4ee877b2d01dad",
+              "file": "simple-test.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "Deve mostrar profissionais com dados demo corretos",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 14394,
+                      "error": {
+                        "message": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Profissionais')\u001b[22m\n",
+                        "stack": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Profissionais')\u001b[22m\n\n    at /Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts:47:16",
+                        "location": {
+                          "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                          "column": 16,
+                          "line": 47
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 45 |\u001b[39m     \n \u001b[90m 46 |\u001b[39m     \u001b[90m// Ir para profissionais\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 47 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=Profissionais'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 48 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 49 |\u001b[39m     \n \u001b[90m 50 |\u001b[39m     \u001b[90m// Verificar se tem profissionais demo\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                            "column": 16,
+                            "line": 47
+                          },
+                          "message": "TimeoutError: page.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Profissionais')\u001b[22m\n\n\n\u001b[0m \u001b[90m 45 |\u001b[39m     \n \u001b[90m 46 |\u001b[39m     \u001b[90m// Ir para profissionais\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 47 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=Profissionais'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 48 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m2000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 49 |\u001b[39m     \n \u001b[90m 50 |\u001b[39m     \u001b[90m// Verificar se tem profissionais demo\u001b[39m\u001b[0m\n\u001b[2m    at /Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts:47:16\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-09-06T15:57:55.487Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--2457f-ais-com-dados-demo-corretos-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--2457f-ais-com-dados-demo-corretos-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/edersonraminelli/Applications/VittaSystem/test-results/simple-test-Teste-Simples--2457f-ais-com-dados-demo-corretos-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/edersonraminelli/Applications/VittaSystem/tests/e2e/simple-test.spec.ts",
+                        "column": 16,
+                        "line": 47
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e33182337be27a39af1d-977b5353dcf2711c4b85",
+              "file": "simple-test.spec.ts",
+              "line": 42,
               "column": 3
             }
           ]
@@ -182,11 +324,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-09-06T05:03:59.810Z",
-    "duration": 15456.903999999999,
-    "expected": 1,
+    "startTime": "2025-09-06T15:57:20.126Z",
+    "duration": 50500.534,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 3,
     "flaky": 0
   }
 }
